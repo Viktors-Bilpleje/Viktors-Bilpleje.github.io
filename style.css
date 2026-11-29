@@ -1011,3 +1011,45 @@ html{font-size:106.25%}
 .call-easy b::before{content:"☎ "; font-size:1.1rem}
 .pn-short{margin:0 0 1rem; padding:.9rem 1.1rem; border-radius:14px; background:#FFFFFF0D; color:var(--ink); font-size:1rem; line-height:1.5}
 .bk-wrap .call-easy{margin:0 auto 1.6rem; max-width:none}
+
+/* ===== Design-rens (nov 2026): færre skabelon-træk, roligere flader ===== */
+/* Flad baggrund i stedet for gradient-skær */
+body{background:var(--bg)}
+/* Overskrifter: hele overskriften i samme farve */
+.hero h1 em{color:inherit}
+/* Små etiketter: ingen versaler og ingen streg foran */
+.eyebrow,.hero .eyebrow{text-transform:none; letter-spacing:0; font-size:.95rem; font-weight:600}
+.eyebrow::before{content:none}
+/* Etiketten over en overskrift gentager bare overskriften, så den skjules */
+main .head > .eyebrow,.callcard > .eyebrow{display:none}
+.ba-tag,.pk-tag,.pk-split figcaption,.g-play,.dirty-pics figcaption,.wz-tag,.tag,.disc,.pn-eyebrow,.cmp-card dt,footer h3,.foot-col h3,.mp-water{
+  text-transform:none!important; letter-spacing:0!important}
+/* Kort: ensfarvet flade, ingen gradient og intet hop ved hover */
+.prog,.pk,.r-card,.r-form,.fq,.gallery figure,.mp,.cmp-card.them,.legal-form{background:var(--surface)!important}
+@media (hover:hover){.prog:hover,.pk:hover{transform:none}}
+.btn-signal{background:var(--signal)}
+
+/* Sådan foregår det: trin på en linje i stedet for fire ens kort */
+.pr-list{gap:0; counter-reset:pr}
+.pr-list li{background:none!important; box-shadow:none!important; outline:0!important; border-radius:0;
+  padding:0 0 1.6rem 4rem; position:relative; min-height:3rem}
+.pr-list li::after{content:none}
+.pr-list li::before{content:""; position:absolute; left:1.35rem; top:2.9rem; bottom:.2rem; width:2px; background:var(--line)}
+.pr-list li:last-child::before{content:none}
+.pr-ico{position:absolute; left:0; top:0; width:2.75rem; height:2.75rem; border-radius:50%; margin:0;
+  background:var(--signal); color:var(--on-signal)}
+.pr-ico svg{display:none}
+.pr-ico::after{content:counter(pr); font-weight:700; font-size:1.15rem}
+.pr-list b{font-size:1.15rem; padding-top:.55rem}
+@media (min-width:901px){
+  .pr-list li{padding:4rem 1.2rem 0 0}
+  .pr-list li::before{left:3.1rem; right:0; top:1.35rem; bottom:auto; width:auto; height:2px}
+  .pr-list b{padding-top:0}
+}
+@media (min-width:521px) and (max-width:900px){.pr-list{grid-template-columns:minmax(0,1fr)}}
+
+/* Godt at vide: en rolig liste med skillelinjer i stedet for kort */
+.good{gap:0}
+.good-item{background:none!important; box-shadow:none!important; outline:0!important; border-radius:0;
+  padding:1.1rem 0; border-bottom:1px solid var(--line)!important}
+.good-item:last-child{border-bottom:0!important}

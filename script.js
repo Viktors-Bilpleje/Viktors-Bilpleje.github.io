@@ -106,7 +106,7 @@
     if(!el||!REVIEWS.length) return;
     const avg=REVIEWS.reduce((a,r)=>a+r.stars,0)/REVIEWS.length;
     const n=REVIEWS.length;
-    el.innerHTML='<span class="stars-row" aria-hidden="true">'+starSvg(Math.round(avg),16)+'</span><b>'+avg.toLocaleString('da-DK',{minimumFractionDigits:1,maximumFractionDigits:1})+'</b><span class="cnt">· '+n+' anmeldelse'+(n>1?'r':'')+'</span>';
+    el.innerHTML='<span class="stars-row" aria-hidden="true">'+starSvg(Math.round(avg),16)+'</span><b>'+avg.toLocaleString('da-DK',{minimumFractionDigits:1,maximumFractionDigits:1})+'</b><span class="cnt">('+n+' anmeldelse'+(n>1?'r':'')+')</span>';
     el.setAttribute('aria-label',avg.toFixed(1)+' ud af 5 stjerner fra '+n+' anmeldelse'+(n>1?'r':'')+'. Læs anmeldelserne');
     el.hidden=false;
   })();
