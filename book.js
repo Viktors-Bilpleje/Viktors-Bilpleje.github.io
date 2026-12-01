@@ -18,7 +18,7 @@
   // HVERDAGE: Standardvask og Premiumvask på 1–2 biler kan bookes mandag–fredag fra denne dato. Viktor vasker 2 biler ad gangen på hverdage,
   // så bestiller man kun 1 bil, bliver dagen først bekræftet, når en anden kunde også har booket (år-måned-dag)
   const WEEKDAY_FROM='2027-01-04';
-  const WEEKDAY_TIME='Kl. 9.30–16';
+  const WEEKDAY_TIME='Kl. 9–16';
   const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const TYPES={
