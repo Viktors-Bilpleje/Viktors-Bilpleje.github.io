@@ -315,7 +315,7 @@ section{padding-block:clamp(3.5rem,8vw,6rem); scroll-margin-top:52px}
 
 
 /* Anmeldelser */
-.reviews{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3rem); align-items:start}
+.reviews{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(1.5rem,4vw,3rem); align-items:start}
 @media (max-width:900px){.reviews{grid-template-columns:1fr}}
 .r-summary{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:1.1rem 1.2rem; margin-bottom:1.2rem; display:grid; gap:1rem}
 .r-top{display:flex; align-items:center; gap:1rem}

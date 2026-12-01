@@ -80,6 +80,7 @@
   const REVIEWS=[
     {stars:5, name:'Gitte, Hillerød', date:'2026-11-30', text:'Super tilfreds med Viktor og kollega. Rigtig god kundeservice, søde og tiltalende unge mennesker, som knokler. Bilen har ALDRIG været flottere indvendig. ...og bagagerummet, som ikke var tømt, (jeg troede, rengøringen kun gjaldt kabinen) blev tømt og rengjort. T A K. De får min varmeste anbefaling.'},
     {stars:5, name:'Charlotte', date:'2026-12-01', text:'MEGET flot og grundig vask af min bil, både ude og indvendig - den har aldrig været så flot 🤩 vil helt sikkert anbefale Viktor til alle 🙏'},
+    {stars:5, name:'Mette, Gilleleje', date:'2026-12-01', text:'Sikke en forkælelse at få sin virkelig snavsese bil gjort så fint i stand! Det er absolut ikke sidste gang. Det er som af få en ny bil.  Jeg kan virkelig anbefale det.'},
     {stars:5, name:'Helene', date:'2026-11-14', text:'10 stjerner herfra🤩 helt igennem fantastisk rengøring af vores bil, den ser ud som ny både indvendig og udvendig. Vil helt klart benytte os af Viktor igen!!'},
     {stars:5, name:'Nan', date:'2026-11-09', text:'Altså ⭐️ Top professionel og super tillidsfuld anbefaling fra os. Vi overlod en snavset bil til Victors bilpleje og kom hjem til et velduftende og håndpoleret pragteksemplar. 1000 tak!'},
     {stars:5, name:'Maja, Esbønderup', date:'2026-11-15', text:'Jeg vil stærkt anbefale Viktors bilpleje!! Jeg har både fåret vasket privatbil og firmabil hos Viktor, og han er bare super dygtigt. Han har vasket for mig 2 gange, og kommer helt sikkert til det igen🤩'},
