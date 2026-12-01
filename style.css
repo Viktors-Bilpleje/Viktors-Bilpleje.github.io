@@ -317,7 +317,14 @@ section{padding-block:clamp(3.5rem,8vw,6rem); scroll-margin-top:52px}
 /* Anmeldelser */
 .reviews{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3rem); align-items:start}
 @media (max-width:900px){.reviews{grid-template-columns:1fr}}
-.r-summary{display:flex; align-items:center; gap:1rem; margin-bottom:1.2rem}
+.r-summary{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:1.1rem 1.2rem; margin-bottom:1.2rem; display:grid; gap:1rem}
+.r-top{display:flex; align-items:center; gap:1rem}
+.r-bars{list-style:none; margin:0; padding:0; display:grid; gap:.5rem}
+.r-bars li{display:grid; grid-template-columns:5.6rem minmax(0,1fr) 3.2rem; align-items:center; gap:.7rem; font-size:.92rem}
+.rb-lab{color:var(--muted); white-space:nowrap}
+.rb-bar{height:10px; border-radius:99px; background:var(--line); overflow:hidden}
+.rb-bar i{display:block; height:100%; border-radius:inherit; background:var(--signal)}
+.rb-pct{text-align:right; font-weight:600; white-space:nowrap}
 .r-avg{font:700 2.6rem/1 var(--font-mono)}
 .stars-row{display:inline-flex; gap:2px; color:var(--signal)}
 .stars-row svg{display:block}
