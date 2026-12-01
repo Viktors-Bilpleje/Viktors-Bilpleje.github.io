@@ -78,6 +78,7 @@
   // Anmeldelser: tilføj godkendte anmeldelser her, nyeste først.
   // Eksempel: {stars:5, name:'Mette fra Helsinge', date:'2026-11-01', text:'Bilen har aldrig været så ren.'}
   const REVIEWS=[
+    {stars:4, name:'Mette, Hornbæk', date:'2026-12-01', text:'Jeg var yderst tilfreds med vask af min bil både ud- og indvendigt.'},
     {stars:5, name:'Gitte, Hillerød', date:'2026-11-30', text:'Super tilfreds med Viktor og kollega. Rigtig god kundeservice, søde og tiltalende unge mennesker, som knokler. Bilen har ALDRIG været flottere indvendig. ...og bagagerummet, som ikke var tømt, (jeg troede, rengøringen kun gjaldt kabinen) blev tømt og rengjort. T A K. De får min varmeste anbefaling.'},
     {stars:5, name:'Maja, Esbønderup', date:'2026-11-15', text:'Jeg vil stærkt anbefale Viktors bilpleje!! Jeg har både fåret vasket privatbil og firmabil hos Viktor, og han er bare super dygtigt. Han har vasket for mig 2 gange, og kommer helt sikkert til det igen🤩'},
     {stars:5, name:'Luna', date:'2026-11-15', text:'Fantastiske mennesker, min bil er så flot og lækker både inde og ude 🙂'},
