@@ -1060,3 +1060,5 @@ main .head > .eyebrow,.callcard > .eyebrow{display:none}
 .good-item{background:none!important; box-shadow:none!important; outline:0!important; border-radius:0;
   padding:1.1rem 0; border-bottom:1px solid var(--line)!important}
 .good-item:last-child{border-bottom:0!important}
+
+.mail-easy{margin:.6rem 0 0;font-size:.95rem;opacity:.85}.mail-easy a{color:inherit;text-decoration:underline;text-underline-offset:3px}
