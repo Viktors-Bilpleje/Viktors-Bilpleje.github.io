@@ -61,7 +61,7 @@
   const startPkg=PK[q.get('pakke')]?q.get('pakke'):'voks';
   const startType=TYPES[q.get('bil')]?q.get('bil'):'car';
   const S={
-    types:{car:0,big:0,van:0}, pkg:{car:startPkg,big:startPkg,van:'ind'}, models:{car:[],big:[],van:[]}, newField:{car:-1,big:-1,van:-1}, tab:startType,
+    types:{car:0,big:0,van:0}, pkg:{car:startPkg,big:startPkg,van:'ind'}, pkgs:{car:[],big:[],van:[]}, models:{car:[],big:[],van:[]}, newField:{car:-1,big:-1,van:-1}, tab:startType,
     first:false, nohose:false, dirty:false, dog:false,
     date:null, time:'', wish:'', street:'', zip:'', city:'', name:'', note:'', pay:'Kontant',
     step:0, reached:0, done:false
@@ -76,7 +76,10 @@
   const sel=()=>Object.keys(TYPES).filter(k=>S.types[k]>0);
   const cars=()=>sel().reduce((a,k)=>a+S.types[k],0);
   const nonVan=()=>sel().filter(k=>k!=='van').reduce((a,k)=>a+S.types[k],0);
-  const hasInside=()=>sel().some(k=>S.pkg[k]!=='udv'&&S.pkg[k]!=='uvoks');
+  // Hver bil kan have sin egen vask: pkgOf(type, nr) giver bilens pakke
+  const pkgOf=(k,i)=>k==='van'?'ind':(S.pkgs[k][i]||S.pkg[k]);
+  const units=()=>sel().flatMap(k=>Array.from({length:S.types[k]},(_,i)=>({k,i,p:pkgOf(k,i)})));
+  const hasInside=()=>units().some(u=>u.p!=='udv'&&u.p!=='uvoks');
   const WD=['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'], MO=['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
   const dayTxt=d=>WD[d.getDay()][0].toUpperCase()+WD[d.getDay()].slice(1)+' d. '+d.getDate()+'. '+MO[d.getMonth()];
   const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -86,13 +89,13 @@
   // Vask hjemme hos Viktor: ingen adresse nødvendig (gælder ikke varevogne, som altid vaskes hos kunden)
   const atViktor=()=>S.nohose&&!S.types.van;
   const skipStep=i=>STEPS[i]&&STEPS[i].key==='sted'&&atViktor();
-  const onlyUdv=()=>sel().length>0 && sel().every(k=>S.pkg[k]==='udv');
+  const onlyUdv=()=>sel().length>0 && units().every(u=>u.p==='udv');
   const udvDay=d=>ONLY_UDV.includes(iso(d));
   const noMorning=()=>!!(S.date&&NO_MORNING.includes(iso(S.date)));
   // INGEN SØNDAGE: måneder hvor søndag ikke kan vælges (0=januar, 1=februar)
   const NO_SUNDAY_MONTHS=[0,1];
   const noSun=d=>d.getDay()===0&&NO_SUNDAY_MONTHS.includes(d.getMonth());
-  const wkOk=()=>sel().length>0&&!S.types.van&&sel().every(k=>S.pkg[k]==='fuld'||S.pkg[k]==='voks')&&cars()<=2;
+  const wkOk=()=>sel().length>0&&!S.types.van&&units().every(u=>u.p==='fuld'||u.p==='voks')&&cars()<=2;
   const multiPrem=wkOk;
   const wkday=d=>d.getDay()>=1&&d.getDay()<=5&&iso(d)>=WEEKDAY_FROM&&!SPECIAL[iso(d)];
   const special=d=>SPECIAL[iso(d)]||(wkday(d)&&multiPrem()?WEEKDAY_TIME:undefined);
@@ -100,7 +103,8 @@
   let calMonth=new Date(minDay.getFullYear(),minDay.getMonth(),1,12);
 
   function lines(){
-    const L=sel().map(k=>{ const p=S.pkg[k], n=S.types[k], price=PRICES[k][p]*n;
+    const G={}; units().forEach(u=>{ const id=u.k+'|'+u.p; (G[id]=G[id]||{k:u.k,p:u.p,n:0}).n++; });
+    const L=Object.values(G).map(({k,p,n})=>{ const price=PRICES[k][p]*n;
       return {k,p,n,price,label:(n>1?n+' × ':'')+TYPES[k].short, pkg:PK[p].name, dur:k==='van'?VAN_DUR:PK[p].dur}; });
     const wash=L.reduce((a,l)=>a+l.price,0);
     const disc=S.first?Math.round(wash*.2):0;
@@ -109,7 +113,7 @@
     return {L,wash,disc,hose,dirty,total:wash-disc+hose+dirty};
   }
   function durTxt(){
-    const m=sel().reduce((a,k)=>a+(k==='van'?75:PK[S.pkg[k]].min)*S.types[k],0);
+    const m=units().reduce((a,u)=>a+(u.k==='van'?75:PK[u.p].min),0);
     const h=Math.round(m/30)/2; return 'ca. '+String(h).replace('.',',')+' '+(h===1?'time':'timer');
   }
 
@@ -148,10 +152,10 @@
   }
   const modelsOf=k=>S.models[k].slice(0,S.types[k]).map(x=>(x||'').trim()).filter(Boolean);
   V.pakke=()=>{
-    const ts=sel(); if(!ts.includes(S.tab)) S.tab=ts[0];
-    const k=S.tab, keys=k==='van'?['ind']:['udv','uvoks','ind','fuld','voks'];
-    const tabs=ts.length>1?'<div class="bk-tabs" role="tablist">'+ts.map(t=>'<button type="button" role="tab" data-tab="'+t+'" aria-selected="'+(t===k)+'">'+(S.types[t]>1?S.types[t]+' × ':'')+TYPES[t].short+'<small>'+PK[S.pkg[t]].name+'</small></button>').join('')+'</div>':'';
-    return tabs+'<div class="bk-pkgs'+(keys.length===1?' one':'')+'">'+keys.map(p=>{ const P=PK[p], on=S.pkg[k]===p, n=S.types[k];
+    const us=units(), ids=us.map(u=>u.k+'-'+u.i); if(!ids.includes(S.tab)) S.tab=ids.find(x=>x.startsWith(S.tab+'-'))||ids[0];
+    const [k,ci]=S.tab.split('-'), i=+ci, keys=k==='van'?['ind']:['udv','uvoks','ind','fuld','voks'];
+    const tabs=us.length>1?'<p class="bk-hint">Hver bil kan få sin egen vask. Vælg bilen herunder, og vælg så vasken.</p><div class="bk-tabs" role="tablist">'+us.map(u=>{ const id=u.k+'-'+u.i, nm=(S.models[u.k][u.i]||'').trim(); return '<button type="button" role="tab" data-tab="'+id+'" aria-selected="'+(id===S.tab)+'">'+esc(nm||TYPES[u.k].short+(S.types[u.k]>1?' '+(u.i+1):''))+'<small>'+PK[u.p].name+'</small></button>'; }).join('')+'</div>':'';
+    return tabs+'<div class="bk-pkgs'+(keys.length===1?' one':'')+'">'+keys.map(p=>{ const P=PK[p], on=pkgOf(k,i)===p, n=1;
       return '<button type="button" class="bk-pk'+(P.hot?' hot':'')+(on?' on':'')+'" data-pkg="'+p+'" aria-pressed="'+on+'">'+(P.hot?'<span class="bk-badge">'+P.hot+'</span>':'')+
         '<span class="bk-pk-top"><span class="bk-pk-ic">'+svg(P.ic,18)+'</span><b>'+P.name+'</b></span><small>'+P.desc+'</small>'+
         '<span class="bk-price mono">'+(n>1?'<i>'+n+' × </i>':'')+kr(PRICES[k][p])+'</span><span class="bk-dur">'+(k==='van'?VAN_DUR+', kun førerkabinen':P.dur)+'</span>'+
@@ -303,7 +307,11 @@
     else if(d.cnt){ const k=d.cnt, before=S.types[k]; S.types[k]=Math.min(10,Math.max(1,S.types[k]+(+d.d))); S.newField[k]=S.types[k]>before?S.types[k]-1:-1; render(); S.newField[k]=-1;
       if(S.types[k]>before){ const inp=stage.querySelector('[data-model="'+k+'-'+(S.types[k]-1)+'"]'); if(inp){ inp.scrollIntoView({block:'nearest',behavior:REDUCE?'auto':'smooth'}); } } }
     else if(d.tab){ S.tab=d.tab; render(); }
-    else if(d.pkg){ S.pkg[S.tab]=d.pkg; render(); }
+    else if(d.pkg){ const [k,i]=S.tab.split('-'); if(k!=='van'){ units().forEach(u=>{ if(u.k!=='van') S.pkgs[u.k][u.i]=u.p; }); S.pkgs[k][+i]=d.pkg; S.pkg[k]=d.pkg; }
+      // gå automatisk videre til næste bil, så man kan vælge dens vask
+      const ids=units().map(u=>u.k+'-'+u.i), nx=ids.indexOf(S.tab)+1; if(nx>0&&nx<ids.length){ S.tab=ids[nx]; render(); const tb=document.querySelector('.bk-tabs'); if(tb) tb.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'}); return; }
+      // sidste (eller eneste) bil: vis valget et øjeblik og gå så videre til næste trin
+      render(); const st=S.step; setTimeout(()=>{ if(S.step===st&&valid(S.step)) go(S.step+1); },REDUCE?0:450); }
     else if(d.add){ S[d.add]=!S[d.add]; render(); }
     else if(d.mon){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+(+d.mon),1,12); render(); }
     else if(d.day){ S.date=new Date(d.day+'T12:00:00'); S.udvMsg=''; if(noMorning()&&S.time==='Formiddag') S.time=''; const sp=special(S.date); if(sp) S.time=sp; else if(S.time&&S.time!=='Formiddag'&&S.time!=='Eftermiddag') S.time=''; render(); }
