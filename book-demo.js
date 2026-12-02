@@ -310,7 +310,8 @@
     else if(d.pkg){ const [k,i]=S.tab.split('-'); if(k!=='van'){ units().forEach(u=>{ if(u.k!=='van') S.pkgs[u.k][u.i]=u.p; }); S.pkgs[k][+i]=d.pkg; S.pkg[k]=d.pkg; }
       // gå automatisk videre til næste bil, så man kan vælge dens vask
       const ids=units().map(u=>u.k+'-'+u.i), nx=ids.indexOf(S.tab)+1; if(nx>0&&nx<ids.length){ S.tab=ids[nx]; render(); const tb=document.querySelector('.bk-tabs'); if(tb) tb.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'}); return; }
-      render(); }
+      // sidste (eller eneste) bil: vis valget et øjeblik og gå så videre til næste trin
+      render(); const st=S.step; setTimeout(()=>{ if(S.step===st&&valid(S.step)) go(S.step+1); },REDUCE?0:450); }
     else if(d.add){ S[d.add]=!S[d.add]; render(); }
     else if(d.mon){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+(+d.mon),1,12); render(); }
     else if(d.day){ S.date=new Date(d.day+'T12:00:00'); S.udvMsg=''; if(noMorning()&&S.time==='Formiddag') S.time=''; const sp=special(S.date); if(sp) S.time=sp; else if(S.time&&S.time!=='Formiddag'&&S.time!=='Eftermiddag') S.time=''; render(); }
