@@ -307,7 +307,10 @@
     else if(d.cnt){ const k=d.cnt, before=S.types[k]; S.types[k]=Math.min(10,Math.max(1,S.types[k]+(+d.d))); S.newField[k]=S.types[k]>before?S.types[k]-1:-1; render(); S.newField[k]=-1;
       if(S.types[k]>before){ const inp=stage.querySelector('[data-model="'+k+'-'+(S.types[k]-1)+'"]'); if(inp){ inp.scrollIntoView({block:'nearest',behavior:REDUCE?'auto':'smooth'}); } } }
     else if(d.tab){ S.tab=d.tab; render(); }
-    else if(d.pkg){ const [k,i]=S.tab.split('-'); if(k!=='van'){ units().forEach(u=>{ if(u.k!=='van') S.pkgs[u.k][u.i]=u.p; }); S.pkgs[k][+i]=d.pkg; S.pkg[k]=d.pkg; } render(); }
+    else if(d.pkg){ const [k,i]=S.tab.split('-'); if(k!=='van'){ units().forEach(u=>{ if(u.k!=='van') S.pkgs[u.k][u.i]=u.p; }); S.pkgs[k][+i]=d.pkg; S.pkg[k]=d.pkg; }
+      // gå automatisk videre til næste bil, så man kan vælge dens vask
+      const ids=units().map(u=>u.k+'-'+u.i), nx=ids.indexOf(S.tab)+1; if(nx>0&&nx<ids.length){ S.tab=ids[nx]; render(); const tb=document.querySelector('.bk-tabs'); if(tb) tb.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'}); return; }
+      render(); }
     else if(d.add){ S[d.add]=!S[d.add]; render(); }
     else if(d.mon){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+(+d.mon),1,12); render(); }
     else if(d.day){ S.date=new Date(d.day+'T12:00:00'); S.udvMsg=''; if(noMorning()&&S.time==='Formiddag') S.time=''; const sp=special(S.date); if(sp) S.time=sp; else if(S.time&&S.time!=='Formiddag'&&S.time!=='Eftermiddag') S.time=''; render(); }
