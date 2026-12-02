@@ -163,7 +163,7 @@
     const pkg=$('o-pkg'), size=$('o-size'), count=$('o-count'), first=$('o-first'), hose=$('o-hose');
     const krf=n=>n.toLocaleString('da-DK')+' kr.';
     const extra=$('o-extra'); let rowId=0; let wz=null;
-    const PKGOPT='<option value="udv">Standard Udvendig</option><option value="uvoks">Premium Udvendig</option><option value="ind">Standard Indvendig</option><option value="fuld">Standardvask</option><option value="voks">Premiumvask</option>';
+    const PKGOPT='<option value="voks">Premiumvask</option><option value="fuld">Standardvask</option><option value="udv">Standard Udvendig</option><option value="uvoks">Premium Udvendig</option><option value="ind">Standard Indvendig</option>';
     const SIZEOPT='<option value="car">Personbil</option><option value="big">Store biler</option><option value="van">Varevogn</option>';
     const TICK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>';
     const PKGPRICE={udv:'{"car":250,"big":350}',uvoks:'{"car":300,"big":400}',ind:'{"car":300,"big":400,"van":250}',fuld:'{"car":500,"big":600}',voks:'{"car":600,"big":700}'};
