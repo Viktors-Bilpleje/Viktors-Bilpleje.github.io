@@ -12,7 +12,7 @@
   // DAGE UDEN FORMIDDAG: kun eftermiddag (fra kl. 12.30) kan vælges (år-måned-dag)
   const NO_MORNING=['2026-12-20','2027-01-30'];
   // FULDT BOOKEDE DAGE: kan ikke vælges til nogen vask (år-måned-dag)
-  const BOOKED=['2026-12-05','2026-12-06','2026-12-12','2026-12-13','2026-12-19','2026-12-20','2026-12-26','2027-01-03'];
+  const BOOKED=['2026-12-05','2026-12-06','2026-12-12','2026-12-13','2026-12-19','2026-12-20','2026-12-26','2026-12-27','2027-01-03'];
   // DAGE MED ÉN FAST TID: kan vælges uanset ugedag, og kun med tiden herunder (år-måned-dag)
   const SPECIAL={'2026-12-28':'Kl. 10–13','2027-01-02':'Kl. 10–13','2027-01-03':'Kl. 10–13'};
   // DAGE MED ÉN TID TIL ÉN ENKELT VASK: kun 1 bil med Standard Indvendig, Standard Udvendig eller Premium Udvendig (år-måned-dag)
