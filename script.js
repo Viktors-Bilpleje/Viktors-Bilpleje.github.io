@@ -78,6 +78,7 @@
   // Anmeldelser: tilføj godkendte anmeldelser her, de sødeste først (4 stjerner og under nederst).
   // Eksempel: {stars:5, name:'Mette fra Helsinge', date:'2026-11-01', text:'Bilen har aldrig været så ren.'}
   const REVIEWS=[
+    {stars:5, name:'Birgitte Schmidt, Alsønderup', date:'2026-12-06', text:'Har lige fået ordnet bil. Vi er yderst tilfredse, vil gerne give 5 stjerner.'},
     {stars:5, name:'Gitte, Hillerød', date:'2026-11-30', text:'Super tilfreds med Viktor og kollega. Rigtig god kundeservice, søde og tiltalende unge mennesker, som knokler. Bilen har ALDRIG været flottere indvendig. ...og bagagerummet, som ikke var tømt, (jeg troede, rengøringen kun gjaldt kabinen) blev tømt og rengjort. T A K. De får min varmeste anbefaling.'},
     {stars:5, name:'Charlotte', date:'2026-12-01', text:'MEGET flot og grundig vask af min bil, både ude og indvendig - den har aldrig været så flot 🤩 vil helt sikkert anbefale Viktor til alle 🙏'},
     {stars:5, name:'Mette, Gilleleje', date:'2026-12-01', text:'Sikke en forkælelse at få sin virkelig snavsese bil gjort så fint i stand! Det er absolut ikke sidste gang. Det er som af få en ny bil.  Jeg kan virkelig anbefale det.'},
