@@ -78,6 +78,7 @@
   // Anmeldelser: tilføj godkendte anmeldelser her, de sødeste først (4 stjerner og under nederst).
   // Eksempel: {stars:5, name:'Mette fra Helsinge', date:'2026-11-01', text:'Bilen har aldrig været så ren.'}
   const REVIEWS=[
+    {stars:5, name:'Birgitte Schmidt, Alsønderup', date:'2026-12-06', text:'Har lige fået ordnet bil. Vi er yderst tilfredse, vil gerne give 5 stjerner.'},
     {stars:5, name:'Gitte, Hillerød', date:'2026-11-30', text:'Super tilfreds med Viktor og kollega. Rigtig god kundeservice, søde og tiltalende unge mennesker, som knokler. Bilen har ALDRIG været flottere indvendig. ...og bagagerummet, som ikke var tømt, (jeg troede, rengøringen kun gjaldt kabinen) blev tømt og rengjort. T A K. De får min varmeste anbefaling.'},
     {stars:5, name:'Charlotte', date:'2026-12-01', text:'MEGET flot og grundig vask af min bil, både ude og indvendig - den har aldrig været så flot 🤩 vil helt sikkert anbefale Viktor til alle 🙏'},
     {stars:5, name:'Mette, Gilleleje', date:'2026-12-01', text:'Sikke en forkælelse at få sin virkelig snavsese bil gjort så fint i stand! Det er absolut ikke sidste gang. Det er som af få en ny bil.  Jeg kan virkelig anbefale det.'},
@@ -468,7 +469,9 @@
     // Stor visning
     const lb=document.getElementById('lb'), slot=document.getElementById('lb-slot');
     let last=null;
-    const cards=[...document.querySelectorAll('.ba-list .ba-card')];
+    const allCards=[...document.querySelectorAll('.ba-list .ba-card')];
+    const shown=el=>!el.closest('[hidden]');
+    let cards=allCards, mode='ba', phs=[], pi=-1;
     const nav=document.getElementById('lb-nav'), count=document.getElementById('lb-count');
     let idx=-1;
     function showCard(i){
@@ -485,21 +488,22 @@
       // hent naboerne i forvejen, så bladring føles øjeblikkelig
       [idx+1,idx-1].forEach(j=>{const c=cards[(j+cards.length)%cards.length]; c.querySelectorAll('.ba img').forEach(im=>{const p=new Image(); p.src=im.src;});});
     }
+    function step(d){ if(mode==='ph') showPh(pi+d); else showCard(idx+d); }
     function openLB(card,btn){
-      last=btn;
+      last=btn; mode='ba'; cards=allCards.filter(shown); idx=-1;
       showCard(cards.indexOf(card));
       lb.hidden=false; document.body.classList.add('lb-lock');
       requestAnimationFrame(()=>lb.classList.add('open'));
       document.getElementById('lb-close').focus({preventScroll:true});
     }
     if(nav){
-      document.getElementById('lb-prev').addEventListener('click',()=>showCard(idx-1));
-      document.getElementById('lb-next').addEventListener('click',()=>showCard(idx+1));
+      document.getElementById('lb-prev').addEventListener('click',()=>step(-1));
+      document.getElementById('lb-next').addEventListener('click',()=>step(1));
       // stryg til siden uden for billedet (f.eks. på pilene eller teksten) for at bladre
       let tx=null, ty=0;
       lb.addEventListener('touchstart',e=>{ if(e.target.closest('.ba')) {tx=null; return;} tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
       lb.addEventListener('touchend',e=>{ if(tx===null||nav.hidden) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
-        if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) showCard(idx+(dx<0?1:-1)); },{passive:true});
+        if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) step(dx<0?1:-1); },{passive:true});
     }
     function closeLB(){
       lb.classList.remove('open'); document.body.classList.remove('lb-lock');
@@ -525,16 +529,26 @@
       }),{rootMargin:'200px 0px',threshold:.25});
       vids.forEach(v=>vio.observe(v));
     } else if(!reduce){ vids.forEach(v=>{v.preload='auto'; v.play().catch(()=>{});}); }
-    document.querySelectorAll('.g-ph').forEach(fig=>{
+    const allPhs=[...document.querySelectorAll('.g-ph')];
+    function showPh(k){
+      const dir=pi<0?0:(k>pi?1:-1);
+      pi=(k+phs.length)%phs.length; const fig=phs[pi];
+      const src=fig.querySelector('.g-pair,img,video');
+      const media=src.cloneNode(true);
+      if(media.classList.contains('g-pair')) media.querySelectorAll('img').forEach(im=>{im.loading='eager'; im.src=im.src.replace('-800.webp','.webp');});
+      else { media.className='lb-img'; media.removeAttribute('width'); media.removeAttribute('height');
+        if(media.tagName==='IMG'){ media.loading='eager'; media.sizes='100vw'; }
+        else { media.controls=true; media.muted=true; media.preload='auto'; } }
+      slot.replaceChildren(media); slideIn(media,dir); if(media.tagName==='VIDEO') media.play().catch(()=>{});
+      if(nav){ nav.hidden=phs.length<2; count.textContent=(pi+1)+' / '+phs.length; }
+      document.getElementById('lb-title').textContent=fig.querySelector('figcaption b').textContent;
+      document.getElementById('lb-sub').textContent=fig.querySelector('figcaption span').textContent;
+    }
+    allPhs.forEach(fig=>{
       const btn=fig.querySelector('button');
       btn.addEventListener('click',()=>{
-        last=btn;
-        const media=fig.querySelector('img,video').cloneNode(true); media.className='lb-img';
-        if(media.tagName==='IMG') media.loading='eager'; else { media.controls=true; media.muted=true; }
-        slot.replaceChildren(media); if(media.tagName==='VIDEO') media.play().catch(()=>{});
-        if(nav) nav.hidden=true;
-        document.getElementById('lb-title').textContent=fig.querySelector('figcaption b').textContent;
-        document.getElementById('lb-sub').textContent=fig.querySelector('figcaption span').textContent;
+        last=btn; mode='ph'; phs=allPhs.filter(shown); pi=-1;
+        showPh(phs.indexOf(fig));
         lb.hidden=false; document.body.classList.add('lb-lock');
         requestAnimationFrame(()=>lb.classList.add('open'));
         document.getElementById('lb-close').focus({preventScroll:true});
@@ -547,9 +561,51 @@
       if(e.key==='Escape') closeLB();
       // piletaster bladrer – undtagen når skyderen har fokus (så flytter de stregen)
       else if(nav && !nav.hidden && (e.key==='ArrowRight'||e.key==='ArrowLeft') && !(e.target.matches&&e.target.matches('input[type=range]'))){
-        e.preventDefault(); showCard(idx+(e.key==='ArrowRight'?1:-1));
+        e.preventDefault(); step(e.key==='ArrowRight'?1:-1);
       }
     });
+  })();
+
+  // Fotokatalog: kategorifiltre
+  (function(){
+    const bar=document.querySelector('.g-filter'); if(!bar) return;
+    const items=[...document.querySelectorAll('[data-cat]')], blocks=[...document.querySelectorAll('.g-block')];
+    const empty=document.querySelector('.g-empty');
+    const hdr=document.querySelector('header.top');
+    const pin=()=>{ if(hdr) bar.style.top=(hdr.getBoundingClientRect().height+8)+'px'; };
+    pin(); addEventListener('resize',pin);
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function apply(f,scroll){
+      bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+      items.forEach(el=>{ const on=f==='alle'||el.dataset.cat.split(' ').includes(f); el.hidden=!on;
+        if(on&&!reduce){ el.classList.remove('g-fade'); void el.offsetWidth; el.classList.add('g-fade'); } });
+      let any=false;
+      blocks.forEach(b=>{ const vis=[...b.querySelectorAll('[data-cat]')].some(el=>!el.hidden); b.hidden=!vis; any=any||vis; });
+      if(empty) empty.hidden=any;
+      document.querySelectorAll('.g-ph video').forEach(v=>{ if(v.closest('[hidden]')) v.pause(); });
+      if(scroll){ const a=document.querySelector('.ba-hint')||bar; const y=a.getBoundingClientRect().top+scrollY-(hdr?hdr.getBoundingClientRect().height:80)-16; if(scrollY>y+40) scrollTo({top:y,behavior:reduce?'auto':'smooth'}); }
+      const u=new URL(location.href); if(f==='alle') u.searchParams.delete('vis'); else u.searchParams.set('vis',f); history.replaceState(null,'',u);
+    }
+    bar.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) apply(b.dataset.f,true); });
+    const start=new URL(location.href).searchParams.get('vis');
+    if(start && bar.querySelector(`[data-f="${start}"]`)) apply(start,false);
+  })();
+
+  // Forside: video fra en vask (spiller lydløst, når den er på skærmen)
+  (function(){
+    const fig=document.querySelector('.vid-feature'); if(!fig) return;
+    const v=fig.querySelector('video'), btn=fig.querySelector('.vid-toggle');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let user=null;
+    const ico=p=>btn.innerHTML=p?'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+    const sync=()=>{ ico(!v.paused); btn.setAttribute('aria-label',v.paused?'Afspil video':'Sæt video på pause'); };
+    v.addEventListener('play',sync); v.addEventListener('pause',sync); sync();
+    btn.addEventListener('click',()=>{ if(v.paused){ user=true; v.preload='auto'; v.play().catch(()=>{});} else { user=false; v.pause(); } });
+    if(!reduce && 'IntersectionObserver' in window){
+      new IntersectionObserver(es=>es.forEach(e=>{
+        if(e.isIntersecting){ if(user!==false){ v.preload='auto'; v.play().catch(()=>{}); } } else v.pause();
+      }),{threshold:.4}).observe(v);
+    }
   })();
 
   // Eksempelbilleder på Priser-siden (ekstra beskidt bil): tryk for stor visning
