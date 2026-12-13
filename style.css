@@ -1096,3 +1096,76 @@ main .head > .eyebrow,.callcard > .eyebrow{display:none}
 .proc-vid{margin-top:clamp(1.5rem,4vw,2.5rem)}
 .top-tel{display:none}
 @media (min-width:1100px){.top .wrap{gap:1rem}.top-tel{display:inline-flex; align-items:center; gap:.45rem; margin-left:auto; margin-right:.25rem; color:var(--hall-ink); text-decoration:none; font:600 .95rem/1 var(--font-body); font-variant-numeric:tabular-nums; padding:.6rem .4rem; border-radius:999px}.top-tel svg{color:var(--signal)}.top-tel:hover{color:#fff}}
+
+/* ===== Opdatering dec. 2026: fast vask, lokale sider og små UX-rettelser ===== */
+/* ingen utilsigtet vandret scrolling */
+html,body{overflow-x:clip}
+/* tal står pænt under hinanden */
+.mono,.pk-price,.price,.km-row .mono,.fv-rows dd{font-variant-numeric:tabular-nums}
+/* tydelig fokus ved tastatur – også på mørke kort */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--signal); outline-offset:3px}
+/* aktiv side i menuen */
+.topnav a[aria-current="page"]{color:var(--signal)}
+.drawer-list a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--signal)}
+.pn-short:not(:has(span)){display:none}
+
+/* Fast vask */
+.fv{padding-top:clamp(2rem,5vw,3.5rem)}
+.fv-box{display:grid; gap:clamp(1.25rem,3vw,2rem); padding:clamp(1.25rem,3.5vw,2.5rem); border-radius:var(--r); background:linear-gradient(160deg,#FFD23F14,var(--surface) 45%); border:1px solid #FFD23F55}
+.fv-txt{display:grid; gap:.8rem; max-width:62ch}
+.fv-txt h2{font-size:clamp(2rem,4.6vw,3.2rem); font-weight:800; margin:0}
+.fv-txt p{color:var(--muted); margin:0}
+.fv-txt p b{color:var(--signal)}
+.fv-points{list-style:none; margin:.2rem 0 0; padding:0; display:grid; gap:.45rem}
+.fv-points li{display:flex; gap:.55rem; align-items:flex-start}
+.fv-points svg{flex:none; margin-top:.3rem; color:var(--signal)}
+.fv-txt .fe-link{justify-self:start}
+.fv-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem}
+@media (max-width:720px){.fv-cards{grid-template-columns:minmax(0,1fr)}}
+.fv-card{display:flex; flex-direction:column; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.fv-best{border-color:var(--signal); box-shadow:0 0 0 1px var(--signal)}
+.fv-body{display:flex; flex-direction:column; gap:.7rem; padding:1.1rem 1.2rem 1.3rem; flex:1}
+.fv-body h3,.fv-body h2{font-size:1.25rem; margin:0}
+.fv-rows{margin:0; display:grid; gap:0}
+.fv-rows div{display:flex; justify-content:space-between; gap:1rem; padding:.5rem 0; border-bottom:1px solid var(--line)}
+.fv-rows dt{color:var(--muted)}
+.fv-rows dd{margin:0; font-weight:700; white-space:nowrap}
+.fv-rows .fv-hl dd{color:var(--signal); font-size:1.15rem}
+.fv-save{margin:0; font-size:.92rem; color:var(--muted)}
+.fv-save b{color:var(--ink)}
+.fv-body .btn{margin-top:auto; justify-content:center}
+.fv-small{margin:0; font-size:.88rem; color:var(--muted)}
+
+/* Fast vask-siden og lokale sider: ensartede blokke */
+.fv-steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; counter-reset:fv}
+@media (max-width:900px){.fv-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.fv-steps{grid-template-columns:minmax(0,1fr)}}
+.fv-steps li{counter-increment:fv; display:grid; gap:.35rem; padding:1.1rem 1.2rem; border-radius:var(--r); background:var(--surface); border:1px solid var(--line)}
+.fv-steps li::before{content:counter(fv); display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--signal); color:var(--on-signal); font:800 1rem/1 var(--font-body)}
+.fv-steps b{font-size:1.05rem}
+.fv-steps span{color:var(--muted); font-size:.95rem}
+.fv-terms{display:grid; gap:.6rem; margin:0; padding:1.2rem 1.4rem 1.2rem 2.6rem; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); color:var(--muted); line-height:1.5}
+.fv-terms b{color:var(--ink)}
+.fv-terms a{color:var(--ink)}
+.fv-table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+.fv-table-wrap{overflow-x:auto; border-radius:var(--r); border:1px solid var(--line); background:var(--surface)}
+.fv-table th,.fv-table td{padding:.75rem 1rem; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap}
+.fv-table th:first-child,.fv-table td:first-child{text-align:left}
+.fv-table thead th{font:700 .72rem/1.2 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.fv-table tbody tr:last-child td{border-bottom:0}
+.fv-table td.hl{color:var(--signal); font-weight:700}
+.fv-cta{display:flex; flex-wrap:wrap; gap:.75rem; align-items:center}
+.lc-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem}
+@media (max-width:760px){.lc-grid{grid-template-columns:minmax(0,1fr)}}
+.lc-card{padding:1.2rem 1.3rem; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); display:grid; gap:.5rem; align-content:start}
+.lc-card h2,.lc-card h3{font-size:1.2rem; margin:0}
+.lc-card p{margin:0; color:var(--muted)}
+.lc-links{display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; margin:0; padding:0}
+.lc-links a{display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border-radius:999px; border:1.5px solid #FFFFFF26; background:#FFFFFF0F; color:var(--ink); text-decoration:none; font-weight:600}
+@media (hover:hover){.lc-links a:hover{border-color:var(--signal)}}
+.lc-towns{padding-top:clamp(2rem,5vw,3rem)}
+.page-sec{padding-block:clamp(2rem,5vw,3.5rem)}
+.page-sec .head{margin-bottom:1.4rem}
+.foot-towns{margin-top:.9rem!important}
+.fv-card .btn:not(.btn-signal),.fv-cta .btn-ghost{background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(242,238,230,.28)}
+@media (hover:hover){.fv-card .btn:not(.btn-signal):hover{box-shadow:inset 0 0 0 1px #E9C46A; color:#FFE9A8}}

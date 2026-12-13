@@ -22,17 +22,20 @@
     el.animate([{transform:'translateX('+(dir*32)+'px)',opacity:.35},{transform:'none',opacity:1}],{duration:220,easing:EASE}); }
 
   // Priser, rabat og SMS-links (kun på Priser og booking)
-  if(document.getElementById('first')){
+  if(document.getElementById('first')&&window.VB){
   const PHONE='+4561302294';
-  const sizeNames={car:'personbil',big:'store bil',van:'varevogn'};
+  // Priserne kommer fra prisdata.js. Velkomstrabatten kan kun slås til, indtil den udløber.
+  const W=VB.WELCOME.pct, disc=p=>Math.round(p*(100-W)/100);
   const firstBox=document.getElementById('first');
+  if(!VB.welcomeActive()){ firstBox.checked=false; const pr=document.querySelector('.promo'); if(pr) pr.remove(); }
+  const sizeNames={car:'personbil',big:'store bil',van:'varevogn'};
   let size='car';
-  const kr=n=>n.toLocaleString('da-DK')+' kr.';
+  const kr=VB.kr;
   const smsHref=body=>'sms:'+PHONE+'?&body='+encodeURIComponent(body);
 
   function smsText(pkg,price,first){
     const lines=['Hej Viktor!','',
-      'Jeg vil gerne bestille '+pkg+' til min '+sizeNames[size]+' ('+(first?kr(Math.round(price*.8))+' med 20 % rabat på første vask':kr(price))+').'];
+      'Jeg vil gerne bestille '+pkg+' til min '+sizeNames[size]+' ('+(first?kr(disc(price))+' med '+W+' % rabat på første vask':kr(price))+').'];
     if(first) lines.push('Det er vores første vask hos dig.');
     lines.push('','Antal biler: ','Adresse: ','Det passer mig bedst: ','','Venlig hilsen');
     return lines.join('\n');
@@ -42,14 +45,14 @@
     const first=firstBox.checked;
     document.querySelectorAll('.prog').forEach(card=>{
       const el=card.querySelector('[data-price]');
-      const price=JSON.parse(el.dataset.price)[size];
+      const price=(VB.PRICES[size]||{})[el.dataset.key];
       card.hidden=price===undefined;
       if(price===undefined) return;
       const wrap=el.parentElement;
       let old=wrap.querySelector('s'); if(!old){old=document.createElement('s');wrap.prepend(old)}
       let tag=wrap.querySelector('.disc'); if(!tag){tag=document.createElement('span');tag.className='disc';tag.textContent='første vask';wrap.append(tag)}
       old.textContent=kr(price); old.hidden=!first;
-      const nv=String(first?Math.round(price*.8):price);
+      const nv=VB.num(first?disc(price):price);
       if(el.textContent!==nv){ el.textContent=nv; if(el.dataset.ready) bump(el); }
       el.dataset.ready='1';
       wrap.classList.toggle('is-first',first);
@@ -105,6 +108,15 @@
     box.innerHTML=REVIEWS.slice(0,3).map(r=>'<article class="r-card"><span class="stars-row" role="img" aria-label="'+r.stars+' af 5 stjerner">'+starSvg(r.stars,18)+'</span><p>'+esc(r.text)+'</p><div class="r-meta"><b>'+esc(maskName(r.name))+'</b><span>'+(r.date?new Date(r.date+'T12:00').toLocaleDateString('da-DK',{day:'numeric',month:'long'}):'')+'</span></div></article>').join('');
   })();
 
+  // Lokale sider: anmeldelser fra kunder i området (kun rigtige anmeldelser fra REVIEWS)
+  (function(){
+    const box=document.getElementById('town-reviews'); if(!box) return;
+    const towns=box.dataset.town.split(',');
+    const rs=REVIEWS.filter(r=>towns.some(t=>r.name.includes(t)));
+    if(!rs.length){ const s=document.getElementById('lc-rev'); if(s) s.remove(); return; }
+    box.innerHTML=rs.slice(0,3).map(r=>'<article class="r-card"><span class="stars-row" role="img" aria-label="'+r.stars+' af 5 stjerner">'+starSvg(r.stars,18)+'</span><p>'+esc(r.text)+'</p><div class="r-meta"><b>'+esc(maskName(r.name))+'</b><span>'+(r.date?new Date(r.date+'T12:00').toLocaleDateString('da-DK',{day:'numeric',month:'long'}):'')+'</span></div></article>').join('');
+  })();
+
   // Samlet rating øverst på forsiden
   (function(){
     const el=document.getElementById('hero-rating');
@@ -152,274 +164,6 @@
       const body=['Anmeldelse til Viktors Bilpleje','','★'.repeat(stars)+'☆'.repeat(5-stars)+' ('+stars+'/5)','Navn: '+name.value.trim(),'',text.value.trim(),'','Jeg giver lov til, at anmeldelsen bliver vist på hjemmesiden.'].join('\n');
       location.href=smsHref(body);
     });
-  })();
-
-  // Bestillingsformular: SMS'en skrives ud fra valgene
-  (function(){
-    const f=document.getElementById('order'); if(!f) return;
-    const PRICES={car:{udv:250,uvoks:300,ind:300,fuld:500,voks:600},big:{udv:350,uvoks:400,ind:400,fuld:600,voks:700},van:{ind:250}};
-    const PKG={udv:'Standard Udvendig',uvoks:'Premium Udvendig',ind:'Standard Indvendig',fuld:'Standardvask',voks:'Premiumvask'};
-    const SIZE={car:'Personbil',big:'Store biler',van:'Varevogn (kun førerkabinen)'};
-    const $=id=>document.getElementById(id);
-    const pkg=$('o-pkg'), size=$('o-size'), count=$('o-count'), first=$('o-first'), hose=$('o-hose');
-    const krf=n=>n.toLocaleString('da-DK')+' kr.';
-    const extra=$('o-extra'); let rowId=0; let wz=null;
-    const PKGOPT='<option value="voks">Premiumvask</option><option value="fuld">Standardvask</option><option value="udv">Standard Udvendig</option><option value="uvoks">Premium Udvendig</option><option value="ind">Standard Indvendig</option>';
-    const SIZEOPT='<option value="car">Personbil</option><option value="big">Store biler</option><option value="van">Varevogn</option>';
-    const TICK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>';
-    const PKGPRICE={udv:'{"car":250,"big":350}',uvoks:'{"car":300,"big":400}',ind:'{"car":300,"big":400,"van":250}',fuld:'{"car":500,"big":600}',voks:'{"car":600,"big":700}'};
-    function addRow(opt){
-      opt=opt&&opt.size?opt:{};
-      const i=++rowId, d=document.createElement('div'); d.className='o-row'+(opt.auto?' wz-auto':''); if(opt.auto) d.dataset.auto=opt.size;
-      const sz='r-size-'+i, pk='r-pkg-'+i, ct='r-count-'+i;
-      const seg=Object.entries({car:'Personbil',big:'Stor bil',van:'Varevogn'}).map(([v,t])=>'<button type="button" class="wz-seg" data-for="'+sz+'" data-value="'+v+'" aria-pressed="false">'+t+'</button>').join('');
-      const chips=Object.keys(PKG).map(v=>'<button type="button" class="wz-pchip" data-for="'+pk+'" data-value="'+v+'" data-price=\''+PKGPRICE[v]+'\' data-size-from="'+sz+'" aria-pressed="false"><span class="wz-tick">'+TICK+'</span><b>'+PKG[v]+'</b><span class="wz-price mono"></span></button>').join('');
-      d.innerHTML='<div class="o-row-head"><span>Bil '+(extra.children.length+2)+'</span><button type="button" class="o-del">Fjern</button></div>'+
-        '<div class="wz-segs" role="group" aria-label="Biltype">'+seg+'</div>'+
-        '<div class="wz-pchips" role="group" aria-label="Pakke">'+chips+'</div>'+
-        '<div class="o-field wz-count"><label for="'+ct+'">Antal</label><div class="wz-stepper"><button type="button" data-target="'+ct+'" data-step="-1" aria-label="Én bil færre">−</button><input id="'+ct+'" class="r-count" type="number" inputmode="numeric" min="1" max="10" value="1"><button type="button" data-target="'+ct+'" data-step="1" aria-label="Én bil mere">+</button></div></div>'+
-        '<div class="o-row-grid wz-native"><div class="o-field"><label for="'+pk+'">Pakke</label><select id="'+pk+'" class="r-pkg">'+PKGOPT+'</select></div>'+
-        '<div class="o-field"><label for="'+sz+'">Biltype</label><select id="'+sz+'" class="r-size">'+SIZEOPT+'</select></div></div>';
-      d.querySelector('.r-size').value=opt.size||size.value;
-      d.querySelector('.r-pkg').value=opt.auto?(opt.size==='van'?'ind':(opt.pkg||pkg.value)):(pkg.value==='ind'?'fuld':'ind');
-      if(opt.count) d.querySelector('.r-count').value=opt.count;
-      d.querySelector('.o-del').addEventListener('click',()=>{ const a=d.dataset.auto; d.remove(); if(a&&wz) wz.dropType(a); renumber(); render(); if(wz) wz.sync(); $('o-add').focus();});
-      if(opt.auto){ const firstManual=[...extra.children].find(r=>!r.dataset.auto); extra.insertBefore(d,firstManual||null); } else extra.appendChild(d);
-      renumber(); if(opt.quiet) return d;
-      render(); if(wz) wz.sync();
-      if(!REDUCE && d.animate) d.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:220,easing:EASE});
-      d.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'nearest'});
-      (d.querySelector('.wz-seg[aria-pressed="true"]')||d.querySelector('.wz-seg')).focus({preventScroll:true});
-    }
-    function renumber(){[...extra.children].forEach((r,k)=>{ const a=r.dataset.auto, n=r.querySelector('.r-count').value; r.querySelector('.o-row-head span').textContent=a?SIZE[a].replace(' (kun førerkabinen)','')+(n>1?' × '+n:''):'Ekstra bil'; });}
-    $('o-add').addEventListener('click',()=>addRow());
-    function rows(){
-      const list=[{p:pkg,s:size,c:count},...[...extra.children].map(r=>({p:r.querySelector('.r-pkg'),s:r.querySelector('.r-size'),c:r.querySelector('.r-count')}))];
-      return list.map(({p,s,c})=>{
-        const van=s.value==='van';
-        [...p.options].forEach(o=>o.disabled=van&&o.value!=='ind'); if(van) p.value='ind';
-        const n=Math.min(10,Math.max(1,parseInt(c.value,10)||1));
-        return {pkg:p.value,size:s.value,n,price:PRICES[s.value][p.value]*n};
-      });
-    }
-    function render(){
-      const R=rows();
-      const inside=R.filter(r=>r.pkg!=='udv'&&r.pkg!=='uvoks');
-      const nonVan=R.filter(r=>r.size!=='van').reduce((a,r)=>a+r.n,0), cars=R.reduce((a,r)=>a+r.n,0);
-      const noIn=!inside.length, allVan=!nonVan;
-      $('o-dog').disabled=noIn; $('o-dog-wrap').classList.toggle('off',noIn); if(noIn) $('o-dog').checked=false;
-      $('o-addon-hint').hidden=!noIn;
-      $('o-addon-hint').textContent='Hund kan vælges til pakker med indvendig vask.';
-      $('o-van').hidden=!R.some(r=>r.size==='van'); $('o-hose-wrap').hidden=allVan; if(allVan) hose.checked=false;
-      const wash=R.reduce((a,r)=>a+r.price,0);
-      const hoseX=hose.checked?50*nonVan:0;                  // vask hos Viktor +50 kr. pr. bil
-      const dirtyX=$('o-dirty')&&$('o-dirty').checked?150*cars:0; // ekstra beskidt +150 kr. pr. bil
-      const full=wash+hoseX+dirtyX;
-      const price=(first.checked?Math.round(wash*.8):wash)+hoseX+dirtyX;  // rabatten gælder selve vasken
-      const op=$('o-price'), opv=krf(price);
-      if(op.textContent!==opv){ const had=op.dataset.ready; op.textContent=opv; if(had) bump(op); }
-      op.dataset.ready='1';
-      $('o-old').textContent=krf(full); $('o-old').hidden=!first.checked;
-      const order=R.length===1?['Pakke: '+PKG[R[0].pkg],'Biltype: '+SIZE[R[0].size],'Antal biler: '+R[0].n]
-        :R.map((r,k)=>(k+1)+'. '+PKG[r.pkg]+', '+SIZE[r.size]+', '+r.n+' '+(r.n>1?'biler':'bil')+' ('+krf(r.price)+')');
-      const lines=['Hej Viktor!','','Jeg vil gerne bestille:',...order,
-        'Pris i alt: '+krf(price)+(first.checked?' (20 % rabat på første vask, normalt '+krf(full)+')':'')];
-      if(hoseX) lines.push('Heraf '+krf(hoseX)+' for vask hjemme hos dig.');
-      if(dirtyX) lines.push('Heraf '+krf(dirtyX)+' i gebyr, fordi '+(cars>1?'bilerne er':'bilen er')+' ekstra beskidt'+(cars>1?'e':'')+'.');
-      if(first.checked) lines.push('Det er vores første vask hos dig.');
-      if($('o-dog').checked) lines.push('Der er hundehår i bilen, så der kommer et tillæg på op til 150 kr.');
-      if(hoseX) lines.push('Vi har ingen vandslange, så '+(cars>1?'bilerne':'bilen')+' skal vaskes hjemme hos dig.');
-      if($('o-pay')&&$('o-pay').value) lines.push('Betaling: '+$('o-pay').value+'.');
-      lines.push('','Adresse: '+($('o-addr').value.trim()),'Det passer mig bedst: '+($('o-when').value.trim()),'','Venlig hilsen'); const nm=$('o-name')&&$('o-name').value.trim(); if(nm) lines.push(nm);
-      const body=lines.join('\n');
-      $('o-preview').textContent=body;
-      $('sms').href=smsHref(body);
-    }
-    f.addEventListener('input',render); f.addEventListener('change',render);
-    f.addEventListener('submit',e=>e.preventDefault());
-
-    // Bestilling i trin: bil → pakke → tilvalg → tid og sted → send.
-    // Uden JavaScript vises alle felter på én gang som før.
-    wz=(function(){
-      const steps=[...f.querySelectorAll('.wz-step')];
-      if(steps.length<2) return null;
-      const prog=$('wz-prog'), back=$('wz-back'), next=$('wz-next'), sum=$('wz-sum');
-      f.classList.add('wz-on'); prog.hidden=false;
-      let cur=0, reached=0;
-      prog.innerHTML=steps.map((s,i)=>'<li><button type="button" data-i="'+i+'"><span class="wz-num">'+(i+1)+'</span><span class="wz-lbl">'+s.dataset.title+'</span></button></li>').join('');
-      const progBtns=[...prog.querySelectorAll('button')];
-      progBtns.forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.i; if(i<=reached) go(i); }));
-
-      // Kort og knapper i stedet for rullemenuer (gælder også ekstra biler)
-      f.addEventListener('click',e=>{
-        const c=e.target.closest('[data-for]');
-        if(c && f.contains(c) && !c.disabled){
-          const sel=$(c.dataset.for); sel.value=c.dataset.value; sel.dispatchEvent(new Event('change',{bubbles:true}));
-          return;
-        }
-        const st=e.target.closest('[data-target]');
-        if(st && f.contains(st)){ const inp=$(st.dataset.target); inp.value=Math.min(10,Math.max(1,(parseInt(inp.value,10)||1)+(+st.dataset.step))); inp.dispatchEvent(new Event('input',{bubbles:true})); }
-      });
-      function sync(){
-        f.querySelectorAll('[data-for]').forEach(c=>{
-          const sel=$(c.dataset.for); if(!sel) return;
-          c.setAttribute('aria-pressed',sel.value===c.dataset.value);
-          if(c.dataset.price){
-            const sid=c.dataset.sizeFrom||'o-size', row=c.closest('.o-row');
-            const n=+(row?row.querySelector('.r-count').value:count.value)||1;
-            const p=JSON.parse(c.dataset.price)[$(sid).value];
-            c.disabled=p===undefined; c.hidden=p===undefined;
-            c.querySelector('.wz-price').textContent=p===undefined?'':(n>1?n+' × ':'')+krf(p);
-          }
-        });
-        const ml=$('wz-main-lbl');
-        if(ml){ ml.hidden=!extra.children.length; ml.textContent=SIZE[size.value].replace(' (kun førerkabinen)','')+(count.value>1?' × '+count.value:''); }
-        // opsummering på sidste trin
-        if(sum){
-          const R=rows(), row=(k,v)=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>';
-          const ex=[]; if(first.checked) ex.push('Første vask (−20 %)'); if(hose.checked) ex.push('Vask hos Viktor');
-          if($('o-dirty').checked) ex.push('Ekstra beskidt'); if($('o-dog').checked) ex.push('Hundehår');
-          const DUR={udv:'ca. 30 min – 1 time',uvoks:'ca. 30 min – 1 time + voks',ind:'ca. 1–2 timer',fuld:'ca. 2–3 timer',voks:'ca. 2–3 timer + voks'};
-          const dur=r=>(r.size==='van'&&r.pkg==='ind'?'ca. 1–1½ time':DUR[r.pkg])+(r.n>1?' pr. bil':'');
-          const row2=(k,v,sub)=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'<small>'+esc(sub)+'</small></dd></div>';
-          sum.innerHTML=R.map(r=>row2(r.n+' × '+SIZE[r.size].replace(' (kun førerkabinen)',''),PKG[r.pkg],'Forventet tid: '+dur(r))).join('')
-            +(ex.length?row('Tilvalg',ex.join(', ')):'')
-            +row('Hvornår',$('o-when').value.trim()||'Ikke valgt')+row('Adresse',$('o-addr').value.trim()||'Mangler')+row('Navn',($('o-name')&&$('o-name').value.trim())||'Ikke skrevet')+row('Betaling',($('o-pay')&&$('o-pay').value)||'Ikke valgt')
-            +'<div class="wz-sum-total"><dt>Pris i alt</dt><dd class="mono">'+esc($('o-price').textContent)+'</dd></div>';
-        }
-        syncWhen(); syncPay();
-      }
-      // Efter tryk på Send SMS: vis at beskeden er klar (vi kan ikke se, om den er sendt)
-      const smsBtn=$('sms'), done=$('wz-done');
-      if(smsBtn&&done) smsBtn.addEventListener('click',()=>{ setTimeout(()=>{ done.hidden=false; if(!REDUCE&&done.animate) done.animate([{opacity:0,transform:'translateY(6px) scale(.98)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE}); },500); });
-      const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-      // Trin 1: vælg alle de biltyper, der skal vaskes – hver med sit eget antal
-      const types={}; types[size.value]=Math.max(1,parseInt(count.value,10)||1);
-      const typeEls=[...f.querySelectorAll('.wz-type')];
-      function renderTypes(){
-        typeEls.forEach(t=>{ const k=t.dataset.size, n=types[k]||0;
-          t.querySelector('.wz-tgl').setAttribute('aria-pressed',n>0);
-          t.classList.toggle('on',n>0);
-          t.querySelector('.wz-tcount').hidden=!n; t.querySelector('.wz-tnum').textContent=n||1; });
-      }
-      function applyTypes(){
-        const sel=['car','big','van'].filter(k=>types[k]);
-        const main=sel[0], autos=[...extra.children].filter(r=>r.dataset.auto);
-        if(size.value!==main){
-          const r=autos.find(r=>r.dataset.auto===main); if(r) pkg.value=r.querySelector('.r-pkg').value;
-          size.value=main;
-        }
-        count.value=types[main];
-        autos.forEach(r=>{ if(!sel.slice(1).includes(r.dataset.auto)) r.remove(); });
-        sel.slice(1).forEach(k=>{
-          let r=[...extra.children].find(r=>r.dataset.auto===k);
-          if(!r) r=addRow({size:k,count:types[k],auto:true,quiet:true,pkg:pkg.value});
-          r.querySelector('.r-count').value=types[k];
-        });
-        renumber(); render(); renderTypes(); sync();
-      }
-      typeEls.forEach(t=>{
-        const k=t.dataset.size;
-        t.querySelector('.wz-tgl').addEventListener('click',()=>{
-          if(types[k]){ if(Object.values(types).filter(Boolean).length<2){ const h=$('wz-type-hint'); h.hidden=false; bump(h); return; } types[k]=0; }
-          else types[k]=1;
-          $('wz-type-hint').hidden=true; applyTypes();
-        });
-        t.querySelectorAll('[data-tstep]').forEach(b=>b.addEventListener('click',()=>{
-          types[k]=Math.min(10,Math.max(1,(types[k]||1)+(+b.dataset.tstep))); applyTypes();
-        }));
-      });
-      function dropType(k){ types[k]=0; if(!Object.values(types).some(Boolean)) types[size.value]=1; renderTypes(); }
-      function resetTypes(){ Object.keys(types).forEach(k=>types[k]=0); types[size.value]=Math.max(1,parseInt(count.value,10)||1); [...extra.children].filter(r=>r.dataset.auto).forEach(r=>r.remove()); renumber(); render(); renderTypes(); }
-      renderTypes();
-
-      // Hurtigvalg af tid
-      // Dag og tid: de næste weekender som knapper + formiddag/eftermiddag, eller skriv selv
-      const days=$('wz-days'), parts=$('wz-parts'), when=$('o-when');
-      const WD=['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'], MO=['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
-      // FØRSTE LEDIGE DAG: ret datoen her, når der er fuldt booket (år-måned-dag)
-      const FIRST_FREE='2026-12-01';
-      // OPTAGEDE DAGE: dage der ikke kan vælges (år-måned-dag)
-      const BOOKED=['2026-12-05','2026-12-06','2026-12-12','2026-12-13','2026-12-19','2026-12-20','2026-12-26','2027-01-03'];
-      const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-      const opts=[]; const t0=new Date(); t0.setHours(12,0,0,0); t0.setDate(t0.getDate()+1);
-      const ff=new Date(FIRST_FREE+'T12:00'); const start=ff>t0?ff:t0;
-      for(let k=0;k<=27&&opts.length<8;k++){ const d=new Date(start); d.setDate(d.getDate()+k); if((d.getDay()===6||d.getDay()===0) && !BOOKED.includes(isoD(d))) opts.push(d); }
-      const full=$('wz-full'); if(full && ff>t0){ full.hidden=false; full.querySelector('b').textContent='Fuldt booket indtil '+ff.getDate()+'. '+MO[ff.getMonth()]+'.'; }
-      const longTxt=d=>WD[d.getDay()][0].toUpperCase()+WD[d.getDay()].slice(1)+' d. '+d.getDate()+'. '+MO[d.getMonth()];
-      const shortTxt=d=>WD[d.getDay()].slice(0,3)+' '+d.getDate()+'. '+MO[d.getMonth()].slice(0,3);
-      days.innerHTML=opts.map(d=>'<button type="button" class="wz-chip" data-day="'+longTxt(d)+'" aria-pressed="false">'+shortTxt(d).replace(/^./,c=>c.toUpperCase())+'</button>').join('')+'<button type="button" class="wz-chip" data-day="Hurtigst muligt" aria-pressed="false">Hurtigst muligt</button>';
-      parts.innerHTML=['Formiddag','Eftermiddag'].map(p=>'<button type="button" class="wz-chip" data-part="'+p.toLowerCase()+'" aria-pressed="false">'+p+'</button>').join('');
-      let selDay='', selPart='';
-      const composeWhen=()=>{ when.value=selDay==='Hurtigst muligt'?selDay:(selDay?selDay+(selPart?', '+selPart:''):(selPart?selPart[0].toUpperCase()+selPart.slice(1):'')); when.dispatchEvent(new Event('input',{bubbles:true})); };
-      days.addEventListener('click',e=>{ const b=e.target.closest('[data-day]'); if(!b) return; selDay=selDay===b.dataset.day?'':b.dataset.day; if(selDay==='Hurtigst muligt') selPart=''; composeWhen(); });
-      parts.addEventListener('click',e=>{ const b=e.target.closest('[data-part]'); if(!b) return; selPart=selPart===b.dataset.part?'':b.dataset.part; if(selDay==='Hurtigst muligt') selDay=''; composeWhen(); });
-      when.addEventListener('input',e=>{ if(e.isTrusted){ selDay=''; selPart=''; } });
-      function syncWhen(){
-        days.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.day===selDay));
-        parts.querySelectorAll('[data-part]').forEach(b=>{ b.setAttribute('aria-pressed',b.dataset.part===selPart); b.disabled=selDay==='Hurtigst muligt'; });
-      }
-      // Betaling: kontant eller MobilePay
-      const pay=$('o-pay'), payBtns=[...f.querySelectorAll('[data-pay]')];
-      payBtns.forEach(b=>b.addEventListener('click',()=>{ pay.value=pay.value===b.dataset.pay?'':b.dataset.pay; f.dispatchEvent(new Event('change')); }));
-      function syncPay(){ payBtns.forEach(b=>{ const on=pay.value===b.dataset.pay; b.setAttribute('aria-checked',on); b.setAttribute('aria-pressed',on); }); }
-
-      function valid(i){
-        if(steps[i].dataset.title==='Tid og sted'){
-          const ok=!!$('o-addr').value.trim(); $('wz-addr-err').hidden=ok;
-          $('o-addr').setAttribute('aria-invalid',!ok); if(!ok) $('o-addr').focus();
-          return ok;
-        }
-        return true;
-      }
-      function go(i,quiet){
-        i=Math.max(0,Math.min(steps.length-1,i));
-        if(i>cur){ for(let k=cur;k<i;k++){ if(!valid(k)){ i=k; break; } } }
-        const dir=i>cur?1:-1, changed=i!==cur;
-        cur=i; reached=Math.max(reached,i);
-        steps.forEach((s,k)=>s.hidden=k!==i);
-        progBtns.forEach((b,k)=>{ b.parentElement.className=k<i?'done':k===i?'now':''; b.disabled=k>reached; if(k===i) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
-        back.hidden=i===0; next.hidden=i===steps.length-1;
-        next.textContent=i===steps.length-2&&innerWidth>420?'Se opsummering':'Næste';
-        sync();
-        if(changed && !quiet){
-          slideIn(steps[i],dir);
-          const card=$('bestil'), r=card.getBoundingClientRect();
-          if(r.top<0||r.top>innerHeight*.6) card.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});
-          const h=steps[i].querySelector('.wz-h'); h.tabIndex=-1; h.focus({preventScroll:true});
-        }
-      }
-      next.addEventListener('click',()=>go(cur+1));
-      // Ingen tilvalg: fjern alle afkrydsninger og gå videre
-      const skip=$('wz-skip');
-      if(skip) skip.addEventListener('click',()=>{
-        ['o-first','o-hose','o-dirty','o-dog'].forEach(id=>{ const c=$(id); if(c) c.checked=false; });
-        f.dispatchEvent(new Event('change')); go(cur+1);
-      });
-      back.addEventListener('click',()=>go(cur-1));
-      $('o-addr').addEventListener('input',()=>{ if($('o-addr').value.trim()){ $('wz-addr-err').hidden=true; $('o-addr').removeAttribute('aria-invalid'); } });
-      // Enter i et tekstfelt går videre i stedet for at gøre ingenting
-      f.addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target.matches('input:not([type=checkbox])')){ e.preventDefault(); go(cur+1); } });
-      f.addEventListener('input',()=>sync()); f.addEventListener('change',()=>sync());
-      go(0,true);
-      return {go,sync,dropType,reset:resetTypes};
-    })();
-    // Fra pakkekortene på Priser-siden: udfyld formularen og hop ned til den
-    const KEY={'Standard Udvendig':'udv','Premium Udvendig':'uvoks','Standard Indvendig':'ind','Standardvask':'fuld','Premiumvask':'voks'};
-    document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',e=>{
-      e.preventDefault();
-      const pressed=document.querySelector('.sizes button[aria-pressed="true"]');
-      if(pressed) size.value=pressed.dataset.size;
-      pkg.value=KEY[a.dataset.pkg];
-      const fb=document.getElementById('first'); if(fb) first.checked=fb.checked;
-      render(); if(wz){ wz.reset(); wz.go(2,true); }
-      document.getElementById('bestil').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-      // Ét sted at kigge: bestillingskortet lyser kort op, når man lander der
-      const card=document.getElementById('bestil');
-      if(!REDUCE && card){ card.classList.remove('staged'); setTimeout(()=>{ void card.offsetWidth; card.classList.add('staged'); setTimeout(()=>card.classList.remove('staged'),1300); },420); }
-    }));
-    render();
   })();
 
 

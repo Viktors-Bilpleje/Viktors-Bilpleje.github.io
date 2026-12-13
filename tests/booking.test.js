@@ -1,0 +1,140 @@
+const {chromium,devices}=require('playwright');
+const B='http://localhost:8765/';
+let fails=0; const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) fails++; };
+async function next(pg){ await pg.click('#bk-next'); await pg.waitForTimeout(80); }
+async function toCalendarPickJanSunday(pg){
+  // gå frem til januar 2027 og vælg søndag 10. januar
+  for(let i=0;i<3;i++){ if(await pg.$('[data-day="2027-01-10"]')) break; await pg.click('[data-mon="1"]'); }
+  await pg.click('[data-day="2027-01-10"]'); await pg.click('[data-time="Formiddag"]');
+}
+async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); return h?decodeURIComponent(h.split('body=')[1]):null; }
+(async()=>{
+  const br=await chromium.launch();
+  const ctx=await br.newContext({...devices['iPhone 13'],reducedMotion:'reduce'});
+  await ctx.route(/^(?!http:\/\/localhost)/,r=>r.abort());
+  const pg=await ctx.newPage(); const errs=[]; pg.on('pageerror',e=>errs.push(pg.url()+': '+e.message));
+
+  // 1. Almindelig booking af alle pakker (personbil) + pris
+  const P={voks:600,fuld:500,udv:250,uvoks:300,ind:300};
+  const N={voks:'Premiumvask',fuld:'Standardvask',udv:'Standard Udvendig',uvoks:'Premium Udvendig',ind:'Standard Indvendig'};
+  for(const k of Object.keys(P)){
+    await pg.goto(B+'book.html?pakke='+k);
+    const t=await pg.textContent('#bk-total'); ok(t.replace(/\s/g,' ')===P[k]+' kr.','almindelig '+N[k]+' pris '+t);
+  }
+  // Rækkefølge: Premiumvask først
+  await pg.goto(B+'book.html'); await next(pg);
+  const order=await pg.$$eval('.bk-pk-top b',x=>x.map(e=>e.textContent)); ok(order[0]==='Premiumvask'&&order.length===5,'almindelig pakkeorden '+order.join(', '));
+
+  // 2. Flere biler: 2 personbiler + 1 stor bil, individuelt pakkevalg, kørsel én gang
+  await pg.goto(B+'book.html');
+  await pg.click('[data-cnt="car"][data-d="1"]'); await pg.click('[data-type="big"]');
+  await pg.fill('[data-model="car-0"]','VW Golf');
+  await next(pg); // pakke: tab car-0 -> voks, car-1 -> udv, big-0 -> fuld
+  await pg.click('[data-tab="car-0"]'); await pg.click('[data-pkg="voks"]'); await pg.waitForTimeout(50); await pg.click('[data-pkg="udv"]'); await pg.waitForTimeout(50); await pg.click('[data-pkg="fuld"]'); await pg.waitForTimeout(700);
+  const step=await pg.textContent('#bk-where'); ok(/Tilvalg/.test(step),'auto videre til tilvalg ('+step+')');
+  await pg.click('[data-add="dirty"]'); // +150 x 3
+  await next(pg); await toCalendarPickJanSunday(pg);
+  ok(await pg.$eval('[data-day="2027-01-03"]',e=>e.disabled),'3. jan 2027 (fuldt booket) er spærret');
+  ok(!(await pg.$eval('[data-day="2027-01-10"]',e=>e.disabled)),'søndag 10. jan 2027 kan vælges');
+  ok(!(await pg.$eval('[data-day="2027-01-17"]',e=>e.disabled)),'søndag 17. jan 2027 kan vælges');
+  ok(!(await pg.$('text=Ingen søndage')),'ingen tekst om lukkede søndage');
+  await next(pg);
+  await pg.fill('#f-street','Testvej 1'); await pg.fill('#f-zip','3400'); await pg.fill('#f-city','Hillerød'); await pg.fill('#f-km','23');
+  ok(/\+50 kr/.test(await pg.textContent('#bk-km')),'23 km giver +50 kr. ('+await pg.textContent('#bk-km')+')');
+  await next(pg); await pg.fill('#f-name','Test Testesen'); await pg.fill('#f-note','Bilen står i carporten'); await next(pg);
+  // 600+250+600=1450 +450 dirty +50 drive = 1950
+  ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='1.950 kr.','flere biler total 1.950 kr. ('+await pg.textContent('#bk-total')+')');
+  let sms=await smsText(pg);
+  for(const s of ['Antal biler: 3','Premiumvask, Personbil','Standard Udvendig, Personbil','Standardvask, Stor bil','VW Golf','Bilen er ekstra beskidt (+450 kr.)','Køreafstand fra Blistrup: ca. 23 km, kørselstillæg +50 kr.','Forventet pris: 1.950 kr.','Dato: Søndag d. 10. januar, formiddag','Adresse: Testvej 1, 3400 Hillerød','Betaling: Kontant','Besked: Bilen står i carporten','Venlig hilsen\nTest Testesen'])
+    ok(sms.includes(s),'SMS indeholder "'+s.replace('\n',' / ')+'"');
+  ok((await pg.getAttribute('#bk-send','href')).startsWith('sms:+4561302294?&body='),'sms-link format sms:+4561302294?&body=');
+  ok(/%C3%B8|%C3%A6|%C3%A5/.test(await pg.getAttribute('#bk-send','href'))&&/%0A/.test(await pg.getAttribute('#bk-send','href')),'danske tegn og linjeskift URL-kodet');
+  ok((await pg.textContent('#bk-send')).includes('Åbn SMS og bestil'),'knaptekst "Åbn SMS og bestil"');
+  const mail=await pg.getAttribute('#bk-mail','href'); ok(mail.startsWith('mailto:viktorbilpleje@gmail.com?subject=')&&decodeURIComponent(mail).includes('Antal biler: 3'),'mail-alternativ');
+  // kopi
+  await ctx.grantPermissions(['clipboard-read','clipboard-write'],{origin:B});
+  await pg.click('#bk-copy'); await pg.waitForTimeout(100);
+  const clip=await pg.evaluate(()=>navigator.clipboard.readText()); ok(clip===sms,'Kopiér SMS-teksten kopierer hele beskeden');
+  // klik send -> SMS-klar visning (navigation til sms: blokeres i browseren)
+  await pg.evaluate(()=>{ document.getElementById('bk-send').addEventListener('click',e=>e.preventDefault()); });
+  await pg.click('#bk-send'); await pg.waitForTimeout(800);
+  const done=await pg.textContent('.bk-done'); ok(done.includes('Din SMS er klar')&&done.includes('Din tid er først bekræftet, når Viktor har svaret'),'bekræftelsesvisning siger "Din SMS er klar"');
+  ok(!/booking er modtaget|er bekræftet!/i.test(done),'påstår ikke at bookingen er bekræftet');
+
+  // 11. kørselsgebyrer (funktion)
+  const fees=await pg.evaluate(()=>[0,20,20.5,40,41,60,61,80,81].map(k=>VB.driveFee(k)));
+  ok(JSON.stringify(fees)==='[0,0,50,50,100,100,150,150,200]','kørselsgebyr 0/20/20.5/40/41/60/61/80/81 km = '+fees);
+
+  // ukendt afstand
+  await pg.goto(B+'book.html?pakke=fuld'); await next(pg); await pg.waitForTimeout(600);
+  const w=await pg.textContent('#bk-where'); if(/Pakke/.test(w)) await next(pg);
+  await next(pg); await toCalendarPickJanSunday(pg); await next(pg);
+  await pg.fill('#f-street','X 1'); ok(/bekræfter Viktor den endelige kørselspris/.test(await pg.textContent('#bk-km')),'ukendt afstand: Viktor bekræfter');
+  await next(pg); await pg.fill('#f-name','A'); await next(pg);
+  sms=await smsText(pg); ok(sms.includes('Køreafstand: ved ikke'),'SMS: køreafstand ukendt');
+  ok(/Viktor bekræfter den endelige kørselspris/.test(await pg.textContent('.bk-sum')),'opsummering: kørsel bekræftes');
+
+  // 12. tillæg: ingen vandslange 2 biler + hundehår
+  await pg.goto(B+'book.html?pakke=ind'); await pg.click('[data-cnt="car"][data-d="1"]'); await next(pg); await pg.click('[data-pkg="ind"]'); await pg.waitForTimeout(80); await pg.click('[data-pkg="ind"]'); await pg.waitForTimeout(700);
+  await pg.click('[data-add="nohose"]'); await pg.click('[data-add="dog"]');
+  ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='700 kr.','2× indvendig + vandslange 2×50 = 700 kr. ('+await pg.textContent('#bk-total')+')');
+  ok((await pg.$$('[data-add="first"]')).length===1,'velkomstrabat kan vælges før 31. jan 2027');
+
+  // 19. velkomstrabat udløber
+  await pg.goto(B+'book.html?pakke=voks&foerste=1&dato=2027-01-31'); ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='480 kr.','31. jan: foerste=1 giver 20 % (480 kr.)');
+  await pg.goto(B+'book.html?pakke=voks&foerste=1&dato=2027-02-01'); ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='600 kr.','1. feb: foerste=1 virker ikke længere (600 kr.)');
+  await next(pg); await pg.waitForTimeout(600); ok((await pg.$$('[data-add="first"]')).length===0,'1. feb: velkomstrabat ikke valgbar');
+  for(const p of ['index.html','priser.html','book.html']){
+    await pg.goto(B+p+'?dato=2027-02-01'); const txt=await pg.evaluate(()=>document.body.innerText);
+    ok(!/20 %|20 % rabat|31\. jan/.test(txt),p+' efter udløb: ingen tekst om 20 %/31. januar');
+    ok(!/Book inden 1\. januar|Book før 1\. januar/.test(txt),p+' efter 1. jan: ingen "Book inden 1. januar"');
+  }
+  await pg.goto(B+'index.html?dato=2027-02-01'); const ldtxt=await pg.evaluate(()=>[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>s.textContent).join('')); ok(!/rabat første gang/.test(ldtxt),'FAQ JSON-LD uden velkomstrabat efter udløb');
+  await pg.goto(B+'priser.html?dato=2027-02-01'); ok(!(await pg.$('#first')),'prisside: rabatkontakt fjernet efter udløb');
+  await pg.goto(B+'priser.html?dato=2027-01-15'); ok(!!(await pg.$('#first')),'prisside: rabatkontakt vises før udløb');
+  await pg.goto(B+'index.html?dato=2026-12-20'); ok(/Book inden 1\. januar/.test(await pg.evaluate(()=>document.body.innerText)),'før 1. jan: "Book inden 1. januar" vises stadig');
+
+  // ===== FAST VASK =====
+  const FP={voks:{car:[600,510,1620,180],big:[700,595,1890,210]},fuld:{car:[500,425,1350,150],big:[600,510,1620,180]}};
+  for(const pk of ['voks','fuld']) for(const sz of ['car','big']) for(const iv of ['1','2','3']){
+    await pg.goto(B+`fast-book.html?pakke=${pk}&bil=${sz}`);
+    const types=await pg.$$eval('.bk-tile b',x=>x.map(e=>e.textContent)); 
+    if(pk==='voks'&&sz==='car'&&iv==='1') ok(!types.includes('Varevogn'),'fast: varevogn kan ikke vælges ('+types+')');
+    await next(pg);
+    const pks=await pg.$$eval('.bk-pk-top b',x=>x.map(e=>e.textContent));
+    if(sz==='car'&&iv==='1'&&pk==='voks') ok(JSON.stringify(pks)==='["Premiumvask","Standardvask"]','fast: kun Premiumvask (først) og Standardvask');
+    await pg.click(`[data-pkg="${pk}"]`); await pg.waitForTimeout(700);
+    if(iv==='1'&&pk==='voks'&&sz==='car'){ await next(pg); ok(!(await pg.$eval('#bk-err',e=>e.hidden)),'fast: interval skal vælges'); ok((await pg.$$('[data-add="first"]')).length===0,'fast: velkomstrabat kan ikke vælges'); }
+    await pg.click(`[data-iv="${iv}"]`); await next(pg);
+    await toCalendarPickJanSunday(pg); await next(pg);
+    await pg.fill('#f-street','Vej 2'); await pg.fill('#f-km','10'); await next(pg); await pg.fill('#f-name','Fast Kunde'); await next(pg);
+    const [f,s2,m,sv]=FP[pk][sz]; const fmt=n=>n.toLocaleString('da-DK');
+    const sum=await pg.textContent('.bk-fast');
+    ok(sum.includes(fmt(f)+' kr.')&&sum.includes(fmt(s2)+' kr.')&&sum.includes(fmt(m)+' kr.')&&sum.includes('sparer '+fmt(sv)+' kr.'),`fast ${pk}/${sz}/interval ${iv}: ${fmt(f)} → ${fmt(s2)}, min ${fmt(m)}, spar ${fmt(sv)}`);
+    if(sz==='car'&&iv!=='1') continue;
+    // accept påkrævet
+    ok(await pg.getAttribute('#bk-send','href')===null&&await pg.getAttribute('#bk-send','aria-disabled')==='true','fast: SMS-knap låst før accept');
+    await pg.click('#bk-send'); await pg.waitForTimeout(150);
+    ok(!(await pg.$eval('#bk-acc-err',e=>e.hidden))&&!(await pg.$('.bk-done')),'fast: klik uden accept viser fejl og åbner ikke SMS');
+    await pg.check('#f-accept'); await pg.waitForTimeout(50);
+    const s=await smsText(pg);
+    const ivn={'1':'hver måned','2':'hver anden måned','3':'hver tredje måned'}[iv];
+    for(const t of ['fast vaskeaftale','FAST VASKEAFTALE','Interval: '+ivn,'Første vask til normalpris: '+fmt(f)+' kr.','Fra anden vask: '+fmt(s2)+' kr. (15 % rabat','Minimum 3 vaske efter de gældende aftalevilkår: '+fmt(m)+' kr. uden kørsel og tillæg','accepterer vilkårene for fast vaskeaftale','Antal biler: 1','Køreafstand fra Blistrup: ca. 10 km, kørselstillæg 0 kr.','Betaling: Kontant efter hver vask'])
+      ok(s&&s.includes(t),`fast SMS (${pk}/${sz}/${iv}) indeholder "${t}"`);
+  }
+  // fast: ugyldig pakke i URL -> premium
+  await pg.goto(B+'fast-book.html?pakke=udv'); await next(pg);
+  ok((await pg.$$eval('.bk-pk.on .bk-pk-top b',x=>x.map(e=>e.textContent)))[0]==='Premiumvask','fast: ?pakke=udv giver ikke udvendig (falder tilbage til Premiumvask)');
+  ok(!(await pg.$('[data-pkg="udv"],[data-pkg="uvoks"],[data-pkg="ind"]')),'fast: ingen udvendig/indvendig-pakker');
+  // fast: to biler, rabat kun på vask, kørsel én gang
+  await pg.goto(B+'fast-book.html?pakke=voks'); await pg.click('[data-type="big"]'); await next(pg);
+  await pg.click('[data-tab="car-0"]'); await pg.click('[data-pkg="voks"]'); await pg.waitForTimeout(80); await pg.click('[data-pkg="fuld"]'); await pg.waitForTimeout(700);
+  await pg.click('[data-iv="2"]'); await pg.click('[data-add="dirty"]'); await next(pg); await toCalendarPickJanSunday(pg); await next(pg);
+  await pg.fill('#f-street','V 3'); await pg.fill('#f-km','45'); await next(pg); await pg.fill('#f-name','To Biler'); await next(pg);
+  // vask 600+600=1200; fra anden 510+510=1020; dirty 300; kørsel 100 (én gang)
+  ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='1.600 kr.','fast 2 biler første vask 1.600 kr. (1200+300+100)');
+  const sum2=await pg.textContent('.bk-sum'); ok(sum2.includes('1.020 kr.')&&sum2.includes('3.240 kr.')&&sum2.includes('1.420 kr.'),'fast 2 biler: fra anden 1.020, min 3.240, fra anden inkl. tillæg 1.420');
+
+  ok(errs.length===0,'ingen JavaScript-fejl ('+errs.join(' | ')+')');
+  await br.close(); console.log(fails?fails+' FEJL':'ALLE TESTS BESTÅET'); process.exit(fails?1:0);
+})();
