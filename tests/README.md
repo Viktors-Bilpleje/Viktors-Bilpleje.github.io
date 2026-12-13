@@ -1,0 +1,11 @@
+# Browsertests (Playwright)
+
+Kør fra repo-roden med en lokal server:
+
+```
+python3 -m http.server 8765 &
+node tests/booking.test.js   # almindelig booking, fast vask, priser, SMS, kalender, velkomstrabat
+node tests/side.test.js      # links, menuer, SEO, sitemap, priser på alle sider, galleri, anmeldelser
+```
+
+Datoer kan testes med `?dato=2027-02-01` i adressen. Det virker kun på localhost, ikke på den rigtige hjemmeside.
