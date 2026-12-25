@@ -60,7 +60,7 @@ const pages=fs.readdirSync(R).filter(f=>f.endsWith('.html'));
   let smsUrl=null; mp.on('request',r=>{ if(r.url().startsWith('sms:')) smsUrl=r.url(); });
   await mp.evaluate(()=>{ document.getElementById('r-form').requestSubmit(); }).catch(()=>{});
   await mp.waitForTimeout(300); ok(!(await mp.$eval('#r-err',e=>!e.hidden)),'anmeldelsesformular indsendes uden fejl (bygger SMS som før)');
-  const rc=await mp.$$eval('#r-list .r-card',a=>a.length); ok(rc===13,'13 anmeldelser vises uændret');
+  const rc=await mp.$$eval('#r-list .r-card',a=>a.length); ok(rc===14,'14 anmeldelser vises');
   await mp.goto(B+'bilvask-gilleleje.html'); ok((await mp.$$eval('#town-reviews .r-card',a=>a.length))>=1,'lokal side viser rigtig anmeldelse fra området');
   await mp.goto(B+'bilvask-helsinge.html'); ok((await mp.$$eval('#town-reviews .r-card',a=>a.length))>=1,'Helsinge: anmeldelse fra området');
   // galleri: filter og videoer
