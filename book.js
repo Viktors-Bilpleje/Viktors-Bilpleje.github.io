@@ -410,6 +410,7 @@
     app.classList.toggle('is-done',S.done);
     stage.innerHTML=S.done?doneView():'<div class="bk-view bk-'+s.key+'">'+chosenBox()+head(s)+stepHtml(s)+(S.step===0&&S.reached>0||S.step===3?'<p class="bk-hint"><button type="button" class="bk-reset" id="bk-reset">Slet mine valg, og start forfra</button></p>':'')+'</div>';
     [...prog.children].forEach((li,i)=>{ const b=li.querySelector('button'); li.className=i===S.step&&!S.done?'now':(i<S.step||S.done?'past':''); b.disabled=i>S.reached||S.done; if(i===S.step) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+    document.body.classList.toggle('bk-later',S.step>1||S.done); // introen fylder kun på de første trin
     $('bk-where').innerHTML=S.done?'':'<b>Trin '+(S.step+1)+' af '+STEPS.length+'</b>';
     $('bk-bar').style.width=(S.done?100:((S.step+1)/STEPS.length)*100)+'%';
     back.style.visibility=S.step>0&&!S.done?'visible':'hidden';
@@ -493,7 +494,8 @@
     else if(d.iv){ S.interval=d.iv; render(); }
     else if(d.mon){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+(+d.mon),1,12); render(); }
     else if(d.day){ S.date=new Date(d.day+'T12:00:00'); S.udvMsg=''; if(noMorning()&&S.time==='Formiddag') S.time=''; const sp=special(S.date); if(sp) S.time=sp; else if(S.time&&S.time!=='Formiddag'&&S.time!=='Eftermiddag') S.time=''; render(); }
-    else if(d.time){ S.time=S.time===d.time?'':d.time; render(); }
+    else if(d.time){ S.time=S.time===d.time&&!(S.date&&special(S.date))?'':d.time; // dage med kun ét tidspunkt kan ikke fravælges ved et ekstra tryk
+      render(); }
     else if(d.pay){ S.pay=d.pay; render(); }
     else return;
     // behold fokus på knappen efter genopbygning

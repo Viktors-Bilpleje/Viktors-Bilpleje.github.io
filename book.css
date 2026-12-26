@@ -342,3 +342,19 @@
 @media (max-width:340px){.bk-total b{font-size:1.1rem}.bk-total span{font-size:.76rem}.bk-next{padding:0 .75rem}}
 .bk-app .bk-send{color:var(--on-signal); text-decoration:none}
 .bk-app .bk-send.is-off{color:#D9D5CC}
+.bk-type .bk-models-h{font-size:.92rem}
+.bk-app fieldset,.bk-type,.bk-type>*{min-width:0}
+@media (max-width:360px){
+  .bk-type .bk-models{padding-inline:.8rem}
+  .bk-mfield input{width:100%}
+  .bk-foot{padding-inline:.6rem; gap:.3rem .4rem}
+  .bk-back{width:44px; min-width:44px}
+  .bk-next{padding:0 .8rem; font-size:.95rem}
+  .bk-next svg{display:none}
+}
+.bk-later .bk-intro p,.bk-later .bk-links{display:none}
+.bk-links{margin-bottom:.6rem}
+.bk-wrap>.pn-short{max-width:46rem; margin:2.5rem auto 0}
+@media (max-width:360px){.bk-prog button{font-size:.74rem}.bk-prog{gap:.15rem}}
+.bk-part{padding-block:0}
+.bk-part+.bk-part{padding-top:2rem}

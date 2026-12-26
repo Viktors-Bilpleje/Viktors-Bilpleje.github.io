@@ -1369,3 +1369,14 @@ footer .foot-col ul{gap:0}
 }
 .g-cta p b{display:inline; font-size:inherit}
 .foot-brand .btn{justify-self:start; align-self:start}
+.legal-toc a{display:inline-flex; align-items:center; min-height:44px}
+@media (max-width:360px){
+  .btn{padding-inline:.9rem; font-size:1rem}
+  .fv-box{padding:1rem}
+  .fv-table th,.fv-table td{padding:.6rem .4rem; font-size:.92rem}
+  .dirty-ex .dirty-pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:360px){.prog{padding:1.1rem 1rem}.prog .btn.btn-signal{padding-inline:.4rem; font-size:.98rem}}
+.hero-rating .cnt{white-space:nowrap}
+@media (max-width:360px){.hero-rating{font-size:.92rem; gap:.4rem; padding-inline:.7rem}}
+@media (max-width:760px) and (max-height:620px){.hero-img{aspect-ratio:16/6}section.hero .wrap{margin-top:-3.6rem; gap:.6rem}.hero .lead{font-size:1rem}}
