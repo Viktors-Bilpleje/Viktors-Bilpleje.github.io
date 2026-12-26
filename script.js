@@ -23,29 +23,21 @@
 
   // Priser, rabat og SMS-links (kun på Priser og booking)
   if(document.getElementById('first')&&window.VB){
-  const PHONE='+4561302294';
   // Priserne kommer fra prisdata.js. Velkomstrabatten kan kun slås til, indtil den udløber.
   const W=VB.WELCOME.pct, disc=p=>Math.round(p*(100-W)/100);
-  const firstBox=document.getElementById('first');
+  const firstBox=document.getElementById('first'), KEY='vb-valg';
+  const sizes=[...document.querySelectorAll('.sizes button')], kr=VB.kr;
+  let size='car', touched=false;
+  // Valgene huskes i denne fane, så de står rigtigt, hvis man går tilbage fra bookingen
+  try{ const o=JSON.parse(sessionStorage.getItem(KEY)); if(o&&VB.PRICES[o.size]){ size=o.size; firstBox.checked=!!o.first; touched=true; } }catch(e){}
   if(!VB.welcomeActive()){ firstBox.checked=false; const pr=document.querySelector('.promo'); if(pr) pr.remove(); }
-  const sizeNames={car:'personbil',big:'store bil',van:'varevogn'};
-  let size='car';
-  const kr=VB.kr;
-  const smsHref=body=>'sms:'+PHONE+'?&body='+encodeURIComponent(body);
-
-  function smsText(pkg,price,first){
-    const lines=['Hej Viktor!','',
-      'Jeg vil gerne bestille '+pkg+' til min '+sizeNames[size]+' ('+(first?kr(disc(price))+' med '+W+' % rabat på første vask':kr(price))+').'];
-    if(first) lines.push('Det er vores første vask hos dig.');
-    lines.push('','Antal biler: ','Adresse: ','Det passer mig bedst: ','','Venlig hilsen');
-    return lines.join('\n');
-  }
 
   function update(){
-    const first=firstBox.checked;
+    const first=firstBox.checked, P=VB.PRICES[size];
+    sizes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===size));
     document.querySelectorAll('.prog').forEach(card=>{
       const el=card.querySelector('[data-price]');
-      const price=(VB.PRICES[size]||{})[el.dataset.key];
+      const price=P[el.dataset.key];
       card.hidden=price===undefined;
       if(price===undefined) return;
       const wrap=el.parentElement;
@@ -57,24 +49,33 @@
       el.dataset.ready='1';
       wrap.classList.toggle('is-first',first);
     });
+    // Sammenligningen af Standardvask og Premiumvask (findes ikke til varevogne)
+    document.getElementById('forskel').hidden=size==='van';
+    document.querySelectorAll('[data-cmp]').forEach(el=>{ const p=P[el.dataset.cmp]; if(p) el.textContent=VB.num(first?disc(p):p); });
+    document.getElementById('cmp-bil').textContent=({car:'personbil',big:'stor bil'}[size]||'')+(first?', første vask':'');
     const durNote={car:'Meget beskidte biler tager lidt længere.',big:'Store og meget beskidte biler tager lidt længere.',van:'Meget beskidte varevogne tager lidt længere.'}[size];
     document.querySelectorAll('.dur').forEach(el=>{
       const d=JSON.parse(el.dataset.dur)[size];
-      if(d){el.querySelector('.dur-t').textContent=d; el.querySelector('.dur-n').textContent=durNote;}
+      if(d) el.querySelector('.dur-t').textContent=d;
     });
+    document.getElementById('dur-n').textContent=durNote;
     const hose=document.getElementById('hose-pill'); if(hose) hose.hidden=size==='van';
     document.getElementById('size-desc').innerHTML={
       car:'<strong>Personbil:</strong> 3- og 5-dørs biler og almindelige familiebiler, fx stationcars.',
-      big:'<strong>Store biler:</strong> 7-personers, store SUV’er, pickups og lignende.',
+      big:'<strong>Stor bil:</strong> 7-personers, store SUV’er, pickups og lignende.',
       van:'<strong>Varevogn:</strong> Kun indvendig vask af førerkabinen. Det kræver ikke en vandslange, kun adgang til strøm.'
     }[size];
+    // Biltype og første vask følger med til bookingen
+    document.querySelectorAll('main a[href^="book.html"]').forEach(a=>{
+      const u=new URL(a.getAttribute('href'),location.href);
+      if(touched||u.searchParams.has('pakke')) u.searchParams.set('bil',size);
+      if(touched&&VB.welcomeActive()) u.searchParams.set('foerste',first?'1':'0'); else u.searchParams.delete('foerste');
+      a.href='book.html'+u.search;
+    });
   }
-  document.querySelectorAll('.sizes button').forEach(b=>b.addEventListener('click',()=>{
-    size=b.dataset.size;
-    document.querySelectorAll('.sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    update();
-  }));
-  firstBox.addEventListener('change',update);
+  const changed=()=>{ touched=true; try{ sessionStorage.setItem(KEY,JSON.stringify({size,first:firstBox.checked})); }catch(e){} update(); };
+  sizes.forEach(b=>b.addEventListener('click',()=>{ size=b.dataset.size; changed(); }));
+  firstBox.addEventListener('change',changed);
   update();
   }
 
@@ -97,7 +98,8 @@
     {stars:4, name:'Mette, Hornbæk', date:'2026-12-01', text:'Jeg var yderst tilfreds med vask af min bil både ud- og indvendigt.'}
   ];
   const starSvg=(n,size)=>Array.from({length:5},(_,i)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="currentColor" class="'+(i<n?'':'off')+'" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>').join('');
-  const maskName=n=>{const [who,...rest]=String(n).split(',');const m=who.trim().split(/\s+/).map((p,i)=>i===0?p.slice(0,3)+'*'.repeat(Math.max(0,p.length-3)):p[0]+'*'.repeat(Math.max(0,p.length-1))).join(' ');return rest.length?m+','+rest.join(','):m};
+  // Navne forkortes, så de er til at læse, uden at vise mere: 'Gitte, Hillerød' bliver til 'Git…, Hillerød'
+  const maskName=n=>{const [who,...rest]=String(n).split(',');const m=who.trim().split(/\s+/).map((p,i)=>{const c=p.replace(/\*/g,''); return i?c[0]+'.':(p.length>3?c.slice(0,3)+'…':c);}).join(' ');return rest.length?m+','+rest.join(','):m};
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // De nyeste anmeldelser på forsiden
   (function(){
@@ -241,7 +243,7 @@
       // hent naboerne i forvejen, så bladring føles øjeblikkelig
       [idx+1,idx-1].forEach(j=>{const c=cards[(j+cards.length)%cards.length]; c.querySelectorAll('.ba img').forEach(im=>{const p=new Image(); p.sizes=BIG; p.srcset=im.srcset; p.src=im.src;});});
     }
-    function step(d){ if(mode==='ph') showPh(pi+d); else showCard(idx+d); }
+    function step(d){ if(lb.dataset.pics) return; if(mode==='ph') showPh(pi+d); else showCard(idx+d); }
     function openLB(card,btn){
       last=btn; mode='ba'; cards=allCards.filter(shown); idx=-1;
       showCard(cards.indexOf(card));
@@ -261,7 +263,7 @@
     function closeLB(){
       lb.classList.remove('open'); document.body.classList.remove('lb-lock');
       setTimeout(()=>{lb.hidden=true; slot.replaceChildren();},220);
-      if(last) last.focus({preventScroll:true});
+      if(last) last.focus({preventScroll:true}); last=null;
     }
     document.querySelectorAll('.ba-card').forEach(card=>{
       const btn=card.querySelector('.ba-open');
@@ -378,38 +380,40 @@
     function show(k,dir){
       i=(k+figs.length)%figs.length;
       const f=figs[i], img=f.querySelector('img').cloneNode(true);
-      img.className='lb-img'; img.loading='eager'; img.removeAttribute('width'); img.removeAttribute('height');
+      img.className='lb-img'; img.loading='eager'; img.sizes='100vw'; img.removeAttribute('width'); img.removeAttribute('height');
       slot.replaceChildren(img); slideIn(img,dir);
       document.getElementById('lb-title').textContent=f.querySelector('figcaption').textContent;
       document.getElementById('lb-sub').textContent='Eksempel på en ekstra beskidt bil';
       nav.hidden=figs.length<2; count.textContent=(i+1)+' / '+figs.length;
     }
+    // før/efter-billederne bruger samme visning; kun den, der åbnede den, må bladre
+    const step=d=>{ if(lb.dataset.pics) show(i+d,d); };
     function open(k,btn){
-      last=btn; show(k);
+      last=btn; lb.dataset.pics='1'; show(k);
       lb.hidden=false; document.body.classList.add('lb-lock');
       requestAnimationFrame(()=>lb.classList.add('open'));
       document.getElementById('lb-close').focus({preventScroll:true});
     }
     function close(){
       lb.classList.remove('open'); document.body.classList.remove('lb-lock');
-      setTimeout(()=>{lb.hidden=true; slot.replaceChildren();},220);
-      if(last) last.focus({preventScroll:true});
+      setTimeout(()=>{lb.hidden=true; slot.replaceChildren(); delete lb.dataset.pics;},220);
+      if(last) last.focus({preventScroll:true}); last=null;
     }
     figs.forEach((f,k)=>{const b=f.querySelector('.dirty-open'); if(b) b.addEventListener('click',()=>open(k,b));});
-    document.getElementById('lb-prev').addEventListener('click',()=>show(i-1,-1));
-    document.getElementById('lb-next').addEventListener('click',()=>show(i+1,1));
+    document.getElementById('lb-prev').addEventListener('click',()=>step(-1));
+    document.getElementById('lb-next').addEventListener('click',()=>step(1));
     document.getElementById('lb-close').addEventListener('click',close);
     lb.addEventListener('click',e=>{ if(e.target===lb) close(); });
     document.addEventListener('keydown',e=>{
       if(lb.hidden) return;
       if(e.key==='Escape') close();
-      else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); show(i+(e.key==='ArrowRight'?1:-1),e.key==='ArrowRight'?1:-1); }
+      else if(lb.dataset.pics&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){ e.preventDefault(); step(e.key==='ArrowRight'?1:-1); }
     });
     // stryg til siden for at bladre
     let tx=null, ty=0;
     lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX; ty=e.touches[0].clientY;},{passive:true});
     lb.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
-      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) show(i+(dx<0?1:-1),dx<0?1:-1); },{passive:true});
+      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) step(dx<0?1:-1); },{passive:true});
   })();
 
   // Fast knapbjælke på telefonen: gemmes væk, når bestillingen er på skærmen (den har sin egen bund med pris og knapper)
@@ -507,13 +511,6 @@
   });
 
 })();
-
-// Pakkeknapper → bookingsiden med pakke og biltype valgt
-document.querySelectorAll('a[data-pkg][href^="book.html"]').forEach(a=>a.addEventListener('click',()=>{
-  const p=document.querySelector('.sizes button[aria-pressed="true"]');
-  const u=new URL(a.getAttribute('href'),location.href); if(p&&p.dataset.size) u.searchParams.set('bil',p.dataset.size); const f=document.getElementById('first'); if(f&&f.checked) u.searchParams.set('foerste','1'); else u.searchParams.delete('foerste');
-  a.href=u.pathname.split('/').pop()+u.search;
-}));
 
 // Bevægelse fra videoerne: Lenis (blød scroll på computer) + GSAP (ord-for-ord overskrift, priser der hopper op, magnetiske knapper).
 // Hentes efter siden er vist, så intet venter på det. Slås fra ved "reducer bevægelse".

@@ -11,6 +11,9 @@
     big:{voks:700, fuld:600, udv:350, uvoks:400, ind:400},
     van:{ind:250}
   };
+  // Nye priser fra en bestemt dato. Skriv dem her, når de er besluttet, så skifter hele hjemmesiden selv på datoen:
+  // VB.NEXT_PRICES={ from:'2027-01-01', car:{voks:…, fuld:…, udv:…, uvoks:…, ind:…}, big:{…}, van:{ind:…} };
+  VB.NEXT_PRICES=null;
   // Tillæg i kr.
   VB.FEES={ nohose:50, dirty:150, dogMax:150, lateCancel:200 };
 
@@ -49,6 +52,7 @@
     if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return q;
     const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   };
+  if(VB.NEXT_PRICES&&VB.today()>=VB.NEXT_PRICES.from) VB.PRICES={car:VB.NEXT_PRICES.car, big:VB.NEXT_PRICES.big, van:VB.NEXT_PRICES.van};
   VB.welcomeActive=()=>VB.today()<=VB.WELCOME.lastDay;
 
   VB.kr=n=>Number(n).toLocaleString('da-DK')+' kr.';
@@ -75,7 +79,7 @@
         const base=fn?(VB.PRICES[p[1]]||{})[p[2]]:(VB.PRICES[p[0]]||{})[p[1]];
         if(base!==undefined) v=fn?fn(base):base;
       }
-      if(v!==undefined) el.textContent=VB.num(v);
+      if(v!==undefined&&el.textContent!==VB.num(v)) el.textContent=VB.num(v);
     });
     // Strukturerede data: fjern FAQ-svar om velkomsttilbuddet, når det er udløbet
     if(!VB.welcomeActive()) document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{

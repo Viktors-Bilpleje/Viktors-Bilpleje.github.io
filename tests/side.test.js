@@ -44,10 +44,10 @@ const pages=fs.readdirSync(R).filter(f=>f.endsWith('.html'));
     const diff=await pg.evaluate(h=>{ const d=new DOMParser().parseFromString(h,'text/html'); const st=[...d.querySelectorAll('[data-vb]')].map(e=>e.textContent); const live=[...document.querySelectorAll('[data-vb]')].map(e=>e.textContent); return st.map((s,i)=>s!==live[i]?s+'≠'+live[i]:null).filter(Boolean); },html);
     ok(diff.length===0,p+': statisk pristekst = prisdata.js '+diff.join(','));
   }
-  await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='600,500,250,300,300','prisside personbil 600,500,250,300,300 ('+pp+')');
-  await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='700,600,350,400,400','prisside stor bil');
+  await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='500,600,250,300,300','prisside personbil 500,600,250,300,300 ('+pp+')');
+  await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='600,700,350,400,400','prisside stor bil');
   await pg.click('#size-van'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='250','prisside varevogn 250');
-  await pg.click('#size-car'); await pg.check('#first',{force:true}); ok((await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent))).join()==='480,400,200,240,240','prisside med 20 % første vask');
+  await pg.click('#size-car'); await pg.check('#first',{force:true}); ok((await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent))).join()==='400,480,200,240,240','prisside med 20 % første vask');
   const jl=JSON.parse(fs.readFileSync(R+'index.html','utf8').match(/"@type": "AutoWash"[\s\S]*?"priceRange": "([^"]*)"/)[1].length?'{}':'{}');
   ok(/"priceRange": "250–700 kr\."/.test(fs.readFileSync(R+'index.html','utf8')),'JSON-LD priceRange 250–700 kr. svarer til prisdata');
   // mobilmenu
