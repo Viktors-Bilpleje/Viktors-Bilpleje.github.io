@@ -1,7 +1,7 @@
 // PRISER OG KAMPAGNER – ét sted for hele hjemmesiden.
 // Ret priserne her, så følger forsiden, prissiden, bookingen, fast vask og SMS'erne med.
 // (Tekst i HTML-filerne er kun en reserve, hvis JavaScript er slået fra. Tjek dem også, når priserne ændres.)
-// De endelige 2027-priser er IKKE godkendt endnu, så de står ikke her.
+// Priserne for 2027 er godkendt af Viktor 26. december 2026 og skifter af sig selv 1. januar (NEXT_PRICES).
 (function(){
   const VB={};
   // Grundpriser i kr. pr. bil. car = personbil, big = stor bil, van = varevogn (kun førerkabinen)
@@ -11,9 +11,13 @@
     big:{voks:700, fuld:600, udv:350, uvoks:400, ind:400},
     van:{ind:250}
   };
-  // Nye priser fra en bestemt dato. Skriv dem her, når de er besluttet, så skifter hele hjemmesiden selv på datoen:
-  // VB.NEXT_PRICES={ from:'2027-01-01', car:{voks:…, fuld:…, udv:…, uvoks:…, ind:…}, big:{…}, van:{ind:…} };
-  VB.NEXT_PRICES=null;
+  // Nye priser fra en bestemt dato. Hele hjemmesiden skifter selv på datoen. Sæt til null, hvis der ingen er.
+  VB.NEXT_PRICES={
+    from:'2027-01-01',
+    car:{voks:700, fuld:600, udv:300, uvoks:400, ind:400},
+    big:{voks:800, fuld:700, udv:400, uvoks:500, ind:500},
+    van:{ind:350}
+  };
   // Tillæg i kr.
   VB.FEES={ nohose:50, dirty:150, dogMax:150, lateCancel:200 };
 
@@ -53,7 +57,11 @@
     if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return q;
     const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   };
-  if(VB.NEXT_PRICES&&VB.today()>=VB.NEXT_PRICES.from) VB.PRICES={car:VB.NEXT_PRICES.car, big:VB.NEXT_PRICES.big, van:VB.NEXT_PRICES.van};
+  const changed={}; // gammel pris → ny pris, til beskrivelserne i sidernes hoved
+  if(VB.NEXT_PRICES&&VB.today()>=VB.NEXT_PRICES.from){
+    for(const t of ['car','big']) for(const k in VB.PRICES[t]) changed[VB.PRICES[t][k]]=VB.NEXT_PRICES[t][k];
+    VB.PRICES={car:VB.NEXT_PRICES.car, big:VB.NEXT_PRICES.big, van:VB.NEXT_PRICES.van};
+  }
   VB.welcomeActive=()=>VB.today()<=VB.WELCOME.lastDay;
 
   VB.kr=n=>Number(n).toLocaleString('da-DK')+' kr.';
@@ -83,6 +91,12 @@
       }
       if(v!==undefined&&el.textContent!==VB.num(v)) el.textContent=VB.num(v);
     });
+    // Beskrivelser til søgemaskiner: samme prisskift som på siden
+    if(Object.keys(changed).length){
+      const swap=t=>t.replace(/\b\d{3}(?= kr\.|–\d{3} kr\.)/g,n=>changed[n]||n);
+      document.querySelectorAll('meta[name="description"],meta[property="og:description"]').forEach(m=>{ m.content=swap(m.content); });
+      document.querySelectorAll('script[type="application/ld+json"]').forEach(e=>{ e.textContent=swap(e.textContent); });
+    }
     // Strukturerede data: fjern FAQ-svar om velkomsttilbuddet, når det er udløbet
     if(!VB.welcomeActive()) document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{
       try{ const j=JSON.parse(s.textContent); if(j['@type']==='FAQPage'){ j.mainEntity=j.mainEntity.filter(q=>!/rabat første gang/i.test(q.name)); s.textContent=JSON.stringify(j); } }catch(e){}
