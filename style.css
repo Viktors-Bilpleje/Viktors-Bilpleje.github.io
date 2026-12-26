@@ -369,6 +369,7 @@ section{padding-block:clamp(4rem,9vw,7rem); scroll-margin-top:52px}
 .ba.dragging .ba-knob{transform:scale(1.1)}
 .ba-tag{position:absolute; top:12px; padding:.3rem .65rem; border-radius:999px; font:700 .72rem/1 var(--font-mono); letter-spacing:.1em; text-transform:uppercase;
   background:#08161FB8; color:#fff; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); pointer-events:none; transition:opacity 200ms ease}
+.ba-ai{position:absolute; left:12px; bottom:12px; padding:.4rem .7rem; border-radius:999px; font:600 .8rem/1.1 var(--font-body,inherit); background:#08161FD9; color:#fff; pointer-events:none}
 .ba-tag.l{left:12px} .ba-tag.r{right:12px; background:var(--signal); color:var(--on-signal)}
 .ba input[type=range]{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; -webkit-appearance:none; appearance:none}
 .ba input[type=range]:focus-visible ~ .ba-knob{outline:3px solid var(--signal); outline-offset:3px}
