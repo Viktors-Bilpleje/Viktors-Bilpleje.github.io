@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=5c96d4b0">
+<link rel="stylesheet" href="style.css?v=77f21c16">
 </head>
 <body>
 <header class="top">
@@ -71,7 +71,7 @@
       <div class="head reveal">
         <span class="eyebrow">Billedgalleri</span>
         <h1 id="gal-h">Før og efter: biler vi har vasket</h1>
-        <p>Et katalog over rigtige vaske: før og efter, indvendig og udvendig, og billeder og video fra selve arbejdet.</p>
+        <p>Rigtige kundebiler, vasket i hånden.</p>
       </div>
       <p class="ba-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Træk i stregen for at se før og efter. Tryk på billedet for at se det stort.</p>
       <div class="g-filter" role="toolbar" aria-label="Vis billeder af">
@@ -79,127 +79,68 @@
         <button type="button" data-f="foer-efter" aria-pressed="false">Før og efter</button>
         <button type="button" data-f="indvendig" aria-pressed="false">Indvendig</button>
         <button type="button" data-f="udvendig" aria-pressed="false">Udvendig</button>
+        <button type="button" data-f="dyrehaar" aria-pressed="false">Dyrehår</button>
         <button type="button" data-f="arbejdet" aria-pressed="false">Arbejdet</button>
         <button type="button" data-f="video" aria-pressed="false">Video</button>
       </div>
       <div class="g-block">
-      <div class="g-sub reveal">
-        <h3>Nyeste biler: Skoda Enyaq og Hyundai Kona</h3>
-        <p>En grå Skoda Enyaq og en hvid Hyundai Kona, vasket ude og inde. Træk i stregen for at se før og efter fra samme vinkel.</p>
+      <div class="g-sub">
+        <h2>Vores bedste resultater</h2>
+        <p>De største forskelle, inde og ude.</p>
       </div>
-      <div class="ba-list">
+      <div class="ba-list g-lead">
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/enyaq/enyaq-bagsaede-efter.webp" srcset="galleri/enyaq/enyaq-bagsaede-efter-800.webp 800w, galleri/enyaq/enyaq-bagsaede-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, bagsæde efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-bagsaede-foer.webp" srcset="galleri/enyaq/enyaq-bagsaede-foer-800.webp 800w, galleri/enyaq/enyaq-bagsaede-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, bagsæde før vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" src="galleri/kona/kona-bagsaede-efter.webp" srcset="galleri/kona/kona-bagsaede-efter-800.webp 800w, galleri/kona/kona-bagsaede-efter-1200.webp 1200w, galleri/kona/kona-bagsaede-efter.webp 1600w" sizes="(max-width:700px) 66vw, 1120px" alt="Hyundai Kona, bagsæde efter vask" fetchpriority="high" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-bagsaede-foer.webp" srcset="galleri/kona/kona-bagsaede-foer-800.webp 800w, galleri/kona/kona-bagsaede-foer-1200.webp 1200w, galleri/kona/kona-bagsaede-foer.webp 1600w" sizes="(max-width:700px) 66vw, 1120px" alt="Hyundai Kona, bagsæde før vask" fetchpriority="high" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, bagsæde">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Hyundai Kona, bagsæde</b><span>Sand og indgroet støv ude af stoffet</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter udvendig">
+          <div class="ba">
+            <img width="1200" height="900" src="galleri/web/modely-bagende-efter.webp" srcset="galleri/web/modely-bagende-efter-800.webp 800w, galleri/web/modely-bagende-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Tesla Model Y, bagende efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/modely-bagende-foer.webp" srcset="galleri/web/modely-bagende-foer-800.webp 800w, galleri/web/modely-bagende-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Tesla Model Y, bagende før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Tesla Model Y, bagende">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Tesla Model Y, bagende</b><span>Fra grå af støv til blank sort</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter indvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/enyaq/enyaq-bagsaede-efter.webp" srcset="galleri/enyaq/enyaq-bagsaede-efter-800.webp 800w, galleri/enyaq/enyaq-bagsaede-efter-1200.webp 1200w, galleri/enyaq/enyaq-bagsaede-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, bagsæde efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-bagsaede-foer.webp" srcset="galleri/enyaq/enyaq-bagsaede-foer-800.webp 800w, galleri/enyaq/enyaq-bagsaede-foer-1200.webp 1200w, galleri/enyaq/enyaq-bagsaede-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, bagsæde før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
             <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, bagsæde">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Skoda Enyaq, bagsæde</b><span>Jord og blade væk fra måtte, dørtrin og ryglæn</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/enyaq/enyaq-foererplads-efter.webp" srcset="galleri/enyaq/enyaq-foererplads-efter-800.webp 800w, galleri/enyaq/enyaq-foererplads-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, førerplads efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-foererplads-foer.webp" srcset="galleri/enyaq/enyaq-foererplads-foer-800.webp 800w, galleri/enyaq/enyaq-foererplads-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, førerplads før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, førerplads">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Skoda Enyaq, førerplads</b><span>Måtten gået fra brun til sort igen</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/enyaq/enyaq-fodrum-bag-efter.webp" srcset="galleri/enyaq/enyaq-fodrum-bag-efter-800.webp 800w, galleri/enyaq/enyaq-fodrum-bag-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, fodrum bag efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-fodrum-bag-foer.webp" srcset="galleri/enyaq/enyaq-fodrum-bag-foer-800.webp 800w, galleri/enyaq/enyaq-fodrum-bag-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, fodrum bag før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, fodrum bag">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Skoda Enyaq, fodrum bag</b><span>Mudder vasket af måtte og dørtrin</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/enyaq/enyaq-saedeskinne-efter.webp" srcset="galleri/enyaq/enyaq-saedeskinne-efter-800.webp 800w, galleri/enyaq/enyaq-saedeskinne-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, sædeskinne og dørtrin efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-saedeskinne-foer.webp" srcset="galleri/enyaq/enyaq-saedeskinne-foer-800.webp 800w, galleri/enyaq/enyaq-saedeskinne-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, sædeskinne og dørtrin før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, sædeskinne og dørtrin">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Skoda Enyaq, sædeskinne og dørtrin</b><span>Grus og jord væk langs skinnen</span></figcaption>
+          <figcaption class="ba-cap"><b>Skoda Enyaq, bagsæde</b><span>Jord og blade væk fra måtte og dørtrin</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/enyaq/enyaq-bagklap-efter.webp" srcset="galleri/enyaq/enyaq-bagklap-efter-800.webp 800w, galleri/enyaq/enyaq-bagklap-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, bagklap efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-bagklap-foer.webp" srcset="galleri/enyaq/enyaq-bagklap-foer-800.webp 800w, galleri/enyaq/enyaq-bagklap-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, bagklap før vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" src="galleri/web/kia-front-efter.webp" srcset="galleri/web/kia-front-efter-800.webp 800w, galleri/web/kia-front-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Kia, front efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/kia-front-foer.webp" srcset="galleri/web/kia-front-foer-800.webp 800w, galleri/web/kia-front-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Kia, front før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, bagklap">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Kia, front">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Skoda Enyaq, bagklap</b><span>Vejsnavs væk, lakken spejler igen</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/enyaq/enyaq-baghjul-efter.webp" srcset="galleri/enyaq/enyaq-baghjul-efter-800.webp 800w, galleri/enyaq/enyaq-baghjul-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, baghjul efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-baghjul-foer.webp" srcset="galleri/enyaq/enyaq-baghjul-foer-800.webp 800w, galleri/enyaq/enyaq-baghjul-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Skoda Enyaq, baghjul før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, baghjul">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Skoda Enyaq, baghjul</b><span>Snavs vasket af fælg, dæk og hjulkasse</span></figcaption>
+          <figcaption class="ba-cap"><b>Kia, front</b><span>Mudderet vasket af, lakken skinner igen</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/kona/kona-bagsaede-efter.webp" srcset="galleri/kona/kona-bagsaede-efter-800.webp 800w, galleri/kona/kona-bagsaede-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, bagsæde i højre side efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-bagsaede-foer.webp" srcset="galleri/kona/kona-bagsaede-foer-800.webp 800w, galleri/kona/kona-bagsaede-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, bagsæde i højre side før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, bagsæde i højre side">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Hyundai Kona, bagsæde i højre side</b><span>Sand og støv ude af stoffet</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/kona/kona-bagsaede-hel-efter.webp" srcset="galleri/kona/kona-bagsaede-hel-efter-800.webp 800w, galleri/kona/kona-bagsaede-hel-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, bagsædet fra venstre efter vask. Vinkel tilpasset med AI" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-bagsaede-hel-foer.webp" srcset="galleri/kona/kona-bagsaede-hel-foer-800.webp 800w, galleri/kona/kona-bagsaede-hel-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, bagsædet fra venstre før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span><span class="ba-ai">Vinkel tilpasset med AI</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, bagsædet fra venstre">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Hyundai Kona, bagsædet fra venstre</b><span>Sand væk fra sæderne. Vinkel tilpasset med AI</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/kona/kona-foererplads-efter.webp" srcset="galleri/kona/kona-foererplads-efter-800.webp 800w, galleri/kona/kona-foererplads-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, førerplads efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-foererplads-foer.webp" srcset="galleri/kona/kona-foererplads-foer-800.webp 800w, galleri/kona/kona-foererplads-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, førerplads før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, førerplads">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Hyundai Kona, førerplads</b><span>Jord og sand væk fra måtte og dørtrin</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/kona/kona-maatte-efter.webp" srcset="galleri/kona/kona-maatte-efter-800.webp 800w, galleri/kona/kona-maatte-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, gulvmåtte efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-maatte-foer.webp" srcset="galleri/kona/kona-maatte-foer-800.webp 800w, galleri/kona/kona-maatte-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, gulvmåtte før vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" src="galleri/kona/kona-maatte-efter.webp" srcset="galleri/kona/kona-maatte-efter-800.webp 800w, galleri/kona/kona-maatte-efter-1200.webp 1200w, galleri/kona/kona-maatte-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, gulvmåtte efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-maatte-foer.webp" srcset="galleri/kona/kona-maatte-foer-800.webp 800w, galleri/kona/kona-maatte-foer-1200.webp 1200w, galleri/kona/kona-maatte-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, gulvmåtte før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
             <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, gulvmåtte">
             <span class="ba-line"></span>
@@ -210,158 +151,94 @@
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/kona/kona-bagende-efter.webp" srcset="galleri/kona/kona-bagende-efter-800.webp 800w, galleri/kona/kona-bagende-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, bagende efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-bagende-foer.webp" srcset="galleri/kona/kona-bagende-foer-800.webp 800w, galleri/kona/kona-bagende-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, bagende før vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" src="galleri/web/kia-side-efter.webp" srcset="galleri/web/kia-side-efter-800.webp 800w, galleri/web/kia-side-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Kia, side efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/kia-side-foer.webp" srcset="galleri/web/kia-side-foer-800.webp 800w, galleri/web/kia-side-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Kia, side før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, bagende">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Kia, side">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Hyundai Kona, bagende</b><span>Grå striber og vejsnavs vasket af</span></figcaption>
+          <figcaption class="ba-cap"><b>Kia, side</b><span>Fra mudret til skinnende</span></figcaption>
         </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
+        <figure class="ba-card" data-cat="foer-efter indvendig dyrehaar">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/kona/kona-fordoer-efter.webp" srcset="galleri/kona/kona-fordoer-efter-800.webp 800w, galleri/kona/kona-fordoer-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, fordør efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-fordoer-foer.webp" srcset="galleri/kona/kona-fordoer-foer-800.webp 800w, galleri/kona/kona-fordoer-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Hyundai Kona, fordør før vask" loading="lazy" decoding="async">
+            <img width="1552" height="1164" src="galleri/web/eqc-hundehaar-efter.webp" srcset="galleri/web/eqc-hundehaar-efter-800.webp 800w, galleri/web/eqc-hundehaar-efter-1200.webp 1200w, galleri/web/eqc-hundehaar-efter.webp 1552w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mercedes EQC, bagagerum med hundehår efter vask" loading="lazy" decoding="async">
+            <img width="1552" height="1164" class="ba-before" src="galleri/web/eqc-hundehaar-foer.webp" srcset="galleri/web/eqc-hundehaar-foer-800.webp 800w, galleri/web/eqc-hundehaar-foer-1200.webp 1200w, galleri/web/eqc-hundehaar-foer.webp 1552w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mercedes EQC, bagagerum med hundehår før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, fordør">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Mercedes EQC, bagagerum med hundehår">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Hyundai Kona, fordør</b><span>Små prikker og stænk væk fra den hvide lak</span></figcaption>
+          <figcaption class="ba-cap"><b>Mercedes EQC, bagagerum med hundehår</b><span>Hundehår støvsuget og børstet op af tæppet</span></figcaption>
         </figure>
       </div>
-      </div>
-      <div class="g-block">
-      <div class="g-sub reveal">
-        <h3>VW up og Nissan Leaf</h3>
-        <p>En hvid VW up og en sort Nissan Leaf, vasket ude og inde. Træk i stregen for at se før og efter fra samme vinkel.</p>
-      </div>
-      <div class="ba-list">
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/up/up-bagende-efter.webp" srcset="galleri/up/up-bagende-efter-800.webp 800w, galleri/up/up-bagende-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="VW up, bagende efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/up/up-bagende-foer.webp" srcset="galleri/up/up-bagende-foer-800.webp 800w, galleri/up/up-bagende-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="VW up, bagende før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW up, bagende">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>VW up, bagende</b><span>Fra grå og støvet til blank sort bagklap</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/up/up-motorhjelm-efter.webp" srcset="galleri/up/up-motorhjelm-efter-800.webp 800w, galleri/up/up-motorhjelm-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="VW up, motorhjelm efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/up/up-motorhjelm-foer.webp" srcset="galleri/up/up-motorhjelm-foer-800.webp 800w, galleri/up/up-motorhjelm-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="VW up, motorhjelm før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW up, motorhjelm">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>VW up, motorhjelm</b><span>Prikker og pletter væk fra den hvide lak</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/up/up-kabine-efter.webp" srcset="galleri/up/up-kabine-efter-800.webp 800w, galleri/up/up-kabine-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="VW up, kabine efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/up/up-kabine-foer.webp" srcset="galleri/up/up-kabine-foer-800.webp 800w, galleri/up/up-kabine-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="VW up, kabine før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW up, kabine">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>VW up, kabine</b><span>Blade og jord væk fra gulv og måtte</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/up/up-saedeskinne-efter.webp" srcset="galleri/up/up-saedeskinne-efter-800.webp 800w, galleri/up/up-saedeskinne-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="VW up, sædeskinne og dørtrin efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/up/up-saedeskinne-foer.webp" srcset="galleri/up/up-saedeskinne-foer-800.webp 800w, galleri/up/up-saedeskinne-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="VW up, sædeskinne og dørtrin før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW up, sædeskinne og dørtrin">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>VW up, sædeskinne og dørtrin</b><span>Skidt væk langs skinnen og på dørtrinnet</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-instrumentbraet-efter.webp" srcset="galleri/leaf/leaf-instrumentbraet-efter-800.webp 800w, galleri/leaf/leaf-instrumentbraet-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, instrumentbræt efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-instrumentbraet-foer.webp" srcset="galleri/leaf/leaf-instrumentbraet-foer-800.webp 800w, galleri/leaf/leaf-instrumentbraet-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, instrumentbræt før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, instrumentbræt">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, instrumentbræt</b><span>Støvlaget væk fra bræt og instrumenter</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-doerpanel-efter.webp" srcset="galleri/leaf/leaf-doerpanel-efter-800.webp 800w, galleri/leaf/leaf-doerpanel-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, dørpanel efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-doerpanel-foer.webp" srcset="galleri/leaf/leaf-doerpanel-foer-800.webp 800w, galleri/leaf/leaf-doerpanel-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, dørpanel før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, dørpanel">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, dørpanel</b><span>Pletter og støv tørret af</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-skaerm-efter.webp" srcset="galleri/leaf/leaf-skaerm-efter-800.webp 800w, galleri/leaf/leaf-skaerm-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, multimedieskærm efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-skaerm-foer.webp" srcset="galleri/leaf/leaf-skaerm-foer-800.webp 800w, galleri/leaf/leaf-skaerm-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, multimedieskærm før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, multimedieskærm">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, multimedieskærm</b><span>Støv og pletter væk fra skærmen</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-midterkonsol-efter.webp" srcset="galleri/leaf/leaf-midterkonsol-efter-800.webp 800w, galleri/leaf/leaf-midterkonsol-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, midterkonsol efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-midterkonsol-foer.webp" srcset="galleri/leaf/leaf-midterkonsol-foer-800.webp 800w, galleri/leaf/leaf-midterkonsol-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, midterkonsol før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, midterkonsol">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, midterkonsol</b><span>Krummer og skidt væk fra konsol og kopholdere</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-gearvaelger-efter.webp" srcset="galleri/leaf/leaf-gearvaelger-efter-800.webp 800w, galleri/leaf/leaf-gearvaelger-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, gearvælger efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-gearvaelger-foer.webp" srcset="galleri/leaf/leaf-gearvaelger-foer-800.webp 800w, galleri/leaf/leaf-gearvaelger-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, gearvælger før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, gearvælger">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, gearvælger</b><span>Støv og snavs væk rundt om gearvælgeren</span></figcaption>
-        </figure>
-      </div>
+      <aside class="g-cta">
+        <p><b>Skal din bil have samme tur?</b><span>Viktor kommer ud til dig med alt udstyret.</span></p>
+        <div class="g-cta-b"><a class="btn btn-signal" href="book.html">Book en tid</a><a class="btn btn-ghost" href="priser.html">Se priser</a></div>
+      </aside>
       </div>
       <div class="g-block">
-      <div class="g-sub reveal">
-        <h3>Mercedes EQC og Nissan Leaf</h3>
-        <p>To sorte elbiler, vasket ude og inde. Træk i stregen for at se før og efter fra samme vinkel.</p>
+      <div class="g-sub">
+        <h2>Flere før- og efterresultater</h2>
+        <p>Alle billeder er fra biler, vi selv har vasket.</p>
       </div>
-      <div class="ba-list">
+      <div class="ba-list" id="g-flere" data-first="12">
+        <figure class="ba-card" data-cat="foer-efter indvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/enyaq/enyaq-foererplads-efter.webp" srcset="galleri/enyaq/enyaq-foererplads-efter-800.webp 800w, galleri/enyaq/enyaq-foererplads-efter-1200.webp 1200w, galleri/enyaq/enyaq-foererplads-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, førerplads efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-foererplads-foer.webp" srcset="galleri/enyaq/enyaq-foererplads-foer-800.webp 800w, galleri/enyaq/enyaq-foererplads-foer-1200.webp 1200w, galleri/enyaq/enyaq-foererplads-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, førerplads før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, førerplads">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Skoda Enyaq, førerplads</b><span>Måtten er gået fra brun til sort igen</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter indvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/leaf/leaf-passagersaede-efter.webp" srcset="galleri/leaf/leaf-passagersaede-efter-800.webp 800w, galleri/leaf/leaf-passagersaede-efter-1200.webp 1200w, galleri/leaf/leaf-passagersaede-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Nissan Leaf, passagermåtte efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-passagersaede-foer.webp" srcset="galleri/leaf/leaf-passagersaede-foer-800.webp 800w, galleri/leaf/leaf-passagersaede-foer-1200.webp 1200w, galleri/leaf/leaf-passagersaede-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Nissan Leaf, passagermåtte før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, passagermåtte">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Nissan Leaf, passagermåtte</b><span>Fra grå af snavs til sort med blåt logo</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter indvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/enyaq/enyaq-fodrum-bag-efter.webp" srcset="galleri/enyaq/enyaq-fodrum-bag-efter-800.webp 800w, galleri/enyaq/enyaq-fodrum-bag-efter-1200.webp 1200w, galleri/enyaq/enyaq-fodrum-bag-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, fodrum bag efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-fodrum-bag-foer.webp" srcset="galleri/enyaq/enyaq-fodrum-bag-foer-800.webp 800w, galleri/enyaq/enyaq-fodrum-bag-foer-1200.webp 1200w, galleri/enyaq/enyaq-fodrum-bag-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, fodrum bag før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, fodrum bag">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Skoda Enyaq, fodrum bag</b><span>Mudder vasket af måtte og dørtrin</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter indvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/kona/kona-bagsaede-hel-efter.webp" srcset="galleri/kona/kona-bagsaede-hel-efter-800.webp 800w, galleri/kona/kona-bagsaede-hel-efter-1200.webp 1200w, galleri/kona/kona-bagsaede-hel-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, bagsædet fra venstre efter vask. Sædeposition og vinkel tilpasset med AI" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-bagsaede-hel-foer.webp" srcset="galleri/kona/kona-bagsaede-hel-foer-800.webp 800w, galleri/kona/kona-bagsaede-hel-foer-1200.webp 1200w, galleri/kona/kona-bagsaede-hel-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, bagsædet fra venstre før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span><span class="ba-ai">Vinkel tilpasset med AI</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, bagsædet fra venstre">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Hyundai Kona, bagsædet fra venstre</b><span>Sand væk fra sæderne. Forsædet og en del af gulvet er tilpasset med AI</span></figcaption>
+        </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/eqc/eqc-side-efter.webp" srcset="galleri/eqc/eqc-side-efter-800.webp 800w, galleri/eqc/eqc-side-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Mercedes EQC, side og forhjul efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/eqc/eqc-side-foer.webp" srcset="galleri/eqc/eqc-side-foer-800.webp 800w, galleri/eqc/eqc-side-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Mercedes EQC, side og forhjul før vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" src="galleri/eqc/eqc-side-efter.webp" srcset="galleri/eqc/eqc-side-efter-800.webp 800w, galleri/eqc/eqc-side-efter-1200.webp 1200w, galleri/eqc/eqc-side-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mercedes EQC, side efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/eqc/eqc-side-foer.webp" srcset="galleri/eqc/eqc-side-foer-800.webp 800w, galleri/eqc/eqc-side-foer-1200.webp 1200w, galleri/eqc/eqc-side-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mercedes EQC, side før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Mercedes EQC, side og forhjul">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Mercedes EQC, side">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
@@ -370,8 +247,32 @@
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/eqc/eqc-bagende-efter.webp" srcset="galleri/eqc/eqc-bagende-efter-800.webp 800w, galleri/eqc/eqc-bagende-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Mercedes EQC, bagende efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/eqc/eqc-bagende-foer.webp" srcset="galleri/eqc/eqc-bagende-foer-800.webp 800w, galleri/eqc/eqc-bagende-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Mercedes EQC, bagende før vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" src="galleri/enyaq/enyaq-bagklap-efter.webp" srcset="galleri/enyaq/enyaq-bagklap-efter-800.webp 800w, galleri/enyaq/enyaq-bagklap-efter-1200.webp 1200w, galleri/enyaq/enyaq-bagklap-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, bagklap efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-bagklap-foer.webp" srcset="galleri/enyaq/enyaq-bagklap-foer-800.webp 800w, galleri/enyaq/enyaq-bagklap-foer-1200.webp 1200w, galleri/enyaq/enyaq-bagklap-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, bagklap før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, bagklap">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Skoda Enyaq, bagklap</b><span>Vejsnavs væk, lakken spejler igen</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter indvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/kona/kona-foererplads-efter.webp" srcset="galleri/kona/kona-foererplads-efter-800.webp 800w, galleri/kona/kona-foererplads-efter-1200.webp 1200w, galleri/kona/kona-foererplads-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, førerplads efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-foererplads-foer.webp" srcset="galleri/kona/kona-foererplads-foer-800.webp 800w, galleri/kona/kona-foererplads-foer-1200.webp 1200w, galleri/kona/kona-foererplads-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, førerplads før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, førerplads">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Hyundai Kona, førerplads</b><span>Jord og sand væk fra måtte og dørtrin</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter udvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/eqc/eqc-bagende-efter.webp" srcset="galleri/eqc/eqc-bagende-efter-800.webp 800w, galleri/eqc/eqc-bagende-efter-1200.webp 1200w, galleri/eqc/eqc-bagende-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mercedes EQC, bagende efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/eqc/eqc-bagende-foer.webp" srcset="galleri/eqc/eqc-bagende-foer-800.webp 800w, galleri/eqc/eqc-bagende-foer-1200.webp 1200w, galleri/eqc/eqc-bagende-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mercedes EQC, bagende før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
             <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Mercedes EQC, bagende">
             <span class="ba-line"></span>
@@ -382,374 +283,166 @@
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-bagende-efter.webp" srcset="galleri/leaf/leaf-bagende-efter-800.webp 800w, galleri/leaf/leaf-bagende-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, bagende efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-bagende-foer.webp" srcset="galleri/leaf/leaf-bagende-foer-800.webp 800w, galleri/leaf/leaf-bagende-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, bagende før vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" src="galleri/web/kia-forhjul-efter.webp" srcset="galleri/web/kia-forhjul-efter-800.webp 800w, galleri/web/kia-forhjul-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Kia, forhjul og skærm efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/kia-forhjul-foer.webp" srcset="galleri/web/kia-forhjul-foer-800.webp 800w, galleri/web/kia-forhjul-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Kia, forhjul og skærm før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, bagende">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Kia, forhjul og skærm">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, bagende</b><span>Støvet bagklap og bagrude blanke igen</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-foererplads-efter.webp" srcset="galleri/leaf/leaf-foererplads-efter-800.webp 800w, galleri/leaf/leaf-foererplads-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, førerplads efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-foererplads-foer.webp" srcset="galleri/leaf/leaf-foererplads-foer-800.webp 800w, galleri/leaf/leaf-foererplads-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, førerplads før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, førerplads">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, førerplads</b><span>Sand og jord væk fra måtte, tæppe og dørkarm</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-passagerside-efter.webp" srcset="galleri/leaf/leaf-passagerside-efter-800.webp 800w, galleri/leaf/leaf-passagerside-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, passagerside efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-passagerside-foer.webp" srcset="galleri/leaf/leaf-passagerside-foer-800.webp 800w, galleri/leaf/leaf-passagerside-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, passagerside før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, passagerside">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, passagerside</b><span>Hele siden: sæde, måtte og instrumentbræt</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-passagersaede-efter.webp" srcset="galleri/leaf/leaf-passagersaede-efter-800.webp 800w, galleri/leaf/leaf-passagersaede-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, passagersæde og måtte efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-passagersaede-foer.webp" srcset="galleri/leaf/leaf-passagersaede-foer-800.webp 800w, galleri/leaf/leaf-passagersaede-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, passagersæde og måtte før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, passagersæde og måtte">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, passagermåtte</b><span>Fra grå af snavs til sort med blåt logo</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/leaf/leaf-handskerum-efter.webp" srcset="galleri/leaf/leaf-handskerum-efter-800.webp 800w, galleri/leaf/leaf-handskerum-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, handskerum og fodrum efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-handskerum-foer.webp" srcset="galleri/leaf/leaf-handskerum-foer-800.webp 800w, galleri/leaf/leaf-handskerum-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Nissan Leaf, handskerum og fodrum før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, handskerum og fodrum">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Nissan Leaf, handskerum</b><span>Støv tørret af og fodrummet støvsuget</span></figcaption>
-        </figure>
-      </div>
-      </div>
-      <div class="g-block">
-      <div class="g-sub reveal">
-        <h3>Udvalgte resultater</h3>
-        <p>De tydeligste forskelle. Træk i stregen for at sammenligne før og efter på samme bil.</p>
-      </div>
-      <div class="ba-list">
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/eqc/eqc-hundehaar-efter.webp" srcset="galleri/eqc/eqc-hundehaar-efter-800.webp 800w, galleri/eqc/eqc-hundehaar-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Mercedes EQC, bagagerum med hundehår efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/eqc/eqc-hundehaar-foer.webp" srcset="galleri/eqc/eqc-hundehaar-foer-800.webp 800w, galleri/eqc/eqc-hundehaar-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Mercedes EQC, bagagerum med hundehår før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Mercedes EQC, bagagerum med hundehår">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Bagagerum med hundehår</b><span>Hundehår støvsuget og børstet op af tæppet</span></figcaption>
+          <figcaption class="ba-cap"><b>Kia, forhjul og skærm</b><span>Mudderet væk fra fælg, dæk og skærm</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/kia-side-efter.jpg" alt="Kia, side efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/kia-side-foer.jpg" alt="Kia, side før vask" loading="lazy">
+            <img width="1128" height="846" src="galleri/web/touran-foerdoer-efter.webp" srcset="galleri/web/touran-foerdoer-efter-800.webp 800w, galleri/web/touran-foerdoer-efter.webp 1128w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW Touran, fordør efter vask" loading="lazy" decoding="async">
+            <img width="1128" height="846" class="ba-before" src="galleri/web/touran-foerdoer-foer.webp" srcset="galleri/web/touran-foerdoer-foer-800.webp 800w, galleri/web/touran-foerdoer-foer.webp 1128w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW Touran, fordør før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: side">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW Touran, fordør">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Side</b><span>Fra mudret til skinnende</span></figcaption>
+          <figcaption class="ba-cap"><b>VW Touran, fordør</b><span>Vejsnavs og striber væk, lakken skinner igen</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/aygo/aygo-instrumentbraet-efter.webp?v=2" srcset="galleri/aygo/aygo-instrumentbraet-efter-800.webp 800w, galleri/aygo/aygo-instrumentbraet-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Toyota Aygo, instrumentbræt efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/aygo/aygo-instrumentbraet-foer.webp?v=2" srcset="galleri/aygo/aygo-instrumentbraet-foer-800.webp 800w, galleri/aygo/aygo-instrumentbraet-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Toyota Aygo, instrumentbræt før vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" src="galleri/web/opel-maatte-efter.webp" srcset="galleri/web/opel-maatte-efter-800.webp 800w, galleri/web/opel-maatte-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Opel, gummimåtte efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/opel-maatte-foer.webp" srcset="galleri/web/opel-maatte-foer-800.webp 800w, galleri/web/opel-maatte-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Opel, gummimåtte før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Toyota Aygo, instrumentbræt">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Opel, gummimåtte">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Instrumentbræt</b><span>Tykt lag støv tørret af, skærmen ren</span></figcaption>
+          <figcaption class="ba-cap"><b>Opel, gummimåtte</b><span>Fra grå til sort</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter udvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/kona/kona-bagende-efter.webp" srcset="galleri/kona/kona-bagende-efter-800.webp 800w, galleri/kona/kona-bagende-efter-1200.webp 1200w, galleri/kona/kona-bagende-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, bagende efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-bagende-foer.webp" srcset="galleri/kona/kona-bagende-foer-800.webp 800w, galleri/kona/kona-bagende-foer-1200.webp 1200w, galleri/kona/kona-bagende-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, bagende før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, bagende">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Hyundai Kona, bagende</b><span>Grå striber og vejsnavs vasket af</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter udvendig">
+          <div class="ba">
+            <img width="1200" height="900" src="galleri/web/kuga-side-efter.webp" srcset="galleri/web/kuga-side-efter-800.webp 800w, galleri/web/kuga-side-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Ford Kuga, side efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/kuga-side-foer.webp" srcset="galleri/web/kuga-side-foer-800.webp 800w, galleri/web/kuga-side-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Ford Kuga, side før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Ford Kuga, side">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Ford Kuga, side</b><span>Mudder væk fra fælg, dæk og lak</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter udvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/enyaq/enyaq-baghjul-efter.webp" srcset="galleri/enyaq/enyaq-baghjul-efter-800.webp 800w, galleri/enyaq/enyaq-baghjul-efter-1200.webp 1200w, galleri/enyaq/enyaq-baghjul-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, baghjul efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-baghjul-foer.webp" srcset="galleri/enyaq/enyaq-baghjul-foer-800.webp 800w, galleri/enyaq/enyaq-baghjul-foer-1200.webp 1200w, galleri/enyaq/enyaq-baghjul-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, baghjul før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, baghjul">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Skoda Enyaq, baghjul</b><span>Snavs vasket af fælg, dæk og hjulkasse</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/suzuki-bagagerum-efter.jpg" alt="Suzuki, bagagerum efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/suzuki-bagagerum-foer.jpg" alt="Suzuki, bagagerum før vask" loading="lazy">
+            <img width="1200" height="900" src="galleri/web/suzuki-bagagerum-efter.webp" srcset="galleri/web/suzuki-bagagerum-efter-800.webp 800w, galleri/web/suzuki-bagagerum-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Suzuki, bagagerum efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/suzuki-bagagerum-foer.webp" srcset="galleri/web/suzuki-bagagerum-foer-800.webp 800w, galleri/web/suzuki-bagagerum-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Suzuki, bagagerum før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: suzuki, bagagerum">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Suzuki, bagagerum">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
           <figcaption class="ba-cap"><b>Suzuki, bagagerum</b><span>Blade, jord og grus fjernet</span></figcaption>
         </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
+        <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/modely-bagende-efter.jpg?v=3" alt="Tesla Model Y bagende efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/modely-bagende-foer.jpg?v=3" alt="Tesla Model Y bagende før vask" loading="lazy">
+            <img width="1520" height="1140" src="galleri/web/aygo-instrumentbraet-efter.webp" srcset="galleri/web/aygo-instrumentbraet-efter-800.webp 800w, galleri/web/aygo-instrumentbraet-efter-1200.webp 1200w, galleri/web/aygo-instrumentbraet-efter.webp 1520w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Toyota Aygo, instrumentbræt efter vask" loading="lazy" decoding="async">
+            <img width="1520" height="1140" class="ba-before" src="galleri/web/aygo-instrumentbraet-foer.webp" srcset="galleri/web/aygo-instrumentbraet-foer-800.webp 800w, galleri/web/aygo-instrumentbraet-foer-1200.webp 1200w, galleri/web/aygo-instrumentbraet-foer.webp 1520w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Toyota Aygo, instrumentbræt før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Tesla Model Y bagende">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Toyota Aygo, instrumentbræt">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Bagende</b><span>Fra grå af støv til blank sort</span></figcaption>
+          <figcaption class="ba-cap"><b>Toyota Aygo, instrumentbræt</b><span>Tykt lag støv tørret af, skærmen ren</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/opel-maatte-efter.jpg" alt="Opel, gummimåtte efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/opel-maatte-foer.jpg" alt="Opel, gummimåtte før vask" loading="lazy">
+            <img width="1200" height="900" src="galleri/web/kia-foererplads-efter.webp" srcset="galleri/web/kia-foererplads-efter-800.webp 800w, galleri/web/kia-foererplads-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Kia, førerplads efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/kia-foererplads-foer.webp" srcset="galleri/web/kia-foererplads-foer-800.webp 800w, galleri/web/kia-foererplads-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Kia, førerplads før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: gummimåtte">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Kia, førerplads">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Gummimåtte</b><span>Fra grå til sort</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/aygo/aygo-bagende-efter.webp?v=2" srcset="galleri/aygo/aygo-bagende-efter-800.webp 800w, galleri/aygo/aygo-bagende-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Toyota Aygo, bagende efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/aygo/aygo-bagende-foer.webp?v=2" srcset="galleri/aygo/aygo-bagende-foer-800.webp 800w, galleri/aygo/aygo-bagende-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Toyota Aygo, bagende før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Toyota Aygo, bagende">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Bagende</b><span>Vejsnavs og striber væk, bagruden blank igen</span></figcaption>
+          <figcaption class="ba-cap"><b>Kia, førerplads</b><span>Blade og jord væk fra måtte og dørkarm</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/kia-foererplads-efter.jpg" alt="Kia, førerplads efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/kia-foererplads-foer.jpg" alt="Kia, førerplads før vask" loading="lazy">
+            <img width="1200" height="900" src="galleri/web/passat-foererplads-efter.webp" srcset="galleri/web/passat-foererplads-efter-800.webp 800w, galleri/web/passat-foererplads-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW Passat, passagerplads efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/passat-foererplads-foer.webp" srcset="galleri/web/passat-foererplads-foer-800.webp 800w, galleri/web/passat-foererplads-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW Passat, passagerplads før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: førerplads">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW Passat, passagerplads">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Førerplads</b><span>Blade og jord væk fra måtte og dørkarm</span></figcaption>
+          <figcaption class="ba-cap"><b>VW Passat, passagerplads</b><span>Jord væk fra måtte, konsol og sæde</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/outlander-side-efter.jpg" alt="Mitsubishi Outlander, side efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/outlander-side-foer.jpg" alt="Mitsubishi Outlander, side før vask" loading="lazy">
+            <img width="1520" height="1140" src="galleri/web/leaf-bagende-efter.webp" srcset="galleri/web/leaf-bagende-efter-800.webp 800w, galleri/web/leaf-bagende-efter-1200.webp 1200w, galleri/web/leaf-bagende-efter.webp 1520w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Nissan Leaf, bagende efter vask" loading="lazy" decoding="async">
+            <img width="1520" height="1140" class="ba-before" src="galleri/web/leaf-bagende-foer.webp" srcset="galleri/web/leaf-bagende-foer-800.webp 800w, galleri/web/leaf-bagende-foer-1200.webp 1200w, galleri/web/leaf-bagende-foer.webp 1520w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Nissan Leaf, bagende før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: outlander, side">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, bagende">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Outlander, side</b><span>Vejsnavs væk fra lak, fælg og dørkarm</span></figcaption>
+          <figcaption class="ba-cap"><b>Nissan Leaf, bagende</b><span>Støvet bagklap og bagrude er blanke igen</span></figcaption>
         </figure>
-      </div>
-      </div>
-      <div class="g-block">
-      <div class="g-sub reveal">
-        <h3>Indvendig: sæder, måtter, instrumentbræt og bagagerum</h3>
-        <p>Støvsugning, aftørring og rengøring af hele kabinen.</p>
-      </div>
-      <div class="ba-list">
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/aygo/aygo-foererplads-efter.webp?v=2" srcset="galleri/aygo/aygo-foererplads-efter-800.webp 800w, galleri/aygo/aygo-foererplads-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Toyota Aygo, førerplads efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/aygo/aygo-foererplads-foer.webp?v=2" srcset="galleri/aygo/aygo-foererplads-foer-800.webp 800w, galleri/aygo/aygo-foererplads-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Toyota Aygo, førerplads før vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" src="galleri/enyaq/enyaq-saedeskinne-efter.webp" srcset="galleri/enyaq/enyaq-saedeskinne-efter-800.webp 800w, galleri/enyaq/enyaq-saedeskinne-efter-1200.webp 1200w, galleri/enyaq/enyaq-saedeskinne-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, sædeskinne og dørtrin efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/enyaq/enyaq-saedeskinne-foer.webp" srcset="galleri/enyaq/enyaq-saedeskinne-foer-800.webp 800w, galleri/enyaq/enyaq-saedeskinne-foer-1200.webp 1200w, galleri/enyaq/enyaq-saedeskinne-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Skoda Enyaq, sædeskinne og dørtrin før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Toyota Aygo, førerplads">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Skoda Enyaq, sædeskinne og dørtrin">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Førerplads</b><span>Måtte støvsuget, sæde og pedaler gjort rene</span></figcaption>
+          <figcaption class="ba-cap"><b>Skoda Enyaq, sædeskinne og dørtrin</b><span>Grus og jord væk langs skinnen</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/astra-gulv-efter.jpg" alt="Opel Astra, førerplads efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/astra-gulv-foer.jpg" alt="Opel Astra, førerplads før vask" loading="lazy">
+            <img width="888" height="666" src="galleri/web/audi-foererside-efter.webp" srcset="galleri/web/audi-foererside-efter-800.webp 800w, galleri/web/audi-foererside-efter.webp 888w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Audi, førerside efter vask" loading="lazy" decoding="async">
+            <img width="888" height="666" class="ba-before" src="galleri/web/audi-foererside-foer.webp" srcset="galleri/web/audi-foererside-foer-800.webp 800w, galleri/web/audi-foererside-foer.webp 888w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Audi, førerside før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: opel astra, førerplads">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Audi, førerside">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Opel Astra, førerplads</b><span>Blade, grus og snavs væk fra måtte, gulv og dørkarm</span></figcaption>
+          <figcaption class="ba-cap"><b>Audi, førerside</b><span>Mudder fjernet fra gulv, måtte og dørkarm</span></figcaption>
         </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
+        <figure class="ba-card" data-cat="foer-efter indvendig dyrehaar">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/audi-foererside-efter.jpg" alt="Audi, førerside efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/audi-foererside-foer.jpg" alt="Audi, førerside før vask" loading="lazy">
+            <img width="1080" height="810" src="galleri/web/hvid-bagagerum-efter.webp" srcset="galleri/web/hvid-bagagerum-efter-800.webp 800w, galleri/web/hvid-bagagerum-efter.webp 1080w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hvid bil, bagagerum efter vask" loading="lazy" decoding="async">
+            <img width="1080" height="810" class="ba-before" src="galleri/web/hvid-bagagerum-foer.webp" srcset="galleri/web/hvid-bagagerum-foer-800.webp 800w, galleri/web/hvid-bagagerum-foer.webp 1080w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hvid bil, bagagerum før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: førerside">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Førerside</b><span>Mudder fjernet fra gulv, måtte og dørkarm</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/outlander-foererplads-efter.jpg" alt="Mitsubishi Outlander, førerplads efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/outlander-foererplads-foer.jpg" alt="Mitsubishi Outlander, førerplads før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: outlander, førerplads">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Outlander, førerplads</b><span>Gulv, måtte og dørkarm gjort rene</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/suzuki-foererplads-efter.jpg" alt="Suzuki, førerplads efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/suzuki-foererplads-foer.jpg" alt="Suzuki, førerplads før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: suzuki, førerplads">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Suzuki, førerplads</b><span>Grus og blade suget op fra måtte og pedaler</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/mazda-foererplads-efter.jpg" alt="Mazda, førerplads efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/mazda-foererplads-foer.jpg" alt="Mazda, førerplads før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: førerplads">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Førerplads</b><span>Gulv, måtte og dørkarm</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/tesla-foererplads-efter.jpg" alt="Tesla, førerplads efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/tesla-foererplads-foer.jpg" alt="Tesla, førerplads før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: førerplads">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Førerplads</b><span>Sand og grus støvsuget op af måtten</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/touran-bagsaede-efter.jpg?v=2" alt="VW Touran, bagsæde efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/touran-bagsaede-foer.jpg?v=2" alt="VW Touran, bagsæde før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: vw touran, bagsæde">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>VW Touran, bagsæde</b><span>Krummer, jord og blade fjernet fra sæde, måtte og dørkarm</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/touran-bagsaeder-efter.jpg?v=2" alt="VW Touran, 2. sæderække efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/touran-bagsaeder-foer.jpg?v=2" alt="VW Touran, 2. sæderække før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: vw touran, 2. sæderække">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>VW Touran, 2. sæderække</b><span>Hele bagsædet og gulvet støvsuget og tørret af</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/suzuki-bagsaede-efter.jpg" alt="Suzuki, bagsæde efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/suzuki-bagsaede-foer.jpg" alt="Suzuki, bagsæde før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: suzuki, bagsæde">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Suzuki, bagsæde</b><span>Sæde og gulv støvsuget</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/audi-passagerside-efter.jpg" alt="Audi, passagerside efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/audi-passagerside-foer.jpg" alt="Audi, passagerside før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: passagerside">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Passagerside</b><span>Støv og skidt væk fra måtten</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/mazda-passagerside-efter.jpg" alt="Mazda, passagerside efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/mazda-passagerside-foer.jpg" alt="Mazda, passagerside før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: passagerside">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Passagerside</b><span>Måtte og gulv støvsuget rene</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/smax-foererplads-efter.jpg?v=2" alt="Ford S-Max førerplads efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/smax-foererplads-foer.jpg?v=2" alt="Ford S-Max førerplads før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Ford S-Max førerplads">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Ford S-Max, førerplads</b><span>Blade, jord og krummer fjernet fra måtte, sæde og dørkarm</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/passat-foererplads-efter.jpg" alt="VW Passat, passagerplads efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/passat-foererplads-foer.jpg" alt="VW Passat, passagerplads før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: passagerplads">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Passagerplads</b><span>Sæder, måtte og konsol</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/mazda-bagagerum-efter.jpg" alt="Mazda, bagagerum efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/mazda-bagagerum-foer.jpg" alt="Mazda, bagagerum før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: bagagerum">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Bagagerum</b><span>Blade og skidt støvsuget væk</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/hvid-bagagerum-efter.jpg" alt="Hvid bil, bagagerum efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/hvid-bagagerum-foer.jpg" alt="Hvid bil, bagagerum før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: hvid bil, bagagerum">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hvid bil, bagagerum">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
@@ -758,353 +451,224 @@
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/audi-saede-efter.jpg" alt="Audi, førersæde efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/audi-saede-foer.jpg" alt="Audi, førersæde før vask" loading="lazy">
+            <img width="1600" height="1200" src="galleri/aygo/aygo-foererplads-efter.webp" srcset="galleri/aygo/aygo-foererplads-efter-800.webp 800w, galleri/aygo/aygo-foererplads-efter-1200.webp 1200w, galleri/aygo/aygo-foererplads-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Toyota Aygo, førerplads efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/aygo/aygo-foererplads-foer.webp" srcset="galleri/aygo/aygo-foererplads-foer-800.webp 800w, galleri/aygo/aygo-foererplads-foer-1200.webp 1200w, galleri/aygo/aygo-foererplads-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Toyota Aygo, førerplads før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: førersæde">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Toyota Aygo, førerplads">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Førersæde</b><span>De fleste pletter er væk fra sædet</span></figcaption>
+          <figcaption class="ba-cap"><b>Toyota Aygo, førerplads</b><span>Måtte støvsuget, sæde og pedaler gjort rene</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/suzuki-passagerside-efter.jpg" alt="Suzuki, passagerside efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/suzuki-passagerside-foer.jpg" alt="Suzuki, passagerside før vask" loading="lazy">
+            <img width="1600" height="1200" src="galleri/leaf/leaf-skaerm-efter.webp" srcset="galleri/leaf/leaf-skaerm-efter-800.webp 800w, galleri/leaf/leaf-skaerm-efter-1200.webp 1200w, galleri/leaf/leaf-skaerm-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Nissan Leaf, skærm efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-skaerm-foer.webp" srcset="galleri/leaf/leaf-skaerm-foer-800.webp 800w, galleri/leaf/leaf-skaerm-foer-1200.webp 1200w, galleri/leaf/leaf-skaerm-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Nissan Leaf, skærm før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: suzuki, passagerside">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, skærm">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Suzuki, passagerside</b><span>Sæde og måtte støvsuget</span></figcaption>
+          <figcaption class="ba-cap"><b>Nissan Leaf, skærm</b><span>Støv og pletter væk fra skærmen</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter udvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/up/up-bagende-efter.webp" srcset="galleri/up/up-bagende-efter-800.webp 800w, galleri/up/up-bagende-efter-1200.webp 1200w, galleri/up/up-bagende-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW up, bagende efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/up/up-bagende-foer.webp" srcset="galleri/up/up-bagende-foer-800.webp 800w, galleri/up/up-bagende-foer-1200.webp 1200w, galleri/up/up-bagende-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW up, bagende før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW up, bagende">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>VW up, bagende</b><span>Fra grå og støvet til blank sort bagklap</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/kia-bagsaede-efter.jpg" alt="Kia, bagsæde efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/kia-bagsaede-foer.jpg" alt="Kia, bagsæde før vask" loading="lazy">
+            <img width="1200" height="900" src="galleri/web/touran-bagsaede-efter.webp" srcset="galleri/web/touran-bagsaede-efter-800.webp 800w, galleri/web/touran-bagsaede-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW Touran, bagsæde efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/touran-bagsaede-foer.webp" srcset="galleri/web/touran-bagsaede-foer-800.webp 800w, galleri/web/touran-bagsaede-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW Touran, bagsæde før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: bagsæde">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW Touran, bagsæde">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Bagsæde</b><span>Sædet tørret af og gulvet støvsuget</span></figcaption>
+          <figcaption class="ba-cap"><b>VW Touran, bagsæde</b><span>Krummer, jord og blade fjernet</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/up-foererplads-efter.jpg" alt="VW Up førerplads efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/up-foererplads-foer.jpg" alt="VW Up førerplads før vask" loading="lazy">
+            <img width="1200" height="900" src="galleri/web/mazda-foererplads-efter.webp" srcset="galleri/web/mazda-foererplads-efter-800.webp 800w, galleri/web/mazda-foererplads-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mazda, førerplads efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/mazda-foererplads-foer.webp" srcset="galleri/web/mazda-foererplads-foer-800.webp 800w, galleri/web/mazda-foererplads-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mazda, førerplads før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW Up førerplads">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Mazda, førerplads">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Førerplads</b><span>Måtte, gulv og dørkarm gjort rene</span></figcaption>
+          <figcaption class="ba-cap"><b>Mazda, førerplads</b><span>Gulv, måtte og dørkarm gjort rene</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/kia-bagagerum-efter.jpg" alt="Kia, bagagerum efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/kia-bagagerum-foer.jpg" alt="Kia, bagagerum før vask" loading="lazy">
+            <img width="1600" height="1200" src="galleri/leaf/leaf-midterkonsol-efter.webp" srcset="galleri/leaf/leaf-midterkonsol-efter-800.webp 800w, galleri/leaf/leaf-midterkonsol-efter-1200.webp 1200w, galleri/leaf/leaf-midterkonsol-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Nissan Leaf, midterkonsol efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/leaf/leaf-midterkonsol-foer.webp" srcset="galleri/leaf/leaf-midterkonsol-foer-800.webp 800w, galleri/leaf/leaf-midterkonsol-foer-1200.webp 1200w, galleri/leaf/leaf-midterkonsol-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Nissan Leaf, midterkonsol før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: bagagerum">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Nissan Leaf, midterkonsol">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Bagagerum</b><span>Mudder og skidt fjernet</span></figcaption>
+          <figcaption class="ba-cap"><b>Nissan Leaf, midterkonsol</b><span>Krummer og skidt væk fra konsol og kopholdere</span></figcaption>
         </figure>
-      </div>
-      <div class="g-photos g-more">
-        <figure class="g-ph g-wide" data-cat="foer-efter indvendig">
-          <button type="button" aria-label="Åbn billede: passagersiden før og efter"><span class="g-pair"><span><img src="galleri/aygo/aygo-passagerside-foer-800.webp" alt="Toyota Aygo, passagersiden før: grus og blade på måtten" width="800" height="600" loading="lazy" decoding="async"><i>Før</i></span><span><img src="galleri/aygo/aygo-passagerside-efter-800.webp" alt="Toyota Aygo, passagersiden efter: ren måtte og rent sæde" width="800" height="600" loading="lazy" decoding="async"><i>Efter</i></span></span></button>
-          <figcaption><b>Passagersiden, før og efter</b><span>Samme område, men taget fra to lidt forskellige vinkler</span></figcaption>
-        </figure>
-        <figure class="g-ph" data-cat="indvendig">
-          <button type="button" aria-label="Åbn billede: forkabinen efter vask"><img src="galleri/aygo/aygo-kabine-efter.webp?v=2" srcset="galleri/aygo/aygo-kabine-efter-800.webp 800w, galleri/aygo/aygo-kabine-efter.webp 1600w" sizes="(max-width:520px) 100vw, (max-width:900px) 50vw, 33vw" alt="Toyota Aygo, hele forkabinen efter indvendig vask: rene lædersæder, måtter og instrumentbræt" width="1600" height="1200" loading="lazy" decoding="async"></button>
-          <figcaption><b>Forkabinen efter vask</b><span>Sæder, måtter, dørpaneler og instrumentbræt</span></figcaption>
-        </figure>
-      </div>
-      </div>
-      <div class="g-block">
-      <div class="g-sub reveal">
-        <h3>Udvendig: lak, fælge og karrosseri</h3>
-        <p>Skum, håndvask og håndtørring, fra mudret til blank.</p>
-      </div>
-      <div class="ba-list">
-        <figure class="ba-card" data-cat="foer-efter udvendig">
+        <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1600" height="1200" src="galleri/aygo/aygo-bagskaerm-efter.webp?v=2" srcset="galleri/aygo/aygo-bagskaerm-efter-800.webp 800w, galleri/aygo/aygo-bagskaerm-efter.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Toyota Aygo, bagdør og skærm efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/aygo/aygo-bagskaerm-foer.webp?v=2" srcset="galleri/aygo/aygo-bagskaerm-foer-800.webp 800w, galleri/aygo/aygo-bagskaerm-foer.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" alt="Toyota Aygo, bagdør og skærm før vask" loading="lazy" decoding="async">
+            <img width="1080" height="810" src="galleri/web/touran-venstre-bagdoer-efter.webp" srcset="galleri/web/touran-venstre-bagdoer-efter-800.webp 800w, galleri/web/touran-venstre-bagdoer-efter.webp 1080w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW Touran, bag venstre dør efter vask" loading="lazy" decoding="async">
+            <img width="1080" height="810" class="ba-before" src="galleri/web/touran-venstre-bagdoer-foer.webp" srcset="galleri/web/touran-venstre-bagdoer-foer-800.webp 800w, galleri/web/touran-venstre-bagdoer-foer.webp 1080w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW Touran, bag venstre dør før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Toyota Aygo, bagdør og skærm">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Bagdør og skærm</b><span>Mudderstriber og snavs ved tankdækslet væk</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/kia-forhjul-efter.jpg" alt="Kia, forhjul og skærm efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/kia-forhjul-foer.jpg" alt="Kia, forhjul og skærm før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: forhjul og skærm">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Forhjul og skærm</b><span>Fælg, dæk og skærm rengjort</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/kia-front-efter.jpg?v=3" alt="Kia, front efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/kia-front-foer.jpg?v=3" alt="Kia, front før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: front">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Front</b><span>Mudderet er vasket af</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/touran-foerdoer-efter.jpg?v=2" alt="VW Touran, fordør efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/touran-foerdoer-foer.jpg?v=2" alt="VW Touran, fordør før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: vw touran, fordør">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>VW Touran, fordør</b><span>Vejsnavs og striber væk, lakken skinner igen</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/touran-baghjoerne-efter.jpg?v=2" alt="VW Touran, bagende efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/touran-baghjoerne-foer.jpg?v=2" alt="VW Touran, bagende før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: vw touran, bagende">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>VW Touran, bagende</b><span>Mudder fjernet fra kofanger og hjulkasse</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/sort-side-efter.jpg" alt="Sort bil, siden efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/sort-side-foer.jpg" alt="Sort bil, siden før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: sort bil, siden">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Sort bil, siden</b><span>Fra støvet og stribet til blank lak</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/opel-forhjul-efter.jpg" alt="Opel, forhjul efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/opel-forhjul-foer.jpg" alt="Opel, forhjul før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: forhjul">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Forhjul og skærm</b><span>Fælg og skærm rengjort</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/kuga-side-efter.jpg" alt="Ford Kuga, side efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/kuga-side-foer.jpg" alt="Ford Kuga, side før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: ford kuga, side">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Ford Kuga, side</b><span>Mudder af fælg, dæk og lak</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/mazda-side-efter.jpg" alt="Mazda, side og hjul efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/mazda-side-foer.jpg" alt="Mazda, side og hjul før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: side og hjul">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Side og hjul</b><span>Mudderet er væk</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/outlander-bagende-efter.jpg?v=3" alt="Mitsubishi Outlander, bagende efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/outlander-bagende-foer.jpg?v=3" alt="Mitsubishi Outlander, bagende før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: outlander, bagende">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Outlander, bagende</b><span>Bagklap og kofanger rene igen</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/touran-tankdaeksel-efter.jpg?v=2" alt="VW Touran, baghjul efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/touran-tankdaeksel-foer.jpg?v=2" alt="VW Touran, baghjul før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: vw touran, baghjul">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>VW Touran, baghjul</b><span>Hjulkasse og skærm vasket rene</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/touran-venstre-bagdoer-efter.jpg?v=2" alt="VW Touran, bag venstre dør efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/touran-venstre-bagdoer-foer.jpg?v=2" alt="VW Touran, bag venstre dør før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: vw touran, bag venstre dør">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW Touran, bag venstre dør">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
           <figcaption class="ba-cap"><b>VW Touran, bag venstre dør</b><span>Måtte, gulv og indstigning gjort rene</span></figcaption>
         </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
+        <figure class="ba-card" data-cat="foer-efter indvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/astra-bagende-efter.jpg?v=3" alt="Opel Astra, bagende efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/astra-bagende-foer.jpg?v=3" alt="Opel Astra, bagende før vask" loading="lazy">
+            <img width="1080" height="810" src="galleri/web/mazda-bagagerum-efter.webp" srcset="galleri/web/mazda-bagagerum-efter-800.webp 800w, galleri/web/mazda-bagagerum-efter.webp 1080w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mazda, bagagerum efter vask" loading="lazy" decoding="async">
+            <img width="1080" height="810" class="ba-before" src="galleri/web/mazda-bagagerum-foer.webp" srcset="galleri/web/mazda-bagagerum-foer-800.webp 800w, galleri/web/mazda-bagagerum-foer.webp 1080w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Mazda, bagagerum før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: opel astra, bagende">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Mazda, bagagerum">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Opel Astra, bagende</b><span>Vejsnavs og striber væk, lakken skinner igen</span></figcaption>
+          <figcaption class="ba-cap"><b>Mazda, bagagerum</b><span>Blade og skidt støvsuget væk</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/tesla-bagende-efter.jpg?v=3" alt="Tesla, bagende efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/tesla-bagende-foer.jpg?v=3" alt="Tesla, bagende før vask" loading="lazy">
+            <img width="1504" height="1128" src="galleri/web/aygo-bagskaerm-efter.webp" srcset="galleri/web/aygo-bagskaerm-efter-800.webp 800w, galleri/web/aygo-bagskaerm-efter-1200.webp 1200w, galleri/web/aygo-bagskaerm-efter.webp 1504w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Toyota Aygo, bagdør og skærm efter vask" loading="lazy" decoding="async">
+            <img width="1504" height="1128" class="ba-before" src="galleri/web/aygo-bagskaerm-foer.webp" srcset="galleri/web/aygo-bagskaerm-foer-800.webp 800w, galleri/web/aygo-bagskaerm-foer-1200.webp 1200w, galleri/web/aygo-bagskaerm-foer.webp 1504w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Toyota Aygo, bagdør og skærm før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: bagende">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Toyota Aygo, bagdør og skærm">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Bagende</b><span>Vejsnavset er væk, lakken skinner</span></figcaption>
+          <figcaption class="ba-cap"><b>Toyota Aygo, bagdør og skærm</b><span>Mudderstriber og snavs ved tankdækslet væk</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/opel-bagskaerm-efter.jpg" alt="Opel, bagskærm efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/opel-bagskaerm-foer.jpg" alt="Opel, bagskærm før vask" loading="lazy">
+            <img width="1128" height="846" src="galleri/web/sort-side-efter.webp" srcset="galleri/web/sort-side-efter-800.webp 800w, galleri/web/sort-side-efter.webp 1128w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Sort bil, side efter vask" loading="lazy" decoding="async">
+            <img width="1128" height="846" class="ba-before" src="galleri/web/sort-side-foer.webp" srcset="galleri/web/sort-side-foer-800.webp 800w, galleri/web/sort-side-foer.webp 1128w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Sort bil, side før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: bagskærm">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Sort bil, side">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Bagskærm</b><span>Mudderet er væk</span></figcaption>
+          <figcaption class="ba-cap"><b>Sort bil, side</b><span>Fra støvet og stribet til blank lak</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter indvendig">
+          <div class="ba">
+            <img width="1600" height="1200" src="galleri/up/up-kabine-efter.webp" srcset="galleri/up/up-kabine-efter-800.webp 800w, galleri/up/up-kabine-efter-1200.webp 1200w, galleri/up/up-kabine-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW up, kabine efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/up/up-kabine-foer.webp" srcset="galleri/up/up-kabine-foer-800.webp 800w, galleri/up/up-kabine-foer-1200.webp 1200w, galleri/up/up-kabine-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="VW up, kabine før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: VW up, kabine">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>VW up, kabine</b><span>Blade og jord væk fra gulv og måtte</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/audi-bagende-efter.jpg?v=3" alt="Audi, bagende efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/audi-bagende-foer.jpg?v=3" alt="Audi, bagende før vask" loading="lazy">
+            <img width="1544" height="1158" src="galleri/web/aygo-bagende-efter.webp" srcset="galleri/web/aygo-bagende-efter-800.webp 800w, galleri/web/aygo-bagende-efter-1200.webp 1200w, galleri/web/aygo-bagende-efter.webp 1544w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Toyota Aygo, bagende efter vask" loading="lazy" decoding="async">
+            <img width="1544" height="1158" class="ba-before" src="galleri/web/aygo-bagende-foer.webp" srcset="galleri/web/aygo-bagende-foer-800.webp 800w, galleri/web/aygo-bagende-foer-1200.webp 1200w, galleri/web/aygo-bagende-foer.webp 1544w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Toyota Aygo, bagende før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: bagende">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Toyota Aygo, bagende">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Bagende</b><span>Håndvask, lakken skinner igen</span></figcaption>
+          <figcaption class="ba-cap"><b>Toyota Aygo, bagende</b><span>Vejsnavs og striber væk, bagruden blank igen</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter indvendig">
+          <div class="ba">
+            <img width="1200" height="900" src="galleri/web/astra-gulv-efter.webp" srcset="galleri/web/astra-gulv-efter-800.webp 800w, galleri/web/astra-gulv-efter.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Opel Astra, førerplads efter vask" loading="lazy" decoding="async">
+            <img width="1200" height="900" class="ba-before" src="galleri/web/astra-gulv-foer.webp" srcset="galleri/web/astra-gulv-foer-800.webp 800w, galleri/web/astra-gulv-foer.webp 1200w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Opel Astra, førerplads før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Opel Astra, førerplads">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Opel Astra, førerplads</b><span>Blade og grus væk fra måtte og gulv</span></figcaption>
+        </figure>
+        <figure class="ba-card" data-cat="foer-efter indvendig">
+          <div class="ba">
+            <img width="1048" height="786" src="galleri/web/audi-saede-efter.webp" srcset="galleri/web/audi-saede-efter-800.webp 800w, galleri/web/audi-saede-efter.webp 1048w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Audi, førersæde efter vask" loading="lazy" decoding="async">
+            <img width="1048" height="786" class="ba-before" src="galleri/web/audi-saede-foer.webp" srcset="galleri/web/audi-saede-foer-800.webp 800w, galleri/web/audi-saede-foer.webp 1048w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Audi, førersæde før vask" loading="lazy" decoding="async">
+            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Audi, førersæde">
+            <span class="ba-line"></span>
+            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <figcaption class="ba-cap"><b>Audi, førersæde</b><span>De fleste pletter er væk fra sædet</span></figcaption>
         </figure>
         <figure class="ba-card" data-cat="foer-efter udvendig">
           <div class="ba">
-            <img width="1200" height="900" src="galleri/tesla-front-efter.jpg?v=3" alt="Tesla, front efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/tesla-front-foer.jpg?v=3" alt="Tesla, front før vask" loading="lazy">
+            <img width="1600" height="1200" src="galleri/kona/kona-fordoer-efter.webp" srcset="galleri/kona/kona-fordoer-efter-800.webp 800w, galleri/kona/kona-fordoer-efter-1200.webp 1200w, galleri/kona/kona-fordoer-efter.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, fordør efter vask" loading="lazy" decoding="async">
+            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-fordoer-foer.webp" srcset="galleri/kona/kona-fordoer-foer-800.webp 800w, galleri/kona/kona-fordoer-foer-1200.webp 1200w, galleri/kona/kona-fordoer-foer.webp 1600w" sizes="(max-width:700px) 66vw, (max-width:1200px) 48vw, 560px" alt="Hyundai Kona, fordør før vask" loading="lazy" decoding="async">
             <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: front">
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, fordør">
             <span class="ba-line"></span>
             <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
             <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
-          <figcaption class="ba-cap"><b>Front</b><span>Fluer og snavs vasket af</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/tesla-bagdoer-efter.jpg" alt="Tesla, bagdør efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/tesla-bagdoer-foer.jpg" alt="Tesla, bagdør før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: bagdør">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Bagdør</b><span>Gulv og dørkarm støvsuget</span></figcaption>
-        </figure>
-        <figure class="ba-card" data-cat="foer-efter udvendig">
-          <div class="ba">
-            <img width="1200" height="900" src="galleri/e2008-front-efter.jpg?v=3" alt="Peugeot e-2008, fronten efter vask" loading="lazy">
-            <img width="1200" height="900" class="ba-before" src="galleri/e2008-front-foer.jpg?v=3" alt="Peugeot e-2008, fronten før vask" loading="lazy">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: fronten">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Front</b><span>Håndvask</span></figcaption>
+          <figcaption class="ba-cap"><b>Hyundai Kona, fordør</b><span>Små prikker og stænk væk fra den hvide lak</span></figcaption>
         </figure>
       </div>
+      <button class="btn btn-ghost g-all" id="g-all" type="button" aria-controls="g-flere" hidden>Vis alle 37 resultater</button>
+      <p class="g-note">Billederne er beskåret og rettet op, så før og efter passer sammen. Er et billede tilpasset med AI, står det på billedet.</p>
+      <aside class="g-cta">
+        <p><b>Klar til en ren bil?</b><span>Vælg pakke og dag, så sender du bestillingen som SMS.</span></p>
+        <div class="g-cta-b"><a class="btn btn-signal" href="book.html">Book en tid</a><a class="btn btn-ghost" href="priser.html">Se priser</a></div>
+      </aside>
       </div>
       <div class="g-block">
-      <div class="g-sub reveal">
-        <h3>Midt i vasken</h3>
-        <p>Sådan ser det ud midt i en vask: skum, håndvask og trin for trin indeni.</p>
+      <div class="g-sub">
+        <h2>Bag om arbejdet</h2>
+        <p>Skum, håndvask og detaljer. Sådan når vi resultatet.</p>
       </div>
       <div class="g-photos">
         <figure class="g-ph" data-cat="arbejdet udvendig">
-          <button type="button" aria-label="Åbn billede: Viktor skummer bilen ind"><img src="galleri/touran-skum-viktor.jpg" alt="Viktor sprøjter aktivskum på en VW Touran i indkørslen" width="1200" height="900" loading="lazy"></button>
-          <figcaption><b>Aktivskum</b><span>Viktor skummer bilen ind, så snavset løsner sig</span></figcaption>
+          <button type="button" aria-label="Åbn billede: Skumvask"><img src="galleri/web/kona-skum.webp" srcset="galleri/web/kona-skum-800.webp 800w, galleri/web/kona-skum.webp 1200w" sizes="(max-width:520px) calc(100vw - 2.5rem), (max-width:900px) 48vw, 370px" alt="Hvid Hyundai Kona dækket af skum i indkørslen" width="1200" height="900" loading="lazy" decoding="async"></button>
+          <figcaption><b>Skumvask</b><span>Skummet løsner snavset, før bilen vaskes i hånden</span></figcaption>
+        </figure>
+        <figure class="g-ph" data-cat="arbejdet indvendig dyrehaar">
+          <button type="button" aria-label="Åbn billede: Halvvejs med måtten"><img src="galleri/web/kona-maatte-halvt.webp" srcset="galleri/web/kona-maatte-halvt-800.webp 800w, galleri/web/kona-maatte-halvt.webp 1200w" sizes="(max-width:520px) calc(100vw - 2.5rem), (max-width:900px) 48vw, 370px" alt="Sort bilmåtte, hvor venstre halvdel er renset for hår og højre halvdel stadig er fuld af hår" width="1200" height="900" loading="lazy" decoding="async"></button>
+          <figcaption><b>Halvvejs med måtten</b><span>Venstre side er renset for hår, højre side mangler</span></figcaption>
         </figure>
         <figure class="g-ph" data-cat="arbejdet udvendig">
-          <button type="button" aria-label="Åbn billede: hele bilen dækket af skum"><img src="galleri/touran-skum-hel.jpg" alt="VW Touran helt dækket af skum" width="1200" height="900" loading="lazy"></button>
-          <figcaption><b>Skummet virker</b><span>Hele bilen dækket, før den vaskes i hånden</span></figcaption>
+          <button type="button" aria-label="Åbn billede: Aktivskum"><img src="galleri/web/touran-skum-viktor.webp" srcset="galleri/web/touran-skum-viktor-800.webp 800w, galleri/web/touran-skum-viktor.webp 1200w" sizes="(max-width:520px) calc(100vw - 2.5rem), (max-width:900px) 48vw, 370px" alt="Viktor sprøjter aktivskum på en VW Touran i indkørslen" width="1200" height="900" loading="lazy" decoding="async"></button>
+          <figcaption><b>Aktivskum</b><span>Viktor skummer bilen ind</span></figcaption>
         </figure>
         <figure class="g-ph" data-cat="arbejdet udvendig">
-          <button type="button" aria-label="Åbn billede: sort Peugeot 208 dækket af skum"><img src="galleri/peugeot-skum.jpg" alt="Sort Peugeot 208 helt dækket af skum i indkørslen, med højtryksrenseren ved siden af" width="1200" height="900" loading="lazy"></button>
-          <figcaption><b>Skum på en Peugeot 208</b><span>Skummet løsner snavset, før bilen vaskes i hånden</span></figcaption>
-        </figure>
-        <figure class="g-ph" data-cat="arbejdet udvendig">
-          <button type="button" aria-label="Åbn billede: hvid bil dækket af skum"><img src="galleri/hvid-skum.jpg" alt="Hvid bil helt dækket af tykt skum, fra fælge til tag" width="1200" height="900" loading="lazy"></button>
-          <figcaption><b>Skum på en hvid bil</b><span>Tykt lag skum, der løsner snavset før håndvasken</span></figcaption>
-        </figure>
-        <figure class="g-ph" data-cat="arbejdet udvendig">
-          <button type="button" aria-label="Åbn billede: håndvask med vaskehandske"><img src="galleri/touran-haandvask.jpg" alt="Viktor vasker taget på en skummet VW Touran i hånden" width="1200" height="900" loading="lazy"></button>
+          <button type="button" aria-label="Åbn billede: Håndvask"><img src="galleri/web/touran-haandvask.webp" srcset="galleri/web/touran-haandvask-800.webp 800w, galleri/web/touran-haandvask.webp 1200w" sizes="(max-width:520px) calc(100vw - 2.5rem), (max-width:900px) 48vw, 370px" alt="Viktor vasker taget på en skummet VW Touran i hånden" width="1200" height="900" loading="lazy" decoding="async"></button>
           <figcaption><b>Håndvask</b><span>Hele bilen vaskes i hånden</span></figcaption>
         </figure>
-        <figure class="g-ph" data-cat="arbejdet indvendig">
-          <button type="button" aria-label="Åbn billede: forsæder bagfra, det ene rent og det andet beskidt"><img src="galleri/touran-forsaeder-halvt.jpg" alt="VW Touran, forsæderne set bagfra. Venstre ryglæn er gjort rent, højre er stadig støvet" width="1200" height="900" loading="lazy"></button>
-          <figcaption><b>Halvvejs indeni</b><span>Venstre ryglæn er gjort rent, højre mangler endnu</span></figcaption>
+        <figure class="g-ph" data-cat="arbejdet indvendig dyrehaar">
+          <button type="button" aria-label="Åbn billede: Hår i måtten"><img src="galleri/web/kona-haar-naer.webp" srcset="galleri/web/kona-haar-naer-800.webp 800w, galleri/web/kona-haar-naer.webp 1200w" sizes="(max-width:520px) calc(100vw - 2.5rem), (max-width:900px) 48vw, 370px" alt="Nærbillede af bilmåtte med hår i højre side og renset stof i venstre side" width="1200" height="900" loading="lazy" decoding="async"></button>
+          <figcaption><b>Hår i måtten</b><span>Tæt på: renset til venstre, ikke begyndt til højre</span></figcaption>
         </figure>
         <figure class="g-ph" data-cat="arbejdet indvendig">
-          <button type="button" aria-label="Åbn billede: bilmåtte, den ene halvdel gjort ren"><img src="galleri/up-maatte-halvt.jpg" alt="Sort stofmåtte fra en VW Up. Venstre halvdel er gjort ren, højre er ikke begyndt endnu og har stadig hår og krummer" width="1200" height="900" loading="lazy"></button>
-          <figcaption><b>Halvvejs med måtten</b><span>Til venstre er vi færdige, til højre er vi ikke begyndt endnu</span></figcaption>
+          <button type="button" aria-label="Åbn billede: Halvvejs indeni"><img src="galleri/web/touran-forsaeder-halvt.webp" srcset="galleri/web/touran-forsaeder-halvt-800.webp 800w, galleri/web/touran-forsaeder-halvt.webp 1200w" sizes="(max-width:520px) calc(100vw - 2.5rem), (max-width:900px) 48vw, 370px" alt="VW Touran, forsæderne set bagfra. Venstre ryglæn er gjort rent, højre er stadig støvet" width="1200" height="900" loading="lazy" decoding="async"></button>
+          <figcaption><b>Halvvejs indeni</b><span>Venstre ryglæn er rent, højre mangler endnu</span></figcaption>
         </figure>
       </div>
-      </div>
-      <div class="g-block">
-      <div class="g-sub reveal">
-        <h3>På video</h3>
-        <p>Korte klip fra vasken af Toyota Aygo'en og andre biler. Uden lyd, tryk for at se dem stort.</p>
-      </div>
+      <h3 class="g-h3">På video</h3>
       <div class="g-photos">
         <figure class="g-ph g-wide" data-cat="video arbejdet udvendig">
           <button type="button" aria-label="Afspil video: aktivskum på bagenden"><video src="galleri/aygo/klip-aygo-skum-bag.mp4?v=3" poster="galleri/aygo/klip-aygo-skum-bag.webp?v=3" muted loop playsinline preload="none" data-autoplay aria-label="Bagenden bliver dækket af aktivskum"></video><span class="g-play">Video</span></button>
@@ -1139,6 +703,10 @@
           <figcaption><b>Tørring</b><span>Bilen har fået vores voks på</span></figcaption>
         </figure>
       </div>
+      <aside class="g-cta">
+        <p><b>Book din næste bilvask</b><span>Eller ring og skriv til Viktor på 61 30 22 94.</span></p>
+        <div class="g-cta-b"><a class="btn btn-signal" href="book.html">Book en tid</a><a class="btn btn-ghost" href="priser.html">Se priser</a></div>
+      </aside>
       </div>
       <p class="g-empty" hidden>Ingen billeder i den kategori endnu.</p>
     </div>
@@ -1186,7 +754,7 @@
 </nav>
 
 <script src="prisdata.js?v=20e16740"></script>
-<script src="script.js?v=bb67cfd1"></script>
+<script src="script.js?v=a4334b67"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4ab3f9571054a7d9ce45d4cc796ad48"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

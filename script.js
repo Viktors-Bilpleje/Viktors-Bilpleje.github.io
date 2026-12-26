@@ -181,10 +181,19 @@
         tags[0].style.opacity=v<12?0:1; tags[1].style.opacity=v>88?0:1;};
       const stop=()=>{touched=true; if(anim){cancelAnimationFrame(anim); anim=null;}};
       input.addEventListener('input',()=>{stop(); set(+input.value);});
-      input.addEventListener('pointerdown',()=>{stop(); box.classList.add('dragging');});
-      addEventListener('pointerup',()=>box.classList.remove('dragging'));
-      // Automatisk glid første gang billedet kommer frem: før → efter → midten
-      const keys=[[0,50],[900,100],[2200,0],[3100,50]];
+      // Træk hvor som helst på billedet. Lodret stryg ruller siden (touch-action:pan-y), vandret flytter stregen.
+      let sx=0, down=false;
+      const end=()=>{down=false; box.classList.remove('dragging');};
+      box.addEventListener('pointerdown',e=>{ if(e.button||e.target.closest('button')) return; stop(); down=true; sx=e.clientX; });
+      box.addEventListener('pointermove',e=>{
+        if(!down) return;
+        const dx=e.clientX-sx;
+        if(!box.classList.contains('dragging')){ if(Math.abs(dx)<4) return; box.classList.add('dragging'); try{box.setPointerCapture(e.pointerId);}catch(_){} }
+        const r=box.getBoundingClientRect(); set(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)));
+      });
+      box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end); box.addEventListener('dragstart',e=>e.preventDefault());
+      // Ét roligt glid, første gang billedet kommer frem, så man ser, at stregen kan flyttes
+      const keys=[[0,50],[700,72],[1700,28],[2400,50]];
       function play(){
         if(reduce||touched) return;
         const t0=performance.now();
@@ -199,12 +208,10 @@
       }
       set(50);
       if(!auto) return;
-      // Hvert billede glider automatisk (før → efter → midten), når man scroller hen til det.
-      // Rører man selv skyderen, stopper det. Kommer man tilbage til billedet senere, glider det igen.
+      // Rører man selv skyderen, stopper det.
       if('IntersectionObserver' in window){
         const io=new IntersectionObserver(es=>es.forEach(e=>{
-          if(e.isIntersecting){ if(!anim && !box.classList.contains('dragging')){ touched=false; setTimeout(play,250);} }
-          else if(anim){ cancelAnimationFrame(anim); anim=null; set(50); }
+          if(e.isIntersecting){ io.disconnect(); setTimeout(play,250); }
         }),{threshold:.6});
         io.observe(box);
       } else setTimeout(play,400);
@@ -219,19 +226,20 @@
     let cards=allCards, mode='ba', phs=[], pi=-1;
     const nav=document.getElementById('lb-nav'), count=document.getElementById('lb-count');
     let idx=-1;
+    const BIG='(max-width:700px) 100vw, 1200px'; // billedbredde i stor visning
     function showCard(i){
       const dir=idx<0?0:(i>idx?1:-1);
       idx=(i+cards.length)%cards.length;
       const card=cards[idx];
       const clone=card.querySelector('.ba').cloneNode(true);
       clone.classList.remove('dragging');
-      clone.querySelectorAll('img').forEach(im=>im.loading='eager');
+      clone.querySelectorAll('img').forEach(im=>{im.sizes=BIG; im.loading='eager';});
       slot.replaceChildren(clone); initBA(clone,true); slideIn(clone,dir);
       document.getElementById('lb-title').textContent=card.querySelector('.ba-cap b').textContent;
       document.getElementById('lb-sub').textContent=card.querySelector('.ba-cap span').textContent;
       if(nav){ nav.hidden=cards.length<2; count.textContent=(idx+1)+' / '+cards.length; }
       // hent naboerne i forvejen, så bladring føles øjeblikkelig
-      [idx+1,idx-1].forEach(j=>{const c=cards[(j+cards.length)%cards.length]; c.querySelectorAll('.ba img').forEach(im=>{const p=new Image(); p.src=im.src;});});
+      [idx+1,idx-1].forEach(j=>{const c=cards[(j+cards.length)%cards.length]; c.querySelectorAll('.ba img').forEach(im=>{const p=new Image(); p.sizes=BIG; p.srcset=im.srcset; p.src=im.src;});});
     }
     function step(d){ if(lb.dataset.pics) return; if(mode==='ph') showPh(pi+d); else showCard(idx+d); }
     function openLB(card,btn){
@@ -320,13 +328,20 @@
     const pin=()=>{ if(hdr) bar.style.top=(hdr.getBoundingClientRect().height+8)+'px'; };
     pin(); addEventListener('resize',pin);
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // "Flere resultater" viser først de stærkeste. Resten kommer frem med knappen eller med et filter.
+    const list=document.getElementById('g-flere'), more=document.getElementById('g-all');
+    let expanded=false;
+    const limit=on=>{ const n=+list.dataset.first; [...list.children].forEach((el,i)=>el.classList.toggle('g-over',on&&i>=n)); more.hidden=!on; };
+    if(more){ limit(true); more.addEventListener('click',()=>{ expanded=true; limit(false); const el=list.children[+list.dataset.first]; if(el) el.querySelector('.ba-open').focus({preventScroll:true}); }); }
     function apply(f,scroll){
       bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+      if(more) limit(f==='alle'&&!expanded);
       items.forEach(el=>{ const on=f==='alle'||el.dataset.cat.split(' ').includes(f); el.hidden=!on;
         if(on&&!reduce){ el.classList.remove('g-fade'); void el.offsetWidth; el.classList.add('g-fade'); } });
       let any=false;
       blocks.forEach(b=>{ const vis=[...b.querySelectorAll('[data-cat]')].some(el=>!el.hidden); b.hidden=!vis; any=any||vis; });
       if(empty) empty.hidden=any;
+      const vh=document.querySelector('.g-h3'); if(vh) vh.hidden=f!=='alle'&&![...vh.nextElementSibling.children].some(el=>!el.hidden);
       document.querySelectorAll('.g-ph video').forEach(v=>{ if(v.closest('[hidden]')) v.pause(); });
       if(scroll){ const a=document.querySelector('.ba-hint')||bar; const y=a.getBoundingClientRect().top+scrollY-(hdr?hdr.getBoundingClientRect().height:80)-16; if(scrollY>y+40) scrollTo({top:y,behavior:reduce?'auto':'smooth'}); }
       const u=new URL(location.href); if(f==='alle') u.searchParams.delete('vis'); else u.searchParams.set('vis',f); history.replaceState(null,'',u);
