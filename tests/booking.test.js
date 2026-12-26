@@ -84,8 +84,8 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
   ok((await pg.$$('[data-add="first"]')).length===1,'velkomstrabat kan vælges før 31. jan 2027');
 
   // 19. velkomstrabat udløber
-  await fresh(pg,'book.html?pakke=voks&foerste=1&dato=2027-01-31'); ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='480 kr.','31. jan: foerste=1 giver 20 % (480 kr.)');
-  await pg.goto(B+'book.html?pakke=voks&foerste=1&dato=2027-02-01'); ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='600 kr.','1. feb: foerste=1 virker ikke længere (600 kr.)');
+  await fresh(pg,'book.html?pakke=voks&foerste=1&dato=2027-01-31'); ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='560 kr.','31. jan: foerste=1 giver 20 % (560 kr.)');
+  await pg.goto(B+'book.html?pakke=voks&foerste=1&dato=2027-02-01'); ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='700 kr.','1. feb: foerste=1 virker ikke længere (700 kr.)');
   await next(pg); ok(await where(pg)==='Trin 2 af 4'&&(await pg.$$('[data-add="first"]')).length===0,'1. feb: velkomstrabat ikke valgbar');
   for(const p of ['index.html','priser.html','book.html']){
     await pg.goto(B+p+'?dato=2027-02-01'); const txt=await pg.evaluate(()=>document.body.innerText);
