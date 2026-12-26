@@ -185,7 +185,7 @@
   const ADD=[
     {k:'first', t:'Det er vores første vask', d:VB.WELCOME.pct+' % rabat på selve vasken. Én gang pr. husstand. Gælder til og med '+lastDayTxt+'.', p:()=>'−'+VB.WELCOME.pct+' %', hide:()=>!WELCOME},
     {k:'nohose', t:'Vi har ingen vandslange', d:'Bilen vaskes hjemme hos Viktor i Blistrup. Viktor skriver til dig på SMS med adressen, når vi kommer lidt tættere på datoen.', p:()=>'+'+kr(FEES.nohose)+(cars()>1?' pr. bil':''), hide:()=>!nonVan()},
-    {k:'dirty', t:'Bilen er ekstra beskidt', d:'Meget mudder og jord. <a href="priser.html#beskidt">Se eksempel</a>', p:()=>'+'+kr(FEES.dirty)+(cars()>1?' pr. bil':'')},
+    {k:'dirty', t:'Bilen er ekstra beskidt', d:'Meget mudder, jord eller sand. <a href="priser.html#beskidt">Se eksempel</a>', p:()=>'+'+kr(FEES.dirty)+(cars()>1?' pr. bil':'')},
     {k:'dog', t:'Der er hundehår i bilen', d:'Kun ved indvendig vask. Tillægget afhænger af mængden.', p:()=>'Op til +'+kr(FEES.dogMax), hide:()=>!hasInside()}
   ];
   const ivName=()=>{ const x=IV.find(i=>i.k===S.interval); return x?x.name:''; };
