@@ -20,10 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="archivo-smal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=934836a1">
+<link rel="stylesheet" href="pris.css?v=6a7c9d8b">
 </head>
-<body>
+<body class="pl">
 <header class="top">
   <div class="wrap">
     <div class="top-left">
@@ -66,144 +68,74 @@
 </nav>
 
 <main id="top">
-<section class="page-first pr-page" id="priser" aria-labelledby="priser-h">
+<section class="p-top" id="priser" aria-labelledby="priser-h">
     <div class="wrap">
-      <div class="head">
-        <h1 id="priser-h">Hvad koster det at få vasket din bil?</h1>
-        <p>Vælg din biltype, og se priserne på de forskellige vaske. Når du har valgt en pakke, tager du dine valg med videre til bookingen. Du betaler først, når bilen er vasket.</p>
-      </div>
+      <h1 id="priser-h">Hvad koster det at få vasket din bil?</h1>
       <div class="sizes" role="group" aria-label="Vælg biltype">
         <button type="button" id="size-car" data-size="car" aria-pressed="true">Personbil</button>
         <button type="button" id="size-big" data-size="big" aria-pressed="false">Stor bil</button>
         <button type="button" id="size-van" data-size="van" aria-pressed="false">Varevogn</button>
       </div>
-      <p class="size-desc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span id="size-desc" aria-live="polite"><strong>Personbil:</strong> 3- og 5-dørs biler og almindelige familiebiler, fx stationcars.</span></p>
-      <div class="find" id="find">
-        <div class="find-in"><div><h2 id="find-h">Er du i tvivl om, hvilken vask du skal vælge?</h2><p>Svar på et par hurtige spørgsmål, og find den vask, der passer til din bil.</p></div>
-        <button class="btn btn-ghost" type="button" id="find-open" aria-expanded="false" aria-controls="find-box">Find min vask</button></div>
-        <div id="find-box" hidden></div>
-      </div>
+      <p class="size-desc" id="size-desc" aria-live="polite"><strong>Personbil:</strong> 3- og 5-dørs biler og almindelige familiebiler, fx stationcars.</p>
       <div class="promo" data-until="2027-01-31">
-        <div class="promo-badge mono">−20 %</div>
-        <div class="promo-txt">
-          <strong><span data-vb="welcome">20</span> % rabat på jeres første vask</strong>
-          <p>Velkomsttilbud til og med <b>31. januar 2027</b>. Gælder én gang pr. husstand. Har I flere biler, får alle bilerne på samme bestilling rabatten.</p>
-        </div>
-        <label class="switch" for="first">
-          <input type="checkbox" id="first">
-          <span class="track" aria-hidden="true"></span>
-          <span>Det er vores første vask</span>
-        </label>
+        <label for="first"><input type="checkbox" id="first"><span><b>Det er vores første vask.</b> Træk <span data-vb="welcome">20</span> % fra prisen.</span></label>
+        <p>Velkomsttilbud til og med 31. januar 2027. Gælder én gang pr. husstand. Har I flere biler, får alle bilerne på samme bestilling rabatten.</p>
       </div>
-      <p class="pn-short" data-until="2026-12-31"><b>Nye priser fra 1. januar 2027.</b> Booker du inden, får du priserne herunder, også selvom vasken først skal være senere i 2027. Fra 1. januar koster det 50–100 kr. mere pr. pakke.</p>
-      <h2 class="pr-h2" id="pakker">Vælg din vask</h2>
-      <div class="programs">
-        <article class="prog" id="standardvask">
-          <div class="prog-top"><h3>Standardvask</h3></div>
-          <p class="desc">Hele bilen, indvendigt og udvendigt.</p>
-          <div class="price"><span class="mono" data-key="fuld" data-price='{"car":500,"big":600}'>500</span><small>kr.</small></div>
-          <p class="dur" data-dur='{"car": "ca. 2–3 timer", "big": "ca. 2–3 timer"}'><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b class="dur-t">ca. 2–3 timer</b></span></p>
-          <ul class="prog-pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Håndvask, fælge og ruder udvendigt</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Kabine, sæder og måtter støvsuget</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Alle flader og dørkarme tørret af</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Hele bilen i ét besøg</span></li></ul>
-          <a class="btn btn-signal" href="book.html?pakke=fuld&amp;bil=car" data-pkg="Standardvask">Book Standardvask</a>
-          <details class="prog-all"><summary>Se alt, der er inkluderet</summary>
-          <p>Hele bilen ind og ud i ét besøg.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Alt fra Standard Udvendig</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Alt fra Standard Indvendig</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Billigere end at bestille dem hver for sig</li>
-          </ul>
-          <p class="pet-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="9" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="9" r="2"/><path d="M12 11c-3 0-6 3.4-6 6.2 0 1.6 1.2 2.3 2.6 2.3 1.4 0 2.2-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.6-.7 2.6-2.3C18 14.4 15 11 12 11z"/></svg><span><b>Hund i bilen?</b> Tillæg på op til 150 kr. afhængigt af, hvor mange hår der er. <a href="#hund">Se før og efter</a></span></p>
-          </details>
-        </article>
-        <article class="prog best" id="premiumvask">
-          <div class="prog-top"><h3>Premiumvask</h3><span class="tag">Ekstra beskyttelse</span></div>
+    </div>
+  </section>
+  <section class="p-hel ej-van" id="pakker" aria-labelledby="hel-h">
+    <div class="wrap">
+      <h2 id="hel-h">Hele bilen, ude og inde</h2>
+      <div class="to">
+        <article class="prog stor premium" id="premiumvask">
+          <h3>Premiumvask</h3>
+          <div class="price"><span data-key="voks" data-price='{"car":600,"big":700}'>600</span><small>kr.</small></div>
           <p class="desc">Komplet vask med ekstra beskyttelse.</p>
-          <div class="price"><span class="mono" data-key="voks" data-price='{"car":600,"big":700}'>600</span><small>kr.</small></div>
-          <p class="dur" data-dur='{"car": "ca. 2–3 timer + voks", "big": "ca. 2–3 timer + voks"}'><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b class="dur-t">ca. 2–3 timer + voks</b></span></p>
-          <ul class="prog-pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Alt fra Standardvask</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Voks på lakken</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Dækshine og glasforsegling af ruder</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Læderpleje, hvis bilen har læder</span></li></ul>
-          <a class="btn btn-signal" href="book.html?pakke=voks&amp;bil=car" data-pkg="Premiumvask">Book Premiumvask</a>
-          <details class="prog-all"><summary>Se alt, der er inkluderet</summary>
-          <p>Hele bilen ind og ud, løftet et niveau med voks på lakken, dækshine og forseglede ruder.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Alt fra Standardvask</b></span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Voksbehandling</b> med lakforsegling: dyb glans og en glat overflade, der afviser vand og snavs, så bilen holder sig ren længere og er lettere at vaske næste gang. Beskytter lak, ruder og plast mod vejsnavs og vejr</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Dækshine</b> for dybsorte, velplejede dæk</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Glasforsegling</b>, så regnvandet preller af ruderne</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Læderpleje</b> af sæderne, så læderet holder sig blødt og ikke revner. Kun hvis bilen har lædersæder eller læderinteriør</span></li>
-          </ul>
-          <p class="pet-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="9" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="9" r="2"/><path d="M12 11c-3 0-6 3.4-6 6.2 0 1.6 1.2 2.3 2.6 2.3 1.4 0 2.2-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.6-.7 2.6-2.3C18 14.4 15 11 12 11z"/></svg><span><b>Hund i bilen?</b> Tillæg på op til 150 kr. afhængigt af, hvor mange hår der er. <a href="#hund">Se før og efter</a></span></p>
+          <div class="foto"><img src="galleri/web/peugeot-208-premium-800.webp" srcset="galleri/web/peugeot-208-premium-480.webp 480w, galleri/web/peugeot-208-premium-800.webp 800w, galleri/web/peugeot-208-premium-1200.webp 1200w" sizes="(max-width:820px) 100vw, 640px" alt="Sort Peugeot 208 med blank lak efter en vask" width="1640" height="1024" fetchpriority="high" decoding="async"></div>
+          <ul class="med plus">
+            <li><span>Alt fra Standardvask</span></li>
+            <li><span>Voks på lakken</span></li>
+            <li><span>Dækshine og glasforsegling af ruder</span></li>
+            <li><span>Læderpleje, hvis bilen har læder</span></li></ul>
+          <p class="dur" data-dur='{"car": "ca. 2–3 timer + voks", "big": "ca. 2–3 timer + voks"}'><span><b class="dur-t">ca. 2–3 timer + voks</b></span></p>
+          <a class="bk" href="book.html?pakke=voks&amp;bil=car" data-pkg="Premiumvask">Book Premiumvask</a>
+          <details class="alt">
+            <summary>Se alt, der er inkluderet</summary>
+            <p>Hele bilen ind og ud, løftet et niveau med voks på lakken, dækshine og forseglede ruder.</p>
+            <ul>
+            <li><span><b>Alt fra Standardvask</b></span></li>
+            <li><span><b>Voksbehandling</b> med lakforsegling: dyb glans og en glat overflade, der afviser vand og snavs, så bilen holder sig ren længere og er lettere at vaske næste gang. Beskytter lak, ruder og plast mod vejsnavs og vejr</span></li>
+            <li><span><b>Dækshine</b> for dybsorte, velplejede dæk</span></li>
+            <li><span><b>Glasforsegling</b>, så regnvandet preller af ruderne</span></li>
+            <li><span><b>Læderpleje</b> af sæderne, så læderet holder sig blødt og ikke revner. Kun hvis bilen har lædersæder eller læderinteriør</span></li>
+            </ul>
           </details>
         </article>
-        <article class="prog" id="udvendig">
-          <div class="prog-top"><h3>Standard Udvendig</h3></div>
-          <p class="desc">Til dig, der vil have en ren bil udenpå.</p>
-          <div class="price"><span class="mono" data-key="udv" data-price='{"car":250,"big":350}'>250</span><small>kr.</small></div>
-          <p class="dur" data-dur='{"car": "ca. 30 min – 1 time", "big": "ca. 30 min – 1 time"}'><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b class="dur-t">ca. 30 min – 1 time</b></span></p>
-          <ul class="prog-pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Forvask i to trin med aktivt skum</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Skånsom håndvask og håndtørring</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Fælge og dæk vasket</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Ruder og dørkarme</span></li></ul>
-          <a class="btn btn-signal" href="book.html?pakke=udv&amp;bil=car" data-pkg="Standard Udvendig">Book Standard Udvendig</a>
-          <details class="prog-all"><summary>Se alt, der er inkluderet</summary>
-          <p>En grundig og skånsom håndvask, der fjerner vejsnavs, vejsalt og insekter. Udført med professionelle produkter og afsluttet med håndtørring.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Forvask i to trin:</b> to lag aktivt skum løsner vejsnavs og trafikfilm og skylles af med højtryk, før lakken berøres</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Insektfjerner</b> på front, lygter, spejle og grill</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Fælge og dæk:</b> fælgrens og grundig vask af dæksiderne</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Skånsom håndvask</b> med kvalitetsshampoo og blød mikrofiberhandske, oppefra og ned</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Lak- og glasvenligt:</b> ingen roterende børster</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Detaljer:</b> dørkarme og tankdæksel rengjort</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Ruder</b> pudset udvendigt</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Håndtørring</b> med mikrofiber så vandet ikke tørrer ind på lakken</span></li>
-          </ul>
-          
-          <p><a href="udvendig-haandvask.html">Læs mere om udvendig håndvask</a></p>
-          </details>
-        </article>
-        <article class="prog" id="premium-udvendig">
-          <div class="prog-top"><h3>Premium Udvendig</h3></div>
-          <p class="desc">Udvendig håndvask med voks og glans.</p>
-          <div class="price"><span class="mono" data-key="uvoks" data-price='{"car":300,"big":400}'>300</span><small>kr.</small></div>
-          <p class="dur" data-dur='{"car": "ca. 30 min – 1 time + voks", "big": "ca. 30 min – 1 time + voks"}'><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b class="dur-t">ca. 30 min – 1 time + voks</b></span></p>
-          <ul class="prog-pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Alt fra Standard Udvendig</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Voks på lakken</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Dækshine</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Glasforsegling af ruder</span></li></ul>
-          <a class="btn btn-signal" href="book.html?pakke=uvoks&amp;bil=car" data-pkg="Premium Udvendig">Book Premium Udvendig</a>
-          <details class="prog-all"><summary>Se alt, der er inkluderet</summary>
-          <p>Den udvendige vask løftet et niveau med voks på lakken, dækshine og forseglede ruder.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Alt fra Standard Udvendig</b></span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Voksbehandling</b> med lakforsegling: dyb glans og en glat overflade, der afviser vand og snavs, så bilen holder sig ren længere og er lettere at vaske næste gang. Beskytter lak, ruder og plast mod vejsnavs og vejr</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Dækshine</b> for dybsorte, velplejede dæk</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Glasforsegling</b>, så regnvandet preller af ruderne</span></li>
-          </ul>
-          
-          </details>
-        </article>
-        <article class="prog" id="indvendig">
-          <div class="prog-top"><h3>Standard Indvendig</h3></div>
-          <p class="desc">Til dig, der vil have en ren og frisk kabine.</p>
-          <div class="price"><span class="mono" data-key="ind" data-price='{"car":300,"big":400,"van":250}'>300</span><small>kr.</small></div>
-          <p class="dur" data-dur='{"car": "ca. 1–2 timer", "big": "ca. 1–2 timer", "van": "ca. 1–1½ time"}'><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b class="dur-t">ca. 1–2 timer</b></span></p>
-          <ul class="prog-pts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Støvsugning af kabine og måtter</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Aftørring af alle flader</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Rat, gearstang og håndtag desinficeret</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Ruder pudset indvendigt</span></li></ul>
-          <a class="btn btn-signal" href="book.html?pakke=ind&amp;bil=car" data-pkg="Standard Indvendig">Book Standard Indvendig</a>
-          <details class="prog-all"><summary>Se alt, der er inkluderet</summary>
-          <p>En grundig rengøring af hele kabinen, så bilen føles frisk, ren og behagelig at sætte sig ind i.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Oprydning</b> af småt affald</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Støvsugning</b> af gulv, sæder og bagagerum</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Måtter</b> banket ud og støvsuget</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Kopholdere, midterkonsol og rum</b> støvsuget og aftørret</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Aftørring</b> af instrumentbræt og dørpaneler</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Dørkarme, dørtrin og pedaler</b> rengjort</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Rat, gearstang og håndtag</b> desinficeret</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Lette pletter</b> fjernet fra sæderne (ikke dybe pletter)</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span><b>Ruder</b> pudset indvendigt</span></li>
-          </ul>
-          <p class="pet-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="9" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="9" r="2"/><path d="M12 11c-3 0-6 3.4-6 6.2 0 1.6 1.2 2.3 2.6 2.3 1.4 0 2.2-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.6-.7 2.6-2.3C18 14.4 15 11 12 11z"/></svg><span><b>Hund i bilen?</b> Tillæg på op til 150 kr. afhængigt af, hvor mange hår der er. <a href="#hund">Se før og efter</a></span></p>
-          <p><a href="indvendig-rengoering.html">Læs mere om indvendig rengøring</a></p>
+        <article class="prog stor standard" id="standardvask">
+          <h3>Standardvask</h3>
+          <div class="price"><span data-key="fuld" data-price='{"car":500,"big":600}'>500</span><small>kr.</small></div>
+          <p class="desc">Hele bilen, indvendigt og udvendigt.</p>
+          <div class="foto"><img src="galleri/web/fuld-indvendig-800.webp" srcset="galleri/web/fuld-indvendig-480.webp 480w, galleri/web/fuld-indvendig-800.webp 800w, galleri/web/fuld-indvendig-1200.webp 1200w" sizes="(max-width:820px) 100vw, 480px" alt="Ren kabine med støvsugede sæder og måtter efter en vask" width="1800" height="1350" loading="lazy" decoding="async"></div>
+          <ul class="med">
+            <li><span>Håndvask, fælge og ruder udvendigt</span></li>
+            <li><span>Kabine, sæder og måtter støvsuget</span></li>
+            <li><span>Alle flader og dørkarme tørret af</span></li>
+            <li><span>Hele bilen i ét besøg</span></li></ul>
+          <p class="dur" data-dur='{"car": "ca. 2–3 timer", "big": "ca. 2–3 timer"}'><span><b class="dur-t">ca. 2–3 timer</b></span></p>
+          <a class="bk" href="book.html?pakke=fuld&amp;bil=car" data-pkg="Standardvask">Book Standardvask</a>
+          <details class="alt">
+            <summary>Se alt, der er inkluderet</summary>
+            <p>Hele bilen ind og ud i ét besøg.</p>
+            <ul>
+            <li>Alt fra Standard Udvendig</li>
+            <li>Alt fra Standard Indvendig</li>
+            <li>Billigere end at bestille dem hver for sig</li>
+            </ul>
           </details>
         </article>
       </div>
-      <p class="size-rules"><b>Mulige tillæg:</b> <a href="#beskidt">Ekstra beskidt bil +<span data-vb="fee.dirty">150</span> kr.</a> <a href="#hund">Hundehår op til +<span data-vb="fee.dogMax">150</span> kr.</a> <a href="#tillaeg">Kørsel over 20 km +50 kr.</a> <a href="#tillaeg" id="hose-pill">Ingen vandslange +<span data-vb="fee.nohose">50</span> kr.</a></p>
-      <p class="fv-small" id="dur-n">Meget beskidte biler tager lidt længere.</p>
-      <div class="cmpt" id="forskel">
-        <h2 class="pr-h2">Hvad er forskellen på Standard og Premium?</h2>
+      <details class="forskel-d" id="forskel">
+        <summary>Sammenlign Standard og Premium punkt for punkt</summary>
         <div class="cmpt-tabs" role="group" aria-label="Sammenlign"><button type="button" data-par="hel" aria-pressed="true">Hele bilen</button><button type="button" data-par="ud" aria-pressed="false">Kun udvendig</button></div>
         <p id="cmp-txt">Begge vaske gør bilen lige grundigt ren. For 100 kr. ekstra får du også voksbehandling, dækshine, glasforsegling og læderpleje, hvis bilen har læder.</p>
         <div class="fv-table-wrap"><table class="fv-table cmpt-t">
@@ -222,76 +154,152 @@
               <tr class="cmpt-b"><td></td><td><a data-cb="0" href="book.html?pakke=fuld&amp;bil=car">Book<span class="sr"> Standardvask</span></a></td><td><a data-cb="1" href="book.html?pakke=voks&amp;bil=car">Book<span class="sr"> Premiumvask</span></a></td></tr>
             </tbody>
         </table></div>
+      </details>
+    </div>
+  </section>
+  <section class="p-del" id="del" aria-labelledby="del-h">
+    <div class="wrap">
+      <h2 id="del-h"><span class="ej-van">Kun udvendigt eller kun indvendigt</span><span class="kun-van">Varevogn, førerkabinen</span></h2>
+      <div class="liste">
+        <article class="prog lille" id="udvendig">
+          <h3>Standard Udvendig</h3>
+          <div class="price"><span data-key="udv" data-price='{"car":250,"big":350}'>250</span><small>kr.</small></div>
+          <div class="om"><p class="desc">Til dig, der vil have en ren bil udenpå.</p>
+          <ul class="med">
+            <li><span>Forvask i to trin med aktivt skum</span></li>
+            <li><span>Skånsom håndvask og håndtørring</span></li>
+            <li><span>Fælge og dæk vasket</span></li>
+            <li><span>Ruder og dørkarme</span></li></ul>
+          <p class="dur" data-dur='{"car": "ca. 30 min – 1 time", "big": "ca. 30 min – 1 time"}'><span><b class="dur-t">ca. 30 min – 1 time</b></span></p></div>
+          <a class="bk" href="book.html?pakke=udv&amp;bil=car" data-pkg="Standard Udvendig">Book Standard Udvendig</a>
+          <details class="alt">
+            <summary>Se alt, der er inkluderet</summary>
+            <p>En grundig og skånsom håndvask, der fjerner vejsnavs, vejsalt og insekter. Udført med professionelle produkter og afsluttet med håndtørring.</p>
+            <ul>
+            <li><span><b>Forvask i to trin:</b> to lag aktivt skum løsner vejsnavs og trafikfilm og skylles af med højtryk, før lakken berøres</span></li>
+            <li><span><b>Insektfjerner</b> på front, lygter, spejle og grill</span></li>
+            <li><span><b>Fælge og dæk:</b> fælgrens og grundig vask af dæksiderne</span></li>
+            <li><span><b>Skånsom håndvask</b> med kvalitetsshampoo og blød mikrofiberhandske, oppefra og ned</span></li>
+            <li><span><b>Lak- og glasvenligt:</b> ingen roterende børster</span></li>
+            <li><span><b>Detaljer:</b> dørkarme og tankdæksel rengjort</span></li>
+            <li><span><b>Ruder</b> pudset udvendigt</span></li>
+            <li><span><b>Håndtørring</b> med mikrofiber så vandet ikke tørrer ind på lakken</span></li>
+            </ul>
+            <p><a href="udvendig-haandvask.html">Læs mere om udvendig håndvask</a></p>
+          </details>
+        </article>
+        <article class="prog lille" id="premium-udvendig">
+          <h3>Premium Udvendig</h3>
+          <div class="price"><span data-key="uvoks" data-price='{"car":300,"big":400}'>300</span><small>kr.</small></div>
+          <div class="om"><p class="desc">Udvendig håndvask med voks og glans.</p>
+          <ul class="med">
+            <li><span>Alt fra Standard Udvendig</span></li>
+            <li><span>Voks på lakken</span></li>
+            <li><span>Dækshine</span></li>
+            <li><span>Glasforsegling af ruder</span></li></ul>
+          <p class="dur" data-dur='{"car": "ca. 30 min – 1 time + voks", "big": "ca. 30 min – 1 time + voks"}'><span><b class="dur-t">ca. 30 min – 1 time + voks</b></span></p></div>
+          <a class="bk" href="book.html?pakke=uvoks&amp;bil=car" data-pkg="Premium Udvendig">Book Premium Udvendig</a>
+          <details class="alt">
+            <summary>Se alt, der er inkluderet</summary>
+            <p>Den udvendige vask løftet et niveau med voks på lakken, dækshine og forseglede ruder.</p>
+            <ul>
+            <li><span><b>Alt fra Standard Udvendig</b></span></li>
+            <li><span><b>Voksbehandling</b> med lakforsegling: dyb glans og en glat overflade, der afviser vand og snavs, så bilen holder sig ren længere og er lettere at vaske næste gang. Beskytter lak, ruder og plast mod vejsnavs og vejr</span></li>
+            <li><span><b>Dækshine</b> for dybsorte, velplejede dæk</span></li>
+            <li><span><b>Glasforsegling</b>, så regnvandet preller af ruderne</span></li>
+            </ul>
+          </details>
+        </article>
+        <article class="prog lille" id="indvendig">
+          <h3>Standard Indvendig</h3>
+          <div class="price"><span data-key="ind" data-price='{"car":300,"big":400,"van":250}'>300</span><small>kr.</small></div>
+          <div class="om"><p class="desc">Til dig, der vil have en ren og frisk kabine.</p>
+          <ul class="med">
+            <li><span>Støvsugning af kabine og måtter</span></li>
+            <li><span>Aftørring af alle flader</span></li>
+            <li><span>Rat, gearstang og håndtag desinficeret</span></li>
+            <li><span>Ruder pudset indvendigt</span></li></ul>
+          <p class="dur" data-dur='{"car": "ca. 1–2 timer", "big": "ca. 1–2 timer", "van": "ca. 1–1½ time"}'><span><b class="dur-t">ca. 1–2 timer</b></span></p></div>
+          <a class="bk" href="book.html?pakke=ind&amp;bil=car" data-pkg="Standard Indvendig">Book Standard Indvendig</a>
+          <details class="alt">
+            <summary>Se alt, der er inkluderet</summary>
+            <p>En grundig rengøring af hele kabinen, så bilen føles frisk, ren og behagelig at sætte sig ind i.</p>
+            <ul>
+            <li><span><b>Oprydning</b> af småt affald</span></li>
+            <li><span><b>Støvsugning</b> af gulv, sæder og bagagerum</span></li>
+            <li><span><b>Måtter</b> banket ud og støvsuget</span></li>
+            <li><span><b>Kopholdere, midterkonsol og rum</b> støvsuget og aftørret</span></li>
+            <li><span><b>Aftørring</b> af instrumentbræt og dørpaneler</span></li>
+            <li><span><b>Dørkarme, dørtrin og pedaler</b> rengjort</span></li>
+            <li><span><b>Rat, gearstang og håndtag</b> desinficeret</span></li>
+            <li><span><b>Lette pletter</b> fjernet fra sæderne (ikke dybe pletter)</span></li>
+            <li><span><b>Ruder</b> pudset indvendigt</span></li>
+            </ul>
+            <p><a href="indvendig-rengoering.html">Læs mere om indvendig rengøring</a></p>
+          </details>
+        </article>
+      </div>
+      <p class="p-note" data-until="2026-12-31"><b>Nye priser fra 1. januar 2027.</b> Booker du inden, får du priserne herover, også selvom vasken først skal være senere i 2027. Fra 1. januar koster det 50–100 kr. mere pr. pakke.</p>
+      <p class="p-note" id="dur-n">Meget beskidte biler tager lidt længere.</p>
+      <div class="find" id="find">
+        <div class="find-in"><p id="find-h"><b>Er du i tvivl om, hvilken vask du skal vælge?</b> Svar på et par hurtige spørgsmål.</p>
+        <button class="bk2" type="button" id="find-open" aria-expanded="false" aria-controls="find-box">Find min vask</button></div>
+        <div id="find-box" hidden></div>
       </div>
     </div>
   </section>
-
-  <section id="tillaeg" class="page-sec" aria-labelledby="till-h">
+  <section class="p-till" id="tillaeg" aria-labelledby="till-h">
     <div class="wrap">
-      <div class="head">
-        <h2 id="till-h">Godt at vide om prisen</h2>
-        <p>Almindeligt snavs fra hverdagen er inkluderet i prisen. I nogle tilfælde kan der komme et tillæg.</p>
-      </div>
-      <div class="km" role="group" aria-label="Tillæg">
-        <div class="km-row"><span>Kørsel op til 20 km fra Blistrup</span><span class="mono">0 kr.</span></div>
-        <div class="km-row"><span>Kørsel derefter, pr. påbegyndt 20 km<small>Regnes i køreafstand og kun én gang pr. besøg.</small></span><span class="mono">+50 kr.</span></div>
-        <div class="km-row"><span>Vask hjemme hos mig i Blistrup<small>Hvis du ikke har en vandslange. Pr. bil. Varevogne vaskes altid hos dig og kræver kun strøm.</small></span><span class="mono">+<span data-vb="fee.nohose">50</span> kr.</span></div>
-        <div class="km-row"><span>Ekstra beskidt bil<small>Meget mudder og jord. Pr. bil.</small></span><span class="mono">+<span data-vb="fee.dirty">150</span> kr.</span></div>
-        <div class="km-row"><span>Hundehår ved indvendig vask<small>Afhænger af, hvor mange hår der er.</small></span><span class="mono">op til +<span data-vb="fee.dogMax">150</span> kr.</span></div>
-      </div>
-      <div class="dirty dirty-ex" id="beskidt" role="region" aria-labelledby="dirty-h">
-        <div class="dirty-txt">
-          <h3 id="dirty-h">Ekstra beskidt bil: <span class="dirty-amount">+<span data-vb="fee.dirty">150</span> kr.</span></h3>
-          <p>Er bilen lige så beskidt som på billederne, koster det <span data-vb="fee.dirty">150</span> kr. ekstra pr. bil. Så meget mudder og jord tager væsentligt længere tid at få af, både ude og inde. <a href="#vurdering">I tvivl? Send et par billeder</a>.</p>
-          <p class="dirty-time"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Kia'en på de små billeder tog <b>4 timer</b> at få ren for <b>2 personer</b>.</span></p>
-          <a class="dirty-link" href="galleri.html">Se Kia'en efter vask i galleriet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div class="dirty-media">
-          <div class="ba-list">
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/kona/kona-bagsaede-hel-efter.webp" srcset="galleri/kona/kona-bagsaede-hel-efter-800.webp 800w, galleri/kona/kona-bagsaede-hel-efter-1200.webp 1200w, galleri/kona/kona-bagsaede-hel-efter.webp 1600w" sizes="(max-width:820px) 100vw, 640px" alt="Hyundai Kona, bagsædet fra venstre efter vask. Sædeposition og vinkel tilpasset med AI" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/kona/kona-bagsaede-hel-foer.webp" srcset="galleri/kona/kona-bagsaede-hel-foer-800.webp 800w, galleri/kona/kona-bagsaede-hel-foer-1200.webp 1200w, galleri/kona/kona-bagsaede-hel-foer.webp 1600w" sizes="(max-width:820px) 100vw, 640px" alt="Hyundai Kona, bagsædet fra venstre før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span><span class="ba-ai">Vinkel tilpasset med AI</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Hyundai Kona, bagsædet fra venstre">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Hyundai Kona, bagsædet fra venstre</b><span>Sand væk fra sæderne. Forsædet og en del af gulvet er tilpasset med AI</span></figcaption>
-        </figure>
-          </div>
+      <h2 id="till-h">Det kan koste ekstra</h2>
+      <p class="p-ind">Almindeligt snavs fra hverdagen er inkluderet i prisen. I nogle tilfælde kan der komme et tillæg.</p>
+      <div class="till" id="beskidt">
+        <h3>Ekstra beskidt bil</h3>
+        <p class="kr">+<span data-vb="fee.dirty">150</span> kr.</p>
+        <div class="till-t"><p>Meget mudder og jord. Pr. bil. Er bilen lige så beskidt som på billederne, koster det <span data-vb="fee.dirty">150</span> kr. ekstra. Så meget mudder og jord tager væsentligt længere tid at få af, både ude og inde.</p></div>
+        <div class="till-m">
+          <figure class="vask" id="vask">
+            <div class="vask-b">
+              <img src="galleri/web/kia-side-efter-800.webp" srcset="galleri/web/kia-side-efter-800.webp 800w, galleri/web/kia-side-efter.webp 1200w" sizes="(max-width:820px) 100vw, 720px" width="1200" height="900" alt="Siden af en Kia efter vask, ren og blank" loading="lazy" decoding="async">
+              <div class="vask-f"><img src="galleri/web/kia-side-foer-800.webp" srcset="galleri/web/kia-side-foer-800.webp 800w, galleri/web/kia-side-foer.webp 1200w" sizes="(max-width:820px) 100vw, 720px" width="1200" height="900" alt="Den samme side af Kia'en før vask, dækket af mudder" loading="lazy" decoding="async"></div>
+              <span class="vask-e">Efter</span><span class="vask-foer">Før</span>
+            </div>
+            <figcaption>Kia'en tog 4 timer at få ren for 2 personer. <a href="galleri.html">Se flere billeder i galleriet</a></figcaption>
+          </figure>
           <div class="dirty-pics">
-            <figure><button class="dirty-open" type="button" aria-label="Se billedet stort: fronten"><img src="galleri/web/kia-front-foer-800.webp" srcset="galleri/web/kia-front-foer-480.webp 480w, galleri/web/kia-front-foer-800.webp 800w, galleri/web/kia-front-foer.webp 1200w" sizes="(max-width:820px) 25vw, 160px" alt="Eksempel: bilens front dækket af mudder" width="1200" height="900" loading="lazy" decoding="async"></button><figcaption>Fronten</figcaption></figure>
-            <figure><button class="dirty-open" type="button" aria-label="Se billedet stort: siden"><img src="galleri/web/kia-side-foer-800.webp" srcset="galleri/web/kia-side-foer-480.webp 480w, galleri/web/kia-side-foer-800.webp 800w, galleri/web/kia-side-foer.webp 1200w" sizes="(max-width:820px) 25vw, 160px" alt="Eksempel: bilens side dækket af mudder" width="1200" height="900" loading="lazy" decoding="async"></button><figcaption>Siden</figcaption></figure>
-            <figure><button class="dirty-open" type="button" aria-label="Se billedet stort: hjul og skærm"><img src="galleri/web/kia-forhjul-foer-800.webp" srcset="galleri/web/kia-forhjul-foer-480.webp 480w, galleri/web/kia-forhjul-foer-800.webp 800w, galleri/web/kia-forhjul-foer.webp 1200w" sizes="(max-width:820px) 25vw, 160px" alt="Eksempel: forhjul og skærm fulde af mudder" width="1200" height="900" loading="lazy" decoding="async"></button><figcaption>Hjul og skærm</figcaption></figure>
-            <figure><button class="dirty-open" type="button" aria-label="Se billedet stort: førerplads"><img src="galleri/web/kia-foererplads-foer-800.webp" srcset="galleri/web/kia-foererplads-foer-480.webp 480w, galleri/web/kia-foererplads-foer-800.webp 800w, galleri/web/kia-foererplads-foer.webp 1200w" sizes="(max-width:820px) 25vw, 160px" alt="Eksempel: førerpladsens måtte fuld af jord og blade" width="1200" height="900" loading="lazy" decoding="async"></button><figcaption>Førerplads</figcaption></figure>
+            <figure><button class="dirty-open" type="button" aria-label="Se billedet stort: fronten"><img src="galleri/web/kia-front-foer-480.webp" srcset="galleri/web/kia-front-foer-480.webp 480w, galleri/web/kia-front-foer-800.webp 800w, galleri/web/kia-front-foer.webp 1200w" sizes="(max-width:820px) 30vw, 200px" alt="Eksempel: bilens front dækket af mudder" width="1200" height="900" loading="lazy" decoding="async"></button><figcaption>Fronten</figcaption></figure>
+            <figure><button class="dirty-open" type="button" aria-label="Se billedet stort: hjul og skærm"><img src="galleri/web/kia-forhjul-foer-480.webp" srcset="galleri/web/kia-forhjul-foer-480.webp 480w, galleri/web/kia-forhjul-foer-800.webp 800w, galleri/web/kia-forhjul-foer.webp 1200w" sizes="(max-width:820px) 30vw, 200px" alt="Eksempel: forhjul og skærm fulde af mudder" width="1200" height="900" loading="lazy" decoding="async"></button><figcaption>Hjul og skærm</figcaption></figure>
+            <figure><button class="dirty-open" type="button" aria-label="Se billedet stort: førerplads"><img src="galleri/web/kia-foererplads-foer-480.webp" srcset="galleri/web/kia-foererplads-foer-480.webp 480w, galleri/web/kia-foererplads-foer-800.webp 800w, galleri/web/kia-foererplads-foer.webp 1200w" sizes="(max-width:820px) 30vw, 200px" alt="Eksempel: førerpladsens måtte fuld af jord og blade" width="1200" height="900" loading="lazy" decoding="async"></button><figcaption>Førerplads</figcaption></figure>
           </div>
         </div>
       </div>
-      <div class="dirty dirty-ex" id="hund" role="region" aria-labelledby="hund-h">
-        <div class="dirty-txt">
-          <h3 id="hund-h">Hund i bilen: <span class="dirty-amount">op til +<span data-vb="fee.dogMax">150</span> kr.</span></h3>
-          <p>Hundehår sætter sig fast i tæppet og skal børstes og støvsuges op, også i bagagerummet. Prisen afhænger af, hvor mange hår der er. <a href="#vurdering">I tvivl? Send et par billeder</a>.</p>
-          <p><a href="hundehaar.html">Læs mere om hundehår i bilen</a>.</p>
-          <p class="dirty-small">Træk i stregen, og se forskellen.</p>
+      <div class="till" id="hund">
+        <h3>Hundehår ved indvendig vask</h3>
+        <p class="kr"><small>op til</small> +<span data-vb="fee.dogMax">150</span> kr.</p>
+        <div class="till-t"><p>Hundehår sætter sig fast i tæppet og skal børstes og støvsuges op, også i bagagerummet. Prisen afhænger af, hvor mange hår der er. <a href="hundehaar.html">Læs mere om hundehår i bilen</a></p></div>
+        <div class="till-m par">
+          <figure><img src="galleri/eqc/eqc-hundehaar-foer-800.webp" width="1600" height="1200" alt="Mercedes EQC, bagagerum med hundehår før vask" loading="lazy" decoding="async"><figcaption>Før</figcaption></figure>
+          <figure><img src="galleri/eqc/eqc-hundehaar-efter-800.webp" width="1600" height="1200" alt="Mercedes EQC, samme bagagerum efter vask" loading="lazy" decoding="async"><figcaption>Efter</figcaption></figure>
         </div>
-        <div class="dirty-media"><div class="ba-list">
-        <figure class="ba-card" data-cat="foer-efter indvendig">
-          <div class="ba">
-            <img width="1600" height="1200" src="galleri/eqc/eqc-hundehaar-efter.webp" srcset="galleri/eqc/eqc-hundehaar-efter-800.webp 800w, galleri/eqc/eqc-hundehaar-efter.webp 1600w" sizes="(max-width:820px) 100vw, 640px" alt="Mercedes EQC, bagagerum med hundehår efter vask" loading="lazy" decoding="async">
-            <img width="1600" height="1200" class="ba-before" src="galleri/eqc/eqc-hundehaar-foer.webp" srcset="galleri/eqc/eqc-hundehaar-foer-800.webp 800w, galleri/eqc/eqc-hundehaar-foer.webp 1600w" sizes="(max-width:820px) 100vw, 640px" alt="Mercedes EQC, bagagerum med hundehår før vask" loading="lazy" decoding="async">
-            <span class="ba-tag l">Før</span><span class="ba-tag r">Efter</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Før og efter: Mercedes EQC, bagagerum med hundehår">
-            <span class="ba-line"></span>
-            <button class="ba-open" type="button" aria-label="Åbn i stor visning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-            <span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          </div>
-          <figcaption class="ba-cap"><b>Bagagerum med hundehår</b><span>Mercedes EQC: hundehår støvsuget og børstet op af tæppet</span></figcaption>
-        </figure>
-        </div></div>
       </div>
-      <div class="ask" id="vurdering"><div class="ask-t"><h2>Er du i tvivl om prisen?</h2><p>Send gerne et par billeder af bilen, så kan jeg vurdere, hvilken vask der passer bedst, og om der kan komme et tillæg.</p></div><div class="ask-b"><a class="btn btn-ghost" href="sms:+4561302294?&amp;body=Hej%20Viktor.%20Jeg%20vil%20gerne%20have%20en%20vurdering%20af%2C%20hvilken%20vask%20der%20passer%20til%20min%20bil.%20Jeg%20vedh%C3%A6fter%20et%20par%20billeder.">Send billeder på SMS</a><a class="ask-m" href="mailto:viktorbilpleje@gmail.com?subject=Vurdering%20af%20min%20bil&amp;body=Hej%20Viktor.%20Jeg%20vil%20gerne%20have%20en%20vurdering%20af%2C%20hvilken%20vask%20der%20passer%20til%20min%20bil.%20Jeg%20vedh%C3%A6fter%20et%20par%20billeder.">Send via mail</a></div><p class="ask-n">Beskeden åbner med færdig tekst. Du vedhæfter selv billederne, før du trykker send.</p></div>
+      <div class="till" id="storbil">
+        <h3>Stor bil</h3>
+        <p class="kr">+<span id="stor-diff">100</span> kr.</p>
+        <div class="till-t"><p>7-personers, store SUV’er, pickups og lignende. Pr. pakke. Vælger du Stor bil øverst på siden, er det allerede regnet med i prisen.</p></div>
+      </div>
+      <div class="till" id="koersel">
+        <h3>Kørsel over 20 km</h3>
+        <p class="kr">+50 kr.</p>
+        <div class="till-t"><p>De første 20 km fra Blistrup er gratis. Derefter koster det 50 kr. pr. påbegyndt 20 km. Regnes i køreafstand og kun én gang pr. besøg.</p></div>
+        <ol class="vej till-m"><li><b>0 kr.</b><span>0–20 km</span></li><li><b>50 kr.</b><span>20–40 km</span></li><li><b>100 kr.</b><span>40–60 km</span></li></ol>
+      </div>
+      <div class="till" id="hose-pill">
+        <h3>Ingen vandslange</h3>
+        <p class="kr">+<span data-vb="fee.nohose">50</span> kr.</p>
+        <div class="till-t"><p>Så vasker jeg bilen hjemme hos mig i Blistrup. Pr. bil. Varevogne vaskes altid hos dig og kræver kun strøm.</p></div>
+      </div>
+      <div class="spoerg" id="vurdering"><h3>Er du i tvivl om prisen?</h3>
+        <p>Send gerne et par billeder af bilen, så kan jeg vurdere, hvilken vask der passer bedst, og om der kan komme et tillæg. Beskeden åbner med færdig tekst. Du vedhæfter selv billederne, før du trykker send.</p>
+        <div><a class="bk2" href="sms:+4561302294?&amp;body=Hej%20Viktor.%20Jeg%20vil%20gerne%20have%20en%20vurdering%20af%2C%20hvilken%20vask%20der%20passer%20til%20min%20bil.%20Jeg%20vedh%C3%A6fter%20et%20par%20billeder.">Send billeder på SMS</a><a class="lk" href="mailto:viktorbilpleje@gmail.com?subject=Vurdering%20af%20min%20bil&amp;body=Hej%20Viktor.%20Jeg%20vil%20gerne%20have%20en%20vurdering%20af%2C%20hvilken%20vask%20der%20passer%20til%20min%20bil.%20Jeg%20vedh%C3%A6fter%20et%20par%20billeder.">Send via mail</a></div></div>
     </div>
     <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Billede i stor visning">
   <div class="lb-inner">
@@ -306,53 +314,35 @@
   </div>
 </div>
   </section>
-
-  <section id="fast-vask" class="fv" aria-labelledby="fast-vask-h">
+  <section class="p-fast" id="fast-vask" aria-labelledby="fast-vask-h">
     <div class="wrap">
-      <div class="fv-box fv-duo">
-        <div class="fv-txt">
-          <h2 id="fast-vask-h">En ren bil uden at skulle huske næste vask</h2>
-          <p>Jeg kommer hjem til dig hver måned, hver anden måned eller hver tredje måned. Første vask er til normalpris. Fra anden vask sparer du <span data-vb="pct">15</span> % på selve vasken. Du betaler efter hvert besøg.</p>
-          <p>Aftalen er som udgangspunkt på minimum tre vaske. Stopper du før, koster det ikke et gebyr, og du betaler kun for de vaske, der er udført.</p>
-        </div>
-        <div class="fv-side">
-          <div class="fv-table-wrap"><table class="fv-table">
+      <div><h2 id="fast-vask-h">Fast vask: <span data-vb="pct">15</span> % billigere fra anden vask</h2>
+      <p>Jeg kommer hjem til dig hver måned, hver anden måned eller hver tredje måned. Første vask er til normalpris. Fra anden vask sparer du <span data-vb="pct">15</span> % på selve vasken. Du betaler efter hvert besøg.</p>
+      <p>Aftalen er som udgangspunkt på minimum tre vaske. Stopper du før, koster det ikke et gebyr, og du betaler kun for de vaske, der er udført.</p></div>
+      <div><table class="fv-table">
             <caption>Pris pr. vask, personbil</caption>
             <thead><tr><th scope="col">Pakke</th><th scope="col">Første vask</th><th scope="col">Fra anden vask</th></tr></thead>
             <tbody>
               <tr><th scope="row">Standardvask</th><td><span data-vb="car.fuld">500</span> kr.</td><td class="hl"><span data-vb="fast.car.fuld">425</span> kr.</td></tr>
               <tr><th scope="row">Premiumvask</th><td><span data-vb="car.voks">600</span> kr.</td><td class="hl"><span data-vb="fast.car.voks">510</span> kr.</td></tr>
             </tbody>
-          </table></div>
-          <p class="fv-small">Uden kørsel og tillæg. Rabatten kan ikke kombineres med velkomstrabatten. <a href="fast-vask.html#priseksempler">Se priser for store biler</a>.</p>
-          <p class="fv-save">Du sparer <b><span data-vb="diff.car.fuld">75</span> kr.</b> pr. Standardvask og <b><span data-vb="diff.car.voks">90</span> kr.</b> pr. Premiumvask fra anden vask.</p>
-          <div class="fv-cta"><a class="btn btn-ghost" href="fast-book.html">Book fast vask</a><a class="fe-link" href="fast-vask.html">Sådan fungerer det<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        </div>
-      </div>
+          </table>
+      <p class="fv-small">Uden kørsel og tillæg. Rabatten kan ikke kombineres med velkomstrabatten. <a href="fast-vask.html#priseksempler">Se priser for store biler</a>.</p>
+      <p class="knap"><a class="bk2" href="fast-book.html">Book fast vask</a><a class="lk" href="fast-vask.html">Sådan fungerer det</a></p></div>
     </div>
   </section>
-
-  <section id="kontakt" class="page-sec" aria-labelledby="kontakt-h">
+  <section class="p-prak" id="kontakt" aria-labelledby="kontakt-h">
     <div class="wrap">
-      <div class="head"><h2 id="kontakt-h">Praktisk</h2></div>
-      <div class="good" role="group" aria-label="Godt at vide">
-          <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h7a3 3 0 0 1 3 3v1"/><path d="M13 16h3l3-3"/><circle cx="20.5" cy="11.5" r="1.5"/><path d="M3 9v6"/></svg><div><b>Du skal have vandslange og strøm</b><span>Resten har jeg med. Jeg kan gøre slangen længere, så den når hele vejen rundt om bilen.</span></div></div>
-          <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><div><b>Jeg kører ud i Nordsjælland</b><span>Fra Frederiksværk til Hornbæk og ned til Hillerød og Fredensborg. <a href="index.html#kontakt">Se området på kortet</a>.</span></div></div>
-          <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg><div><b>Betaling</b><span>Kontant eller MobilePay, når bilen er vasket.</span></div></div>
-          <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 .5 7"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg><div><b>Dårligt vejr</b><span>Jeg vasker hele året, når vejret tillader det. Ved frost, sne, kraftig regn eller andre forhold, hvor det ikke er forsvarligt, kan vasken flyttes gratis. Du får besked på SMS så tidligt som muligt. Ved 0 °C eller koldere laver jeg kun indvendig vask, hvis det kan gøres forsvarligt, og den udvendige vask flyttes til en anden dag. Faste kunder beholder deres rabat.</span></div></div>
-      </div>
+      <h2 id="kontakt-h">Før jeg kommer</h2>
+      <dl><div><dt>Du skal have vandslange og strøm</dt><dd>Resten har jeg med. Jeg kan gøre slangen længere, så den når hele vejen rundt om bilen.</dd></div><div><dt>Jeg kører ud i Nordsjælland</dt><dd>Fra Frederiksværk til Hornbæk og ned til Hillerød og Fredensborg. <a href="index.html#kontakt">Se området på kortet</a>.</dd></div><div><dt>Betaling</dt><dd>Kontant eller MobilePay, når bilen er vasket.</dd></div><div><dt>Dårligt vejr</dt><dd>Jeg vasker hele året, når vejret tillader det. Ved frost, sne, kraftig regn eller andre forhold, hvor det ikke er forsvarligt, kan vasken flyttes gratis. Du får besked på SMS så tidligt som muligt. Ved 0 °C eller koldere laver jeg kun indvendig vask, hvis det kan gøres forsvarligt, og den udvendige vask flyttes til en anden dag. Faste kunder beholder deres rabat.</dd></div></dl>
     </div>
   </section>
-
-  <section id="bestil" class="last" aria-labelledby="bestil-h">
+  <section class="p-slut" id="bestil" aria-labelledby="bestil-h">
     <div class="wrap">
-      <div class="callcard">
-        <h2 id="bestil-h">Book din bilvask</h2>
-        <p>Vælg din vask og ønskede dato. Jeg gør en SMS eller mail klar til dig, som du selv sender. Din tid er aftalt, når jeg har bekræftet den.</p>
-        <div class="cta"><a class="btn btn-signal" href="book.html">Start booking</a></div>
-        <a class="call-easy" href="tel:+4561302294"><span>Hellere ringe? Ring til Viktor</span><b>61 30 22 94</b></a>
-        <div class="o-phone"><span class="phone" id="phone">+45 6130 2294</span><button class="copy" type="button" id="copy">Kopiér nummer</button></div>
-      </div>
+      <h2 id="bestil-h">Book din bilvask</h2>
+      <p>Vælg din vask og ønskede dato. Jeg gør en SMS eller mail klar til dig, som du selv sender. Din tid er aftalt, når jeg har bekræftet den. Du betaler først, når bilen er vasket.</p>
+      <p class="knap"><a class="bk" href="book.html">Start booking</a><a class="lk" href="tel:+4561302294">Hellere ringe? Ring til Viktor</a></p>
+      <div class="o-phone"><span class="phone" id="phone">+45 6130 2294</span><button class="copy" type="button" id="copy">Kopiér nummer</button></div>
     </div>
   </section>
 </main>
@@ -390,7 +380,8 @@
 </nav>
 
 <script src="prisdata.js?v=f1762907"></script>
-<script src="script.js?v=5301b88e"></script>
+<script src="script.js?v=81c2e8db"></script>
+<script src="pris.js?v=ec69a27d"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4ab3f9571054a7d9ce45d4cc796ad48"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

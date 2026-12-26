@@ -654,7 +654,7 @@ if(!window.maplibregl){ mapFail(); return; }
       await load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js');
       await load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
     }catch(e){ if(h1) h1.classList.remove('gs-split'); return; }
-    const g=window.gsap; g.registerPlugin(window.ScrollTrigger);
+    const g=window.gsap; g.registerPlugin(window.ScrollTrigger); dispatchEvent(new Event('gsap-klar')); // pris.js venter på den
     // 1) Overskriften kommer op ord for ord
     if(false) g.fromTo(h1.querySelectorAll('.gw-i'),{yPercent:110,opacity:0},{yPercent:0,opacity:1,duration:.9,ease:'expo.out',stagger:.07,delay:.15,onComplete:()=>h1.classList.remove('gs-split')});
     // 2) Priser og procent hopper op, når de kommer frem (tallet står fast, ingen optælling)
@@ -663,7 +663,7 @@ if(!window.maplibregl){ mapFail(); return; }
       g.from(el,{y:14,scale:.85,opacity:0,duration:.6,ease:'back.out(2.2)',scrollTrigger:{trigger:el,start:'top 90%',once:true}});
     });
     // 3) Magnetiske knapper på computer (React Bits "Magnet")
-    if(fine) document.querySelectorAll('.btn-signal, .bk-next').forEach(b=>{
+    if(fine&&!document.body.classList.contains('pl')) document.querySelectorAll('.btn-signal, .bk-next').forEach(b=>{
       const qx=g.quickTo(b,'x',{duration:.5,ease:'elastic.out(1,.4)'}), qy=g.quickTo(b,'y',{duration:.5,ease:'elastic.out(1,.4)'});
       b.addEventListener('pointermove',e=>{ const r=b.getBoundingClientRect(); qx((e.clientX-r.left-r.width/2)*.25); qy((e.clientY-r.top-r.height/2)*.35); });
       b.addEventListener('pointerleave',()=>{ qx(0); qy(0); });

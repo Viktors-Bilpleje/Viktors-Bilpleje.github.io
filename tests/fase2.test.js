@@ -28,7 +28,7 @@ const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'P
     await p.goto(B+'book.html?pakke=ind&bil=van'); ok((await p.innerText('.bk-chosen')).includes('Varevogn'),'varevogn føres med til booking'); await p.context().close();
   },
   async()=>{ // sammenligning, besparelse og deling
-    const p=await ny(); await p.goto(B+'priser.html'); const c=()=>p.innerText('#forskel');
+    const p=await ny(); await p.goto(B+'priser.html'); const c=()=>p.innerText('#forskel'); await p.click('#forskel summary');
     let t=await c(); ok(/For 100 kr\. ekstra/.test(t)&&/Læderpleje/.test(t)&&/2–3 timer/.test(t),'sammenligning hele bilen: 100 kr., læder og tid');
     await p.click('[data-par="ud"]'); t=await c(); ok(/For 50 kr\. ekstra/.test(t)&&!/Læder/i.test(t)&&t.includes('250 kr.')&&t.includes('300 kr.'),'sammenligning kun udvendig: 50 kr., ingen læderpleje');
     ok((await p.getAttribute('[data-cb="1"]','href')).includes('pakke=uvoks'),'Book fører til Premium Udvendig');
@@ -44,8 +44,8 @@ const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'P
   },
   async()=>{ // send billeder
     const T='Hej Viktor. Jeg vil gerne have en vurdering af, hvilken vask der passer til min bil. Jeg vedhæfter et par billeder.';
-    const p=await ny(); for(const f of ['priser.html','galleri.html','hundehaar.html','indvendig-rengoering.html','udvendig-haandvask.html','book.html?pakke=ind&bil=car']){ await p.goto(B+f); const a=await p.$$eval('.ask a',x=>x.map(e=>e.getAttribute('href')));
-      ok(a.length===2&&a[0].startsWith('sms:+4561302294?&body=')&&decodeURIComponent(a[0].split('body=')[1])===T&&a[1].startsWith('mailto:viktorbilpleje@gmail.com?subject=')&&decodeURIComponent(a[1].split('body=')[1])===T,f+': SMS og mail med den rigtige tekst'); ok(/vedhæfter selv/.test(await p.innerText('.ask')),f+': forklarer, at man selv vedhæfter'); } await p.context().close();
+    const p=await ny(); for(const f of ['priser.html','galleri.html','hundehaar.html','indvendig-rengoering.html','udvendig-haandvask.html','book.html?pakke=ind&bil=car']){ await p.goto(B+f); const a=await p.$$eval(':is(.ask,.spoerg) a',x=>x.map(e=>e.getAttribute('href')));
+      ok(a.length===2&&a[0].startsWith('sms:+4561302294?&body=')&&decodeURIComponent(a[0].split('body=')[1])===T&&a[1].startsWith('mailto:viktorbilpleje@gmail.com?subject=')&&decodeURIComponent(a[1].split('body=')[1])===T,f+': SMS og mail med den rigtige tekst'); ok(/vedhæfter selv/.test(await p.innerText(':is(.ask,.spoerg)')),f+': forklarer, at man selv vedhæfter'); } await p.context().close();
   },
   async()=>{ // galleri og stor visning
     const p=await ny(); await p.goto(B+'galleri.html'); const all=await p.$$eval('[data-cat]',a=>a.length);
@@ -81,7 +81,7 @@ const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'P
     for(const [d,T] of [['2026-12-31',P],['2027-01-01',NY]]){
       for(const bil of ['car','big','van']) for(const k in T[bil]){ await c.goto(B+`book.html?pakke=${k}&bil=${bil}&dato=${d}`); const v=await c.innerText('#bk-total'); ok(v===T[bil][k]+' kr.',`${d} booking ${bil}/${k}: ${v}`); await c.evaluate(()=>sessionStorage.clear()); }
       await c.goto(B+'priser.html?dato='+d); for(const bil of ['car','big']){ await c.click('#size-'+bil); for(const k in T[bil]) ok((await c.innerText(`[data-key="${k}"]`))===String(T[bil][k]),`${d} prissiden ${bil}/${k}`); }
-      ok((await c.innerText('#forskel')).includes(T.big.voks+' kr.'),d+' sammenligningen følger med');
+      ok((await c.textContent('#forskel')).includes(T.big.voks+' kr.'),d+' sammenligningen følger med');
       await c.goto(B+'fast-vask.html?dato='+d); ok((await c.innerText('[data-vb="diff.car.fuld"]'))===String(T.car.fuld*.15),d+' fast vask: sparer '+T.car.fuld*.15);
       for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){ await c.goto(B+f+'?dato='+d); const bad=await c.evaluate(T=>[...document.querySelectorAll('[data-vb]')].filter(e=>{ const [a,b]=e.dataset.vb.split('.'); return T[a]&&e.textContent!==String(T[a][b]); }).map(e=>e.dataset.vb),T);
         const hoved=await c.evaluate(()=>[document.querySelector('meta[name="description"]').content,(document.querySelector('meta[property="og:description"]')||{}).content,...[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>(JSON.parse(e.textContent),e.textContent))].join(' '));
@@ -98,7 +98,7 @@ const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'P
     ok(!bad.length,n+' priskombinationer regnet rigtigt '+bad.slice(0,4)); await p.context().close();
   },
   async()=>{ // kundetyper, der ikke er dækket af scenarier.test.js: fra Google, Facebook, galleriet, SUV, hund, kun ring
-    for(const [navn,start] of [['Google','index.html?gclid=x&utm_source=google'],['Facebook','index.html?fbclid=x&utm_source=facebook']]){ const p=await ny(); await p.goto(B+start); await p.locator('.hero .btn-signal').click(); await p.waitForURL('**/priser.html*'); await p.click('#standardvask .btn-signal'); await p.waitForSelector('.bk-chosen'); ok(/Standardvask/.test(await p.innerText('.bk-chosen')),'fra '+navn+': tre tryk til trin 2 med Standardvask valgt'); await p.context().close(); }
+    for(const [navn,start] of [['Google','index.html?gclid=x&utm_source=google'],['Facebook','index.html?fbclid=x&utm_source=facebook']]){ const p=await ny(); await p.goto(B+start); await p.locator('.hero .btn-signal').click(); await p.waitForURL('**/priser.html*'); await p.click('#standardvask a[href^="book"]'); await p.waitForSelector('.bk-chosen'); ok(/Standardvask/.test(await p.innerText('.bk-chosen')),'fra '+navn+': tre tryk til trin 2 med Standardvask valgt'); await p.context().close(); }
     let p=await ny(); await p.goto(B+'galleri.html'); await p.locator('.ba-card .cap-go, .ba-card a[href^="priser.html"]').first().click(); await p.waitForURL('**/priser.html*'); ok(await p.isVisible('#standard-indvendig, #indvendig, .prog'),'fra galleriet: Få samme behandling åbner prissiden'); await p.context().close();
     p=await ny(); await p.goto(B+'hundehaar.html'); await p.locator('main a[href*="book.html"]').first().click(); await p.waitForURL('**/book.html*'); ok(/Indvendig|Standardvask/.test(await p.innerText('main')),'hundehår: siden fører til booking af en indvendig vask'); ok(/hundehår/i.test(await p.innerText('main')),'hundehår: tillægget nævnes i bookingen'); await p.context().close();
     p=await ny(); for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.html')&&!/book/.test(f))){ await p.goto(B+f); const a=await p.$$eval('.mbar a',x=>x.map(e=>[e.getAttribute('href').split('?')[0],Math.round(e.getBoundingClientRect().height)])); ok(a.length===3&&a[0][0]==='tel:+4561302294'&&a[1][0].startsWith('sms:+4561302294')&&/book/.test(a[2][0])&&a.every(x=>x[1]>=44),f+': Ring, SMS og Book vask i bundmenuen'); const g=await p.evaluate(()=>{ scrollTo(0,9e9); const m=document.querySelector('.mbar').getBoundingClientRect(), l=[...document.querySelectorAll('footer a')].pop().getBoundingClientRect(); return m.top-l.bottom; }); ok(g>=0,f+': bundmenuen dækker ikke det sidste link'); } await p.context().close();

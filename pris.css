@@ -1,0 +1,187 @@
+/* Prissiden. To skrifter: Archivo (smal) til overskrifter og priser, Hanken Grotesk til alt andet. */
+@font-face{font-family:"Archivo Smal"; font-weight:600 800; font-display:swap; src:url("archivo-smal.woff2") format("woff2")}
+@font-face{font-family:"Hanken Grotesk"; font-weight:400 800; font-display:swap; src:url("hanken-latin.woff2") format("woff2")}
+body.pl{--font-body:"Hanken Grotesk",system-ui,sans-serif; --font-mono:var(--font-body); --font-display:"Archivo Smal","Arial Narrow",system-ui,sans-serif;
+  --creme:#F2EEE6; --blaek:#0B141A; --streg:#2A3A45; font-family:var(--font-body)}
+.pl main section{padding-block:clamp(2.6rem,6vw,4.5rem); background:none; border:0}
+.pl main h1,.pl main h2,.pl main h3{font-family:var(--font-display); font-weight:800; font-stretch:normal; letter-spacing:0; word-spacing:.09em; line-height:1; overflow-wrap:normal; text-wrap:balance; margin:0}
+.pl main h1{font-size:clamp(2.55rem,7vw,5rem); max-width:13em}
+.pl main h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.pl main h3{font-size:1.6rem}
+.pl main p,.pl main li,.pl main dd{max-width:62ch}
+.pl main a:not(.bk,.bk2,.btn){color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em}
+
+/* knapper: gul betyder altid booking af en pakke */
+.pl .bk,.pl .bk2{display:flex; align-items:center; justify-content:center; min-height:54px; padding:.6rem 1.3rem; border:0; border-radius:8px; font:700 1.06rem/1.2 var(--font-body); text-decoration:none; text-align:center; cursor:pointer; transition:transform 160ms var(--ease-out),background-color 200ms}
+.pl .bk{background:var(--signal); color:#141000}
+.pl .bk2{background:none; color:var(--ink); box-shadow:inset 0 0 0 1.5px #7C8B94}
+.pl .bk:active,.pl .bk2:active{transform:scale(.98)}
+@media (hover:hover){.pl .bk:hover{background:#FFE07A}.pl .bk2:hover{background:#FFFFFF12}}
+.pl .knap{display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.4rem}
+.pl .lk{display:inline-flex; align-items:center; min-height:44px}
+
+/* top */
+.pl main .p-top{padding-block:clamp(1.4rem,4vw,3.4rem) 0}
+.pl .sizes{display:grid; grid-template-columns:repeat(3,1fr); gap:0; width:100%; max-width:34rem; margin:1.3rem 0 .7rem; padding:0; background:none; border:1.5px solid #7C8B94; border-radius:8px; box-shadow:none; overflow:hidden}
+.pl .sizes button{min-height:52px; padding:.4rem; border:0; border-radius:0; background:none; box-shadow:none; color:var(--ink); font:700 1.02rem/1.1 var(--font-body)}
+.pl .sizes button+button{border-left:1.5px solid #7C8B94}
+.pl .sizes button[aria-pressed=true]{background:var(--creme); color:var(--blaek)}
+.pl .size-desc{display:block; margin:0; padding:0; background:none; border:0; color:var(--muted); font-size:1rem}
+.pl .size-desc strong{color:var(--ink)}
+.pl .promo{display:block; margin:1rem 0 0; padding:0; background:none; border:0; box-shadow:none}
+.pl .promo label{display:flex; align-items:center; gap:.7rem; min-height:44px; cursor:pointer; font-size:1.04rem; line-height:1.35}
+.pl .promo input{appearance:none; flex:none; width:26px; height:26px; margin:0; border:2px solid var(--signal); border-radius:5px; display:grid; place-items:center; cursor:pointer}
+.pl .promo input:checked{background:var(--signal)}
+.pl .promo input:checked::after{content:""; width:7px; height:13px; margin-top:-3px; border:solid #141000; border-width:0 3px 3px 0; transform:rotate(45deg)}
+.pl .promo p{margin:.1rem 0 0 calc(26px + .7rem); color:var(--muted); font-size:.92rem; line-height:1.45}
+
+/* pakker */
+.pl main .prog{all:unset; display:block; box-sizing:border-box; scroll-margin-top:84px}
+.pl .prog[hidden]{display:none!important}
+.pl .price{display:grid; grid-template-columns:auto auto; align-items:baseline; justify-content:end; gap:0 .3rem; margin:0; font-family:var(--font-display); font-weight:800; line-height:.8; white-space:nowrap}
+.pl .price span{display:inline-block; font:inherit; font-size:clamp(3rem,17vw,4.6rem); letter-spacing:-.02em; color:inherit}
+.pl .price small{font:inherit; font-size:1.5rem; color:inherit}
+.pl .price s{grid-column:1/-1; width:auto; text-align:right; font:600 1.05rem/1.2 var(--font-body); color:inherit!important; opacity:.8; margin:0 0 .5rem}
+.pl .saves{margin:0; font-weight:700; color:inherit; background:none; padding:0}
+.pl .dur{display:block; margin:0; padding:0; border:0; background:none; color:inherit; font-size:1rem}
+.pl .dur span,.pl .dur b{display:inline; font-weight:700; color:inherit}
+.pl .dur::before{content:"Tager "}
+.pl main .med,.pl main .alt ul{border:0}
+.pl .med{list-style:none; margin:0; padding:0; display:block}
+.pl .med li{position:relative; display:block; margin:0; padding:.55rem 0; border-top:1px solid var(--rl); line-height:1.35; max-width:none}
+.pl .alt summary,.pl .forskel-d summary{cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; list-style:none}
+.pl summary::-webkit-details-marker{display:none}
+.pl .alt ul{margin:.4rem 0 .8rem; padding-left:1.1rem; list-style:disc}
+.pl .alt li{margin:.35rem 0; line-height:1.45}
+.pl .prog .del{align-self:start; justify-self:start; min-height:44px; margin:0; padding:0; border:0; background:none; color:inherit; opacity:.8; font:500 .95rem var(--font-body); text-decoration:underline; text-underline-offset:.2em; cursor:pointer}
+
+.pl .to{display:grid; gap:1rem; margin-top:1.1rem}
+.pl main .stor{--rl:#2F414D; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.8rem 1rem; align-content:start; padding:1.3rem 1.2rem 1rem; border-radius:10px; background:#12212B!important; color:var(--ink)}
+.pl .stor>*{grid-column:1/-1}
+.pl .stor h3{grid-column:1; grid-row:1; font-size:clamp(1.2rem,calc(10vw - 11px),2rem); white-space:nowrap; align-self:end}
+.pl .stor .price{grid-column:2; grid-row:1; align-self:end}
+.pl .stor .desc{color:inherit; margin:0}
+.pl .stor .foto{margin-inline:-1.2rem}
+.pl .stor .foto img{display:block; width:100%; aspect-ratio:2/1; object-fit:cover; border-radius:0}
+.pl main .premium{--rl:#CFC8BA; background:var(--creme)!important; color:var(--blaek)}
+.pl .premium .foto img{object-position:50% 60%}
+.pl .med.plus li:first-child{font-weight:700}
+.pl .med.plus li:not(:first-child){padding-left:1.4rem}
+.pl .med.plus li:not(:first-child)::before{content:"+"; position:absolute; left:.1rem; font-weight:800}
+.pl .premium :focus-visible{outline-color:#0B141A}
+.pl .stor .saves,.pl .stor .dur{margin-top:-.1rem}
+.pl .forskel-d{margin-top:1rem; padding:0; scroll-margin-top:84px}
+.pl .forskel-d .cmpt-tabs{margin:.5rem 0 1rem; border-radius:8px; background:none; border:1.5px solid #7C8B94; padding:0; overflow:hidden}
+.pl .forskel-d .cmpt-tabs button{border-radius:0; font-family:var(--font-body)}
+
+.pl .liste{margin-top:1.1rem; border-bottom:1px solid var(--streg)}
+.pl main .lille{--rl:transparent; background:none!important; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.7rem 1rem; padding:1.3rem 0 .8rem!important; border-top:1px solid var(--streg)!important}
+.pl .lille>*{grid-column:1/-1}
+.pl .lille h3{grid-column:1; align-self:end}
+.pl .lille .price{grid-column:2; align-self:end}
+.pl .lille .price span{font-size:3rem}
+.pl .lille .price small{font-size:1.15rem}
+.pl .lille .desc{margin:0 0 .3rem; font-weight:600}
+.pl .lille .med li{display:inline; padding:0; border:0; color:var(--muted)}
+.pl .lille .med li:not(:last-child)::after{content:". "}
+.pl .lille .med li:last-child::after{content:"."}
+.pl .lille .dur{margin-top:.4rem}
+.pl .p-note{margin:1rem 0 0; font-size:1rem; color:var(--muted)}
+.pl .p-note b{color:var(--ink)}
+.pl .find{margin:1.4rem 0 0; padding:0; background:none; border:0; box-shadow:none}
+.pl .find-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.9rem 1.5rem}
+.pl .find-in p{margin:0}
+.pl .find .btn{border-radius:8px; text-decoration:none}
+.pl .kun-van{display:none}
+.pl:has(#size-van[aria-pressed=true]) .ej-van{display:none}
+.pl:has(#size-van[aria-pressed=true]) .kun-van{display:inline}
+
+/* tillæg */
+.pl main .p-hel{padding-bottom:0}
+.pl main .p-till{background:#0D1920}
+.pl .p-ind{margin:.8rem 0 1.6rem}
+.pl .till{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.7rem 1rem; padding:1.4rem 0; border-top:1px solid var(--streg); scroll-margin-top:84px}
+.pl .till>*{grid-column:1/-1}
+.pl .till h3{grid-column:1; align-self:end}
+.pl .till .kr{grid-column:2; grid-row:1; align-self:end; margin:0; font:800 2.3rem/.9 var(--font-display); white-space:nowrap}
+.pl .till .kr small{font:600 1rem var(--font-body)}
+.pl .till figure{margin:0}
+.pl .till figcaption{margin-top:.45rem; font-size:.95rem; color:var(--muted); line-height:1.4}
+.pl .vask{margin-inline:-16px!important}
+.pl .vask figcaption{padding-inline:16px}
+.pl .vask-b{position:relative; overflow:hidden; aspect-ratio:4/3}
+.pl .vask-b img{display:block; width:100%; height:100%; object-fit:cover}
+.pl .vask-f{position:absolute; inset:0; overflow:hidden; transform:translateX(50%); box-shadow:-3px 0 0 var(--creme)}
+.pl .vask-f img{transform:translateX(-50%)}
+.pl .vask-b span{position:absolute; bottom:.8rem; padding:.25rem .7rem; border-radius:5px; font-weight:700; font-size:.98rem}
+.pl .vask-e{left:.8rem; background:var(--creme); color:var(--blaek)}
+.pl .vask-foer{right:.8rem; background:var(--blaek); color:var(--creme)}
+.pl .dirty-pics{display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-top:.9rem}
+.pl .dirty-open{display:block; width:100%; padding:0; border:0; background:none; border-radius:6px; overflow:hidden; cursor:pointer}
+.pl .dirty-open img{display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover}
+.pl .par{display:grid; grid-template-columns:1fr 1fr; gap:.5rem}
+.pl .par img{display:block; width:100%; height:auto; border-radius:6px}
+.pl .vej{list-style:none; display:grid; grid-template-columns:repeat(3,1fr); margin:.5rem 0 0; padding:0}
+.pl .vej li{position:relative; padding:1rem 0 0; border-top:4px solid #7C8B94}
+.pl .vej li:first-child{border-color:var(--creme)}
+.pl .vej li::before{content:""; position:absolute; left:0; top:-10px; width:4px; height:16px; background:var(--creme)}
+.pl .vej b{display:block; font:800 1.6rem/1 var(--font-display)}
+.pl .vej span{font-size:1rem; color:var(--muted)}
+.pl .spoerg{padding-top:1.6rem; border-top:1px solid var(--streg)}
+.pl .spoerg p{margin:.6rem 0 1rem}
+.pl .spoerg div{display:flex; flex-wrap:wrap; gap:.8rem 1.4rem; align-items:center}
+
+/* fast vask, praktisk, booking */
+.pl main .p-fast{background:var(--creme); color:var(--blaek)}
+.pl .p-fast .wrap{display:grid; gap:1.4rem}
+.pl .p-fast h2{margin-bottom:.9rem}
+.pl .p-fast p{margin:0 0 .8rem; color:inherit}
+.pl .p-fast .fv-table{width:100%; border-collapse:collapse; background:none; color:inherit}
+.pl .p-fast .fv-table caption{color:inherit; text-align:left; font-weight:700; padding:0 0 .4rem}
+.pl .p-fast .fv-table :is(th,td){padding:.7rem .3rem; border:0; border-bottom:1px solid #CFC8BA; background:none; color:inherit; font-family:var(--font-body)}
+.pl .p-fast .fv-table tbody td{font:800 1.5rem/1 var(--font-display); white-space:nowrap}
+.pl .p-fast .fv-small{font-size:.95rem; margin-top:.8rem}
+.pl .p-fast .bk2{color:var(--blaek); box-shadow:inset 0 0 0 1.5px var(--blaek)}
+.pl .p-prak dl{margin:1rem 0 0; display:grid}
+.pl .p-prak dl div{padding:1rem 0; border-top:1px solid var(--streg)}
+.pl .p-prak dt{font-weight:700; font-size:1.08rem}
+.pl .p-prak dd{margin:.3rem 0 0; color:var(--muted)}
+.pl main .p-slut{padding-top:0}
+.pl .p-slut p{margin:.8rem 0 1.1rem}
+.pl .p-slut .o-phone{justify-content:flex-start}
+
+@media (min-width:821px){
+  .pl .to{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:1.2rem; margin-top:1.6rem}
+  .pl main .stor{padding:1.8rem 1.8rem 1.2rem; grid-template-rows:auto auto auto auto}
+  .pl .stor h3{font-size:clamp(1.7rem,2.6vw,2.1rem)}
+  .pl .stor .price span{font-size:clamp(4.4rem,7.4vw,6.4rem)}
+  .pl .stor .foto{margin-inline:-1.8rem}
+  .pl .stor .foto img{aspect-ratio:auto; height:290px}
+  .pl .till{grid-template-columns:18rem minmax(0,1fr); gap:.6rem 3rem; padding:2.2rem 0; grid-template-rows:auto auto 1fr}
+  .pl .till h3{font-size:1.9rem; grid-row:1; align-self:start}
+  .pl .till .kr{grid-column:1; grid-row:2; font-size:3.4rem; padding-top:.3rem}
+  .pl .till-t{grid-column:2; grid-row:1/3}
+  .pl .till-m{grid-column:2; grid-row:3}
+  .pl .vask{margin-inline:0!important}
+  .pl .vask figcaption{padding-inline:0}
+  .pl .vask-b{border-radius:8px; aspect-ratio:16/10}
+  .pl .p-fast .wrap{grid-template-columns:1fr 1fr; gap:3.5rem; align-items:center}
+  .pl .p-prak dl{grid-template-columns:1fr 1fr; column-gap:3.5rem}
+  .pl .knap .bk{min-width:16rem}
+}
+@media (min-width:1024px){
+  .pl main .lille{grid-template-columns:15rem minmax(0,1fr) 9rem 15rem; gap:.2rem 2rem; padding:1.6rem 0 .8rem!important; align-items:start}
+  .pl .lille h3,.pl .lille .price,.pl .lille .om,.pl .lille .bk{grid-row:1; align-self:start}
+  .pl .lille .om{grid-column:2}
+  .pl .lille .price{grid-column:3; padding-top:.35rem}
+  .pl .lille .bk{grid-column:4}
+  .pl .lille .saves{grid-column:2; grid-row:2}
+  .pl .lille .alt{grid-column:2/-1}
+  .pl .lille .del{grid-column:2}
+}
+@media (min-width:821px) and (max-width:1023px){
+  .pl main .stor{padding-inline:1.2rem}
+  .pl .stor .foto{margin-inline:-1.2rem}
+  .pl .stor h3{font-size:1.5rem}
+  .pl .stor .price span{font-size:3.8rem}
+}
