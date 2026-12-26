@@ -1,5 +1,6 @@
-// Booking i trin (inspireret af VIP Mobile Detailing):
-// Bil → Pakke → Tilvalg → Dato og tid → Adresse → Dine oplysninger → Opsummering → Bekræftet.
+// Booking i fire trin:
+// Din bil og vask → Tilvalg og tidspunkt → Dine oplysninger → Tjek og send.
+// Hvert trin består af en eller flere dele (parts), som har deres egen visning i V og deres eget tjek i CHECKS.
 // Til sidst skrives en SMS til Viktor, som kunden selv sender (siden sender aldrig selv noget).
 // Samme fil bruges til fast vaskeaftale (fast-book.html): <div id="bk" data-mode="fast">.
 // Priser, tillæg, kørsel og kampagner kommer fra prisdata.js.
@@ -22,7 +23,7 @@
   const SPECIAL={'2026-12-28':'Kl. 10–13','2027-01-02':'Kl. 10–13','2027-01-03':'Kl. 10–13'};
   // DAGE MED ÉN TID TIL ÉN ENKELT VASK: kun 1 bil med Standard Indvendig, Standard Udvendig eller Premium Udvendig (år-måned-dag)
   const SINGLE={'2026-12-08':'Kl. 13'};
-  // HVERDAGE: Standardvask og Premiumvask på 1–2 biler kan bookes mandag–fredag fra denne dato. Viktor vasker 2 biler ad gangen på hverdage,
+  // HVERDAGE: Standardvask og Premiumvask på 1–2 biler kan bookes mandag–fredag fra denne dato. Viktor vasker 2 biler samme dag på hverdage,
   // så bestiller man kun 1 bil, bliver dagen først bekræftet, når en anden kunde også har booket (år-måned-dag)
   const WEEKDAY_FROM='2027-01-04';
   const WEEKDAY_TIME='Kl. 9–16';
@@ -35,43 +36,39 @@
     van:{name:'Varevogn', short:'Varevogn', desc:'Kun indvendig vask af førerkabinen', ic:'<path d="M2 16V7h12v9M14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/>'}
   };
   const PK={
-    udv:{name:'Standard Udvendig', desc:'Ren lak, fælge og ruder udenpå.', dur:'ca. 30 min – 1 time', min:45,
-      list:['Forvask i to trin med aktivt skum','Insektfjerner','Fælgrens og vask af dæksider','Skånsom håndvask med mikrofiberhandske','Ingen børster, der kan give ridser','Dørkarme og tankdæksel','Ruder pudset udvendigt','Håndtørring uden kalkpletter'],
+    udv:{name:'Standard Udvendig', desc:'Til dig, der vil have en ren bil udenpå.', dur:'ca. 30 min – 1 time', min:45,
+      list:['Forvask i to trin med aktivt skum','Insektfjerner','Fælgrens og vask af dæksider','Skånsom håndvask med mikrofiberhandske','Ingen roterende børster','Dørkarme og tankdæksel','Ruder pudset udvendigt','Håndtørring med mikrofiber'],
       ic:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'},
-    uvoks:{name:'Premium Udvendig', desc:'Udvendig vask med voks, dækshine og glasforsegling.', dur:'ca. 30 min – 1 time + voks', min:75,
+    uvoks:{name:'Premium Udvendig', desc:'Udvendig håndvask med voks og glans.', dur:'ca. 30 min – 1 time + voks', min:75,
       list:['Alt fra Standard Udvendig','Et lag voks på lakken','Dækshine på dækkene','Glasforsegling af ruderne'],
       ic:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>'},
-    ind:{name:'Standard Indvendig', desc:'En frisk og ren kabine.', dur:'ca. 1–2 timer', min:90,
+    ind:{name:'Standard Indvendig', desc:'Til dig, der vil have en ren og frisk kabine.', dur:'ca. 1–2 timer', min:90,
       list:['Oprydning af småt affald','Støvsugning af gulv, sæder, måtter og bagagerum','Aftørring af instrumentbræt, døre og paneler','Dørkarme, dørtrin og pedaler','Rat, gearstang og håndtag desinficeret','Lette pletter i sæderne','Ruder indvendigt'],
       ic:'<path d="M7 20v-3h10v3"/><path d="M8 17V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v11"/><path d="M5 12h3M16 12h3"/>'},
-    fuld:{name:'Standardvask', desc:'Hele bilen ind og ud i ét besøg.', dur:'ca. 2–3 timer', min:150,
+    fuld:{name:'Standardvask', desc:'Hele bilen, indvendigt og udvendigt.', dur:'ca. 2–3 timer', min:150,
       list:['Alt fra Standard Udvendig','Alt fra Standard Indvendig','Billigere end hver for sig'],
       ic:'<path d="M5 16h14l-1.5-5.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/><path d="M3 13h2M19 13h2"/>'},
-    voks:{name:'Premiumvask', desc:'Ind og ud med voks, dækshine og glasforsegling.', dur:'ca. 2–3 timer + voks', min:180, hot:'Populær',
+    voks:{name:'Premiumvask', desc:'Komplet vask med ekstra beskyttelse.', dur:'ca. 2–3 timer + voks', min:180, hot:'Populær',
       list:['Alt fra Standardvask','Et lag voks på lakken','Dækshine på dækkene','Glasforsegling af ruderne','Læderpleje, hvis bilen har lædersæder eller læderinteriør'],
       ic:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'}
   };
   const PRICES=VB.PRICES, FEES=VB.FEES;
   // Fast vask: kun Premiumvask og Standardvask, ikke varevogne
   if(FAST) delete TYPES.van;
-  const PKG_ORDER=FAST?VB.FAST.pkgs.slice():['voks','fuld','udv','uvoks','ind'];
+  const PKG_ORDER=FAST?VB.FAST.pkgs.slice():['fuld','voks','udv','uvoks','ind'];
   const IV=VB.FAST.intervals;
   const VAN_DUR='ca. 1–1½ time';
 
   const STEPS=[
-    {key:'bil', label:'Bil', title:'Din bil', sub:'Vælg de biler, der skal vaskes, og hvor mange.', ic:TYPES.car.ic},
-    {key:'pakke', label:'Pakke', title:'Vælg din vask', sub:'Vælg hvor grundigt bilen skal vaskes.', ic:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>'},
-    FAST?{key:'tilvalg', label:'Interval og tilvalg', title:'Hvor ofte skal bilen vaskes?', sub:'Vælg interval. Tilføj ekstra, hvis det passer til jer.', ic:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>'}
-        :{key:'tilvalg', label:'Tilvalg', title:'Tilføj ekstra', sub:'Vælg det, der passer til jer. Eller spring over.', ic:'<path d="M12 5v14M5 12h14"/>'},
-    {key:'tid', label:FAST?'Første vask':'Dato og tid', title:FAST?'Første vask':'Dato og tid', sub:FAST?'Vælg dato og tidspunkt for den første vask. De næste vaske aftaler Viktor med dig.':'Vælg hvornår det passer dig.', ic:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'},
-    {key:'sted', label:'Adresse', title:'Hvor står bilen?', sub:'Viktor kommer ud til dig.', ic:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'},
-    {key:'info', label:'Dine oplysninger', title:'Dine oplysninger', sub:'Så ved Viktor, hvem han skriver med.', ic:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'},
-    {key:'sum', label:'Opsummering', title:'Opsummering', sub:FAST?'Tjek aftalen, accepter vilkårene, og send den til Viktor.':'Tjek din bestilling, og send den til Viktor.', ic:'<path d="M5 12.5 10 17 19 7"/>'}
+    {key:'vask', parts:['bil','pakke'], label:'Din bil og vask', title:'Din bil og vask', sub:'Vælg din bil, og hvor grundigt den skal vaskes.'},
+    {key:'valg', parts:['tilvalg','tid'], label:FAST?'Interval og første vask':'Tilvalg og tidspunkt', title:FAST?'Interval og første vask':'Tilvalg og tidspunkt', sub:FAST?'Vælg, hvor ofte jeg skal komme, og hvornår den første vask skal være.':'Vælg det, der passer til din bil, og hvornår jeg skal komme.'},
+    {key:'info', parts:['sted','info'], label:'Dine oplysninger', title:'Dine oplysninger', sub:'Så ved jeg, hvem du er, og hvor bilen står.'},
+    {key:'sum', parts:['sum'], label:'Tjek og send', title:'Næsten færdig', sub:'Tjek dine oplysninger, og send den færdige besked til mig. Husk at trykke send i din SMS-app. Jeg vender tilbage og bekræfter tidspunktet og den endelige pris.'}
   ];
 
   // ---------- tilstand ----------
   const q=new URLSearchParams(location.search);
-  const startPkg=PKG_ORDER.includes(q.get('pakke'))?q.get('pakke'):'voks';
+  const startPkg=PKG_ORDER.includes(q.get('pakke'))?q.get('pakke'):PKG_ORDER[0];
   const startType=TYPES[q.get('bil')]?q.get('bil'):'car';
   const startIv=IV.some(x=>x.k===q.get('interval'))?q.get('interval'):'';
   const S={
@@ -98,11 +95,10 @@
   const dayTxt=d=>WD[d.getDay()][0].toUpperCase()+WD[d.getDay()].slice(1)+' d. '+d.getDate()+'. '+MO[d.getMonth()];
   const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const firstFree=new Date(FIRST_FREE+'T12:00:00');
-  const today=new Date(); today.setHours(12,0,0,0);
+  const today=new Date(VB.today()+'T12:00:00');
   const minDay=new Date(Math.max(firstFree, today.getTime()+864e5));
   // Vask hjemme hos Viktor: ingen adresse nødvendig (gælder ikke varevogne, som altid vaskes hos kunden)
   const atViktor=()=>S.nohose&&!S.types.van;
-  const skipStep=i=>STEPS[i]&&STEPS[i].key==='sted'&&atViktor();
   const onlyUdv=()=>sel().length>0 && units().every(u=>u.p==='udv');
   const udvDay=d=>ONLY_UDV.includes(iso(d));
   const noMorning=()=>!!(S.date&&NO_MORNING.includes(iso(S.date)));
@@ -114,6 +110,42 @@
   const special=d=>SPECIAL[iso(d)]||(singleDay(d)&&singleOk()?SINGLE[iso(d)]:undefined)||(wkday(d)&&multiPrem()?WEEKDAY_TIME:undefined);
   const isFree=d=>d>=minDay && !BOOKED.includes(iso(d)) && (!!special(d) || ((d.getDay()===6||d.getDay()===0) && (!udvDay(d)||onlyUdv())));
   let calMonth=new Date(minDay.getFullYear(),minDay.getMonth(),1,12);
+
+  // ---------- husk valgene i denne fane ----------
+  // Så intet går tabt ved tilbage-knappen, genindlæsning eller når SMS-appen har været åbnet. Slettes, når fanen lukkes.
+  const KEY='vb-booking'+(FAST?'-fast':''), KEY_ME='vb-kontakt', ME=['street','zip','city','km','name','note','pay'];
+  const KEEP=['types','pkg','pkgs','models','tab','first','nohose','dirty','dog','interval','time','wish','step','reached'];
+  const read=k=>{ try{ return JSON.parse(sessionStorage.getItem(k))||null; }catch(e){ return null; } };
+  function save(){
+    try{
+      const o={}; KEEP.forEach(k=>o[k]=S[k]); o.date=S.date?iso(S.date):'';
+      const me={}; ME.forEach(k=>me[k]=S[k]);
+      sessionStorage.setItem(KEY,JSON.stringify(o)); sessionStorage.setItem(KEY_ME,JSON.stringify(me));
+    }catch(e){}
+  }
+  function forget(){ try{ sessionStorage.removeItem(KEY); sessionStorage.removeItem(KEY_ME); }catch(e){} }
+  (function restore(){
+    const o=read(KEY), me=read(KEY_ME);
+    if(me) ME.forEach(k=>{ if(typeof me[k]==='string') S[k]=me[k]; });
+    const nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+    const back=nav==='reload'||nav==='back_forward';
+    const chosen=PKG_ORDER.includes(q.get('pakke'))||(q.get('bil')==='van'&&!FAST);
+    if(o){
+      // Et nyt valg fra prissiden gælder frem for den gamle bil og vask, men resten af bestillingen huskes
+      const fresh=!back&&(chosen||TYPES[q.get('bil')]);
+      KEEP.forEach(k=>{ if(o[k]!==undefined&&!(fresh&&['types','pkg','pkgs','models','tab','step','reached'].includes(k))) S[k]=o[k]; });
+      // Kun vasken er valgt på ny: behold bilerne, og giv dem den nye vask
+      if(fresh&&!TYPES[q.get('bil')]&&o.types&&!o.types.van){ S.types=o.types; S.models=o.models; S.tab=o.tab; }
+      Object.keys(S.types).forEach(k=>{ if(!TYPES[k]) S.types[k]=0; });
+      if(!back&&q.has('foerste')) S.first=q.get('foerste')==='1';
+      if(!WELCOME) S.first=false;
+      const d=o.date?new Date(o.date+'T12:00:00'):null;
+      if(d&&isFree(d)){ S.date=d; calMonth=new Date(d.getFullYear(),d.getMonth(),1,12); } else { S.time=''; S.step=Math.min(S.step,1); S.reached=Math.min(S.reached,1); }
+      if(!fresh) return;
+    }
+    // Bil og vask er valgt på prissiden: gå direkte til tilvalg og tidspunkt
+    if(chosen&&TYPES[q.get('bil')]) S.step=S.reached=1;
+  })();
 
   function lines(){
     const G={}; units().forEach(u=>{ const id=u.k+'|'+u.p; (G[id]=G[id]||{k:u.k,p:u.p,n:0}).n++; });
@@ -140,27 +172,47 @@
   // ---------- skelet ----------
   app.innerHTML=
     '<ol class="bk-prog" id="bk-prog" aria-label="Trin"></ol>'+
-    '<p class="bk-where" id="bk-where"></p>'+
+    '<p class="bk-where" id="bk-where" role="status"></p>'+
     '<div class="bk-bar" aria-hidden="true"><span id="bk-bar"></span></div>'+
     '<div class="bk-stage" id="bk-stage" tabindex="-1"></div>'+
     '<div class="bk-foot" id="bk-foot">'+
+      '<p class="bk-calc" id="bk-calc"></p>'+
       '<button type="button" class="bk-back" id="bk-back">'+svg('<path d="M15 5l-7 7 7 7"/>',18,2.4)+'<span>Tilbage</span></button>'+
-      '<div class="bk-total"><span>'+(FAST?'Første vask':'I alt')+'</span><b class="mono" id="bk-total"></b></div>'+
+      '<div class="bk-total"><span>'+(FAST?'Første vask, forventet':'Forventet pris')+'</span><b class="mono" id="bk-total"></b></div>'+
       '<button type="button" class="bk-next" id="bk-next">Fortsæt'+svg('<path d="M9 5l7 7-7 7"/>',18,2.4)+'</button>'+
-      '<a class="bk-next bk-send" id="bk-send" href="sms:'+PHONE+'" hidden>'+svg('<path d="M4 5h16v11H9l-5 4z"/>',18)+'Åbn SMS og bestil</a>'+
+      '<a class="bk-next bk-send" id="bk-send" href="sms:'+PHONE+'" hidden>'+svg('<path d="M4 5h16v11H9l-5 4z"/>',18)+'Åbn færdig SMS</a>'+
     '</div>';
   const $=id=>document.getElementById(id);
   const prog=$('bk-prog'), stage=$('bk-stage'), back=$('bk-back'), next=$('bk-next'), send=$('bk-send');
-  prog.innerHTML=STEPS.map((s,i)=>'<li><button type="button" data-i="'+i+'"><span class="bk-num">'+(i+1)+'</span><span class="bk-lbl">'+s.label+'</span></button></li>').join('');
-  prog.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; if(i<=S.reached) go(i); });
+  prog.innerHTML=STEPS.map((s,i)=>'<li><button type="button" data-i="'+i+'"><span class="bk-num" aria-hidden="true">'+(i+1)+'</span><span class="bk-lbl">'+s.label+'</span></button></li>').join('');
+  prog.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; if(i<=S.reached) jump(i); });
 
   // ---------- trin ----------
-  function head(s){ return '<div class="bk-head"><span class="bk-ic">'+svg(s.ic,22)+'</span><h1>'+s.title+'</h1><p>'+s.sub+'</p></div>'; }
+  function head(s){ return '<div class="bk-head"><h2>'+s.title+'</h2><p>'+s.sub+'</p></div>'; }
+  // Overskrift til de dele, et trin består af
+  const PART={
+    bil:()=>['Hvilken bil skal vaskes?','Du kan vælge flere biler på samme bestilling.'],
+    pakke:()=>['Vælg din vask',''],
+    tilvalg:()=>FAST?null:['Tilvalg','Vælg det, der passer. Ellers går du bare videre til datoen.'],
+    tid:()=>[FAST?'Hvornår skal den første vask være?':'Hvornår passer det dig?',FAST?'De næste vaske aftaler vi sammen.':''],
+    sted:()=>['Hvor står bilen?',''], info:()=>['Hvem er du?',''], sum:()=>null
+  };
+  const partsOf=s=>s.parts.filter(p=>!(p==='sted'&&atViktor()));
+  const stepHtml=s=>partsOf(s).map(p=>{ const h=PART[p](); return '<section class="bk-part bk-'+p+'">'+(h?'<div class="bk-part-h"><h3>'+h[0]+'</h3>'+(h[1]?'<p>'+h[1]+'</p>':'')+'</div>':'')+V[p]()+'</section>'; }).join('');
+  // Det, kunden allerede har valgt, med mulighed for at rette det
+  const washTxt=()=>lines().L.map(l=>l.label+': '+l.pkg).join(', ');
+  const whenTxt=()=>(S.date?dayTxt(S.date):'')+(S.time?', '+S.time.toLowerCase():(S.wish.trim()?', '+esc(S.wish.trim()):''));
+  function chosenBox(){
+    if(S.step===0||S.step===3) return '';
+    const row=(t,v,i)=>'<div class="bk-ch"><span><small>'+t+'</small><b>'+v+'</b></span><button type="button" class="bk-edit" data-go="'+i+'" aria-label="Ret '+t.toLowerCase()+'">Ret</button></div>';
+    return '<div class="bk-chosen">'+row('Din vask',washTxt(),0)+(S.step>1?row('Tidspunkt',whenTxt(),1):'')+'</div>';
+  }
   const V={};
+  const errBox=(id,t)=>'<p class="bk-err" id="bk-err-'+id+'" role="alert" hidden>'+t+'</p>';
   V.bil=()=>'<div class="bk-types">'+Object.entries(TYPES).map(([k,t])=>{ const n=S.types[k];
       return '<div class="bk-type'+(n?' on':'')+'"><button type="button" class="bk-tile" data-type="'+k+'" aria-pressed="'+(n>0)+'"><span class="bk-tick">'+svg(CHECK,14,3)+'</span><span class="bk-tic">'+svg(t.ic,26,1.8)+'</span><b>'+t.name+'</b><small>'+t.desc+'</small></button>'+
         (n?'<div class="bk-count"><span>Antal</span><div class="bk-step"><button type="button" data-cnt="'+k+'" data-d="-1" aria-label="Én færre">−</button><b>'+n+'</b><button type="button" data-cnt="'+k+'" data-d="1" aria-label="Én mere">+</button></div></div>'+modelFields(k):'')+'</div>'; }).join('')+'</div>'+
-    '<p class="bk-err" id="bk-err" hidden>Vælg mindst én bil.</p>';
+    errBox('bil','Vælg mindst én bil.');
   // Ét felt til mærke og model pr. bil
   // Eksempler i feltet pr. biltype (Kia EV9 er en stor bil, så personbiler får fx VW ID.4)
   const EX={car:['VW ID.4','VW Golf','Toyota Yaris','Tesla Model 3'], big:['Kia EV9','Volvo XC90','Tesla Model X','Ford Ranger'], van:['Ford Transit','VW Transporter']};
@@ -175,24 +227,32 @@
     const us=units(), ids=us.map(u=>u.k+'-'+u.i); if(!ids.includes(S.tab)) S.tab=ids.find(x=>x.startsWith(S.tab+'-'))||ids[0];
     const [k,ci]=S.tab.split('-'), i=+ci, keys=k==='van'?['ind']:PKG_ORDER;
     const tabs=us.length>1?'<p class="bk-hint">Hver bil kan få sin egen vask. Vælg bilen herunder, og vælg så vasken.</p><div class="bk-tabs" role="tablist">'+us.map(u=>{ const id=u.k+'-'+u.i, nm=(S.models[u.k][u.i]||'').trim(); return '<button type="button" role="tab" data-tab="'+id+'" aria-selected="'+(id===S.tab)+'">'+esc(nm||TYPES[u.k].short+(S.types[u.k]>1?' '+(u.i+1):''))+'<small>'+PK[u.p].name+'</small></button>'; }).join('')+'</div>':'';
-    return tabs+'<div class="bk-pkgs'+(keys.length===1?' one':'')+'">'+keys.map(p=>{ const P=PK[p], on=pkgOf(k,i)===p, n=1;
-      return '<button type="button" class="bk-pk'+(P.hot?' hot':'')+(on?' on':'')+'" data-pkg="'+p+'" aria-pressed="'+on+'">'+(P.hot?'<span class="bk-badge">'+P.hot+'</span>':'')+
-        '<span class="bk-pk-top"><span class="bk-pk-ic">'+svg(P.ic,18)+'</span><b>'+P.name+'</b></span><small>'+P.desc+'</small>'+
-        '<span class="bk-price mono">'+(n>1?'<i>'+n+' × </i>':'')+kr(PRICES[k][p])+'</span>'+(FAST?'<span class="bk-fastp">Fra anden vask <b class="mono">'+kr(VB.fastPrice(PRICES[k][p]))+'</b> (−'+VB.FAST.pct+' %)</span>':'')+'<span class="bk-dur">'+(k==='van'?VAN_DUR+', kun førerkabinen':P.dur)+'</span>'+
-        '<ul>'+P.list.map(x=>'<li>'+svg(CHECK,14,3)+x+'</li>').join('')+'</ul><span class="bk-pk-btn">'+(on?'Valgt':'Vælg')+'</span></button>'; }).join('')+'</div>';
+    return tabs+'<div class="bk-pkgs'+(keys.length===1?' one':'')+'">'+keys.map(p=>{ const P=PK[p], on=pkgOf(k,i)===p, price=PRICES[k][p], off=S.first&&WELCOME;
+      return '<div class="bk-pk'+(on?' on':'')+'"><button type="button" class="bk-pk-main" data-pkg="'+p+'" aria-pressed="'+on+'">'+
+        '<span class="bk-pk-top"><b>'+P.name+'</b>'+(P.hot?'<span class="bk-badge">'+P.hot+'</span>':'')+'</span><small>'+P.desc+'</small>'+
+        '<span class="bk-price mono">'+(off?'<s>'+kr(price)+'</s> ':'')+kr(off?price-Math.round(price*VB.WELCOME.pct/100):price)+'</span>'+(FAST?'<span class="bk-fastp">Fra anden vask <b class="mono">'+kr(VB.fastPrice(price))+'</b> (−'+VB.FAST.pct+' %)</span>':'')+'<span class="bk-dur">'+(k==='van'?VAN_DUR+', kun førerkabinen':P.dur)+'</span>'+
+        '<span class="bk-pk-btn">'+(on?svg(CHECK,16,3)+'Valgt':'Vælg '+P.name)+'</span></button>'+
+        '<details class="bk-inc"><summary>Se alt, der er inkluderet</summary><ul>'+P.list.map(x=>'<li>'+svg(CHECK,14,3)+x+'</li>').join('')+'</ul></details></div>'; }).join('')+'</div>'+
+      '<p class="bk-hint">'+(k==='van'?'Vask af førerkabinen kræver kun strøm.':'Almindeligt snavs er inkluderet. Er bilen ekstra beskidt'+(pkgOf(k,i)==='udv'||pkgOf(k,i)==='uvoks'?'':', eller er der hundehår')+', kan der komme et tillæg. Det vælger du i næste trin.')+'</p>';
   };
   const lastDayTxt=(()=>{ const d=new Date(VB.WELCOME.lastDay+'T12:00:00'); return d.getDate()+'. '+MO[d.getMonth()]+' '+d.getFullYear(); })();
   const ADD=[
     {k:'first', t:'Det er vores første vask', d:VB.WELCOME.pct+' % rabat på selve vasken. Én gang pr. husstand. Gælder til og med '+lastDayTxt+'.', p:()=>'−'+VB.WELCOME.pct+' %', hide:()=>!WELCOME},
-    {k:'nohose', t:'Vi har ingen vandslange', d:'Bilen vaskes hjemme hos Viktor i Blistrup. Viktor skriver til dig på SMS med adressen, når vi kommer lidt tættere på datoen.', p:()=>'+'+kr(FEES.nohose)+(cars()>1?' pr. bil':''), hide:()=>!nonVan()},
+    {k:'nohose', t:'Vi har ingen vandslange', d:'Bilen vaskes hjemme hos mig i Blistrup. Jeg skriver adressen til dig på SMS, når vi kommer tættere på datoen.', p:()=>'+'+kr(FEES.nohose)+(cars()>1?' pr. bil':''), hide:()=>!nonVan()},
     {k:'dirty', t:'Bilen er ekstra beskidt', d:'Meget mudder og jord. <a href="priser.html#beskidt">Se eksempel</a>', p:()=>'+'+kr(FEES.dirty)+(cars()>1?' pr. bil':'')},
     {k:'dog', t:'Der er hundehår i bilen', d:'Kun ved indvendig vask. Tillægget afhænger af mængden.', p:()=>'Op til +'+kr(FEES.dogMax), hide:()=>!hasInside()}
   ];
   const ivName=()=>{ const x=IV.find(i=>i.k===S.interval); return x?x.name:''; };
   V.tilvalg=()=>(FAST?'<fieldset class="bk-iv"><legend>Interval <i>(skal vælges)</i></legend><div class="bk-times" role="group" aria-label="Interval">'+IV.map(x=>'<button type="button" data-iv="'+x.k+'" aria-pressed="'+(S.interval===x.k)+'"'+(S.interval===x.k?' class="on"':'')+'><b>'+x.name+'</b><small>'+VB.FAST.pct+' % fra anden vask</small></button>').join('')+'</div>'+
-      '<p class="bk-err" id="bk-err" hidden>Vælg, hvor ofte bilen skal vaskes.</p></fieldset><h2 class="bk-sub-h">Ekstra <i>(valgfri)</i></h2>':'')+
+      ''+errBox('iv','Vælg, hvor ofte bilen skal vaskes.')+'</fieldset><h3 class="bk-sub-h">Tilvalg <i>(valgfri)</i></h3>':'')+
     '<div class="bk-adds">'+ADD.filter(a=>!(a.hide&&a.hide())).map(a=>'<button type="button" class="bk-add'+(S[a.k]?' on':'')+'" data-add="'+a.k+'" aria-pressed="'+S[a.k]+'"><span class="bk-plus">'+svg(S[a.k]?CHECK:'<path d="M12 6v12M6 12h12"/>',16,2.6)+'</span><span class="bk-add-t"><b>'+a.t+'</b><small>'+a.d+'</small></span><span class="bk-add-p mono">'+a.p()+'</span></button>').join('')+'</div>'+
-    '<p class="bk-hint">'+(FAST?'Tillæg og kørsel er ikke med i rabatten.':'Ingen tilvalg? Tryk bare Fortsæt.')+'</p>';
+    (FAST?'<p class="bk-hint">Tillæg og kørsel er ikke med i rabatten.</p>':'');
+  // Reglerne for hverdage vises, før datoen vælges
+  function weekdayNote(){
+    const w=new Date(WEEKDAY_FROM+'T12:00:00'), from=today<w?' fra '+w.getDate()+'. '+MO[w.getMonth()]:'';
+    if(!wkOk()) return 'Du kan vælge lørdage og søndage. Hverdage'+from+' kan vælges, når du bestiller Standardvask eller Premiumvask til 1 eller 2 biler. Passer det ikke, så <a href="sms:'+PHONE+'">skriv en SMS til mig</a>.';
+    return '<b>Du kan også vælge en hverdag'+from+'.</b> På hverdage vasker jeg 2 biler samme dag. '+(cars()===2?'Dine 2 biler passer præcis. Jeg bekræfter dagen på SMS.':'Har du 1 bil, bliver dagen først bekræftet, når en anden kunde også har booket. Jeg skriver til dig på SMS.');
+  }
   V.tid=()=>{
     const y=calMonth.getFullYear(), m=calMonth.getMonth();
     const first=new Date(y,m,1,12), start=(first.getDay()+6)%7, days=new Date(y,m+1,0).getDate();
@@ -201,40 +261,40 @@
     for(let d=1;d<=days;d++){ const dt=new Date(y,m,d,12), ok=isFree(dt), on=S.date&&iso(S.date)===iso(dt);
       const u=udvDay(dt)&&dt>=minDay, bk=BOOKED.includes(iso(dt));
       cells+='<button type="button" class="'+(on?'on':'')+(u?' udv':'')+(bk?' booked':'')+'" data-day="'+iso(dt)+'" '+(ok?'':'disabled')+' aria-label="'+dayTxt(dt)+(ok?(u?' (kun udvendig vask)':''):(u?' (kun ledig til udvendig vask)':(bk?' (fuldt booket)':' (optaget)')))+'">'+d+'</button>'; }
-    return '<p class="bk-note warn">'+(firstFree>today?'<b>Fuldt booket indtil '+firstFree.getDate()+'. '+MO[firstFree.getMonth()]+'.</b> ':'')+(wkOk()?(cars()===2?'<b>Du kan også vælge en hverdag fra 4. januar.</b> Viktor vasker 2 biler ad gangen på hverdage, så dine 2 biler passer præcis. Han bekræfter dagen på SMS.</p>':'<b>Du kan også vælge en hverdag fra 4. januar.</b> Viktor vasker 2 biler ad gangen på hverdage. Med 1 bil bliver dagen først bekræftet, når en anden kunde også har booket samme dag. Viktor skriver til dig på SMS.</p>'):'Vil du have vasket bilen på en hverdag? Så <a href="sms:'+PHONE+'">skriv en SMS til Viktor</a> på 61 30 22 94, så prøver vi at finde en dag, der passer. Fra 4. januar kan du selv vælge en hverdag, hvis du bestiller Standardvask eller Premiumvask til 1 eller 2 biler.</p>')+
+    return '<p class="bk-note warn">'+(firstFree>today?'<b>Fuldt booket indtil '+firstFree.getDate()+'. '+MO[firstFree.getMonth()]+'.</b> ':'')+weekdayNote()+'</p>'+
       '<div class="bk-cal"><div class="bk-cal-h"><button type="button" data-mon="-1" aria-label="Forrige måned" '+(prevOk?'':'disabled')+'>'+svg('<path d="M15 5l-7 7 7 7"/>',18,2.4)+'</button><b>'+MO[m][0].toUpperCase()+MO[m].slice(1)+' '+y+'</b><button type="button" data-mon="1" aria-label="Næste måned">'+svg('<path d="M9 5l7 7-7 7"/>',18,2.4)+'</button></div>'+
       '<div class="bk-cal-w">'+['Ma','Ti','On','To','Fr','Lø','Sø'].map(w=>'<span>'+w+'</span>').join('')+'</div><div class="bk-cal-d">'+cells+'</div></div>'+
       (ONLY_UDV.some(x=>{const d=new Date(x+'T12:00:00'); return d>=minDay&&d.getMonth()===m&&d.getFullYear()===y;})?'<p class="bk-udv-note"><span class="bk-udv-dot"></span>'+ONLY_UDV.map(x=>{const d=new Date(x+'T12:00:00'); return d.getDate()+'. '+MO[d.getMonth()];}).join(', ')+': kun ledig til Standard Udvendig'+(NO_MORNING.includes(ONLY_UDV[0])?' fra kl. 12.30':'')+(onlyUdv()?'.':'. Vælg Standard Udvendig, hvis du vil have den dag.')+'</p>':'')+(S.udvMsg?'<p class="bk-err" style="display:block">'+S.udvMsg+'</p>':'')+
-      '<div class="bk-times" role="group" aria-label="Tidspunkt">'+(S.date&&special(S.date)?(t=>'<button type="button" data-time="'+t+'" aria-pressed="'+(S.time===t)+'"'+(S.time===t?' class="on"':'')+'><b>'+t+'</b><small>'+(singleDay(S.date)?'kun Indvendig eller Udvendig til 1 bil':wkday(S.date)?(cars()===1?'hverdag, bekræftes når en bil mere er booket':'hverdag, Viktor bekræfter på SMS'):'den eneste tid denne dag')+'</small></button>')(special(S.date)):['Formiddag','Eftermiddag'].map(t=>{ const off=t==='Formiddag'&&noMorning(); return '<button type="button" data-time="'+t+'" aria-pressed="'+(S.time===t)+'"'+(S.time===t?' class="on"':'')+(off?' disabled':'')+'><b>'+t+'</b><small>'+(off?'optaget denne dag':(t==='Formiddag'?'kl. 9–12':'kl. 12.30–16'))+'</small></button>'; }).join(''))+'</div>'+
+      '<div class="bk-times" role="group" aria-label="Tidspunkt">'+(S.date&&special(S.date)?(t=>'<button type="button" data-time="'+t+'" aria-pressed="'+(S.time===t)+'"'+(S.time===t?' class="on"':'')+'><b>'+t+'</b><small>'+(singleDay(S.date)?'kun Indvendig eller Udvendig til 1 bil':wkday(S.date)?(cars()===1?'hverdag, bekræftes når en bil mere er booket':'hverdag, jeg bekræfter på SMS'):'den eneste tid denne dag')+'</small></button>')(special(S.date)):['Formiddag','Eftermiddag'].map(t=>{ const off=t==='Formiddag'&&noMorning(); return '<button type="button" data-time="'+t+'" aria-pressed="'+(S.time===t)+'"'+(S.time===t?' class="on"':'')+(off?' disabled':'')+'><b>'+t+'</b><small>'+(off?'optaget denne dag':(t==='Formiddag'?'kl. 9–12':'kl. 12.30–16'))+'</small></button>'; }).join(''))+'</div>'+
       '<label class="bk-field bk-narrow"><span>Ønske til tidspunkt <i>(valgfri)</i></span><input id="f-wish" type="text" placeholder="Fx helst kl. 10" value="'+esc(S.wish)+'"></label>'+
-      '<p class="bk-note bk-narrow">'+svg('<path d="M7 16a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 .5 7"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',18)+'<span><b>Vask hele året, når vejret tillader det.</b> Ved frost, sne, kraftig regn eller andre forhold, hvor det ikke er forsvarligt, kan Viktor flytte vasken. Du får besked på SMS, og det er gratis. Ved 0 °C eller koldere laver Viktor kun indvendig vask, hvis det kan gøres forsvarligt, og den udvendige vask flyttes til en anden dag.'+(FAST?' Flytter Viktor på grund af vejret, beholder du din rabat.':'')+'</span></p>'+
-      '<p class="bk-err" id="bk-err" hidden>Vælg en dag og et tidspunkt.</p>';
+      '<p class="bk-note bk-narrow">'+svg('<path d="M7 16a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 .5 7"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',18)+'<span><b>Vask hele året, når vejret tillader det.</b> Ved frost, sne, kraftig regn eller andre forhold, hvor det ikke er forsvarligt, kan jeg flytte vasken. Du får besked på SMS, og det er gratis. Ved 0 °C eller koldere laver jeg kun indvendig vask, hvis det kan gøres forsvarligt, og den udvendige vask flyttes til en anden dag.'+(FAST?' Flytter jeg på grund af vejret, beholder du din rabat.':'')+'</span></p>'+
+      errBox('tid','Vælg en dag og et tidspunkt.');
   };
   V.sted=()=>'<div class="bk-form">'+
-      '<label class="bk-field"><span>Adresse</span><input id="f-street" type="text" autocomplete="address-line1" placeholder="Fx Blistrup Hovedgade 1" value="'+esc(S.street)+'"></label>'+
+      '<label class="bk-field"><span>Adresse</span><input id="f-street" type="text" autocomplete="address-line1" placeholder="Fx Blistrup Hovedgade 1" value="'+esc(S.street)+'" aria-describedby="bk-err-sted"></label>'+errBox('sted','Skriv adressen, så jeg ved, hvor jeg skal køre hen.')+
       '<div class="bk-row"><label class="bk-field"><span>Postnr.</span><input id="f-zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="4" placeholder="3230" value="'+esc(S.zip)+'"></label>'+
       '<label class="bk-field"><span>By</span><input id="f-city" type="text" autocomplete="address-level2" placeholder="Græsted" value="'+esc(S.city)+'"></label></div>'+
       '<label class="bk-field bk-narrow"><span>Køreafstand fra Blistrup i km <i>(valgfri)</i></span><input id="f-km" type="text" inputmode="decimal" autocomplete="off" placeholder="Fx 14" value="'+esc(S.km)+'" aria-describedby="bk-km"></label>'+
       '<p class="bk-sm bk-km" id="bk-km" aria-live="polite">'+kmTxt()+'</p>'+
-      '<p class="bk-note">'+svg('<path d="M3 12h7a3 3 0 0 1 3 3v1"/><path d="M13 16h3l3-3"/>',18)+'<span>Viktor kommer med alt udstyret. Du skal bare have vandslange og strøm. Kørsel er gratis op til '+VB.DRIVE.freeKm+' km fra Blistrup, derefter +'+kr(VB.DRIVE.stepFee)+' pr. påbegyndt '+VB.DRIVE.stepKm+' km (regnet i køreafstand, én gang pr. besøg).</span></p>'+
-      '<p class="bk-err" id="bk-err" hidden>Skriv adressen, så Viktor ved, hvor han skal køre hen.</p></div>';
+      '<p class="bk-note">'+svg('<path d="M3 12h7a3 3 0 0 1 3 3v1"/><path d="M13 16h3l3-3"/>',18)+'<span>Jeg har alt udstyret med. Du skal bare have '+(nonVan()?'vandslange og strøm':'strøm')+'. Kørsel er gratis op til '+VB.DRIVE.freeKm+' km fra Blistrup, derefter +'+kr(VB.DRIVE.stepFee)+' pr. påbegyndt '+VB.DRIVE.stepKm+' km (regnet i køreafstand, én gang pr. besøg).</span></p>'+
+      '</div>';
   // Kørselstekst ud fra den indtastede afstand
   function kmTxt(){
-    const raw=String(S.km).trim(); if(!raw) return 'Kender du ikke afstanden, så bekræfter Viktor den endelige kørselspris.';
+    const raw=String(S.km).trim(); if(!raw) return 'Kender du ikke afstanden, så lad feltet stå tomt. Jeg finder den og bekræfter kørselsprisen, før din tid er aftalt.';
     const km=Number(raw.replace(',','.')); if(!isFinite(km)||km<0) return 'Skriv afstanden som et tal, fx 14.';
-    const f=VB.driveFee(km); return f?'Kørsel: +'+kr(f)+' (én gang pr. besøg). Viktor bekræfter afstanden.':'Kørsel: gratis (op til '+VB.DRIVE.freeKm+' km).';
+    const f=VB.driveFee(km); return f?'Kørsel: +'+kr(f)+' (én gang pr. besøg). Jeg bekræfter afstanden.':'Kørsel: gratis (op til '+VB.DRIVE.freeKm+' km).';
   }
   V.info=()=>'<div class="bk-form">'+
-      '<label class="bk-field"><span>Dit navn</span><input id="f-name" type="text" autocomplete="name" placeholder="Fx Mette Hansen" value="'+esc(S.name)+'"></label>'+
-      '<label class="bk-field"><span>Besked til Viktor <i>(valgfri)</i></span><textarea id="f-note" rows="3" placeholder="Fx bilen står i carporten, eller der er sand i bagagerummet">'+esc(S.note)+'</textarea></label>'+
-      '<p class="bk-note">'+svg('<path d="M4 5h16v11H9l-5 4z"/>',18)+'<span>Viktor svarer på det nummer, du sender SMS’en fra.</span></p>'+
-      '<p class="bk-err" id="bk-err" hidden>Skriv dit navn.</p></div>';
+      '<label class="bk-field"><span>Dit navn</span><input id="f-name" type="text" autocomplete="name" placeholder="Fx Mette Hansen" value="'+esc(S.name)+'" aria-describedby="bk-err-info"></label>'+errBox('info','Skriv dit navn.')+
+      '<label class="bk-field"><span>Besked til mig <i>(valgfri)</i></span><textarea id="f-note" rows="3" placeholder="Fx bilen står i carporten, eller der er sand i bagagerummet">'+esc(S.note)+'</textarea></label>'+
+      '<p class="bk-note">'+svg('<path d="M4 5h16v11H9l-5 4z"/>',18)+'<span>Jeg svarer på det nummer, du sender SMS’en fra.</span></p>'+
+      '</div>';
   V.sum=()=>{
     const T=lines(); const ex=[];
-    if(S.first&&T.disc) ex.push(['Første vask (−'+VB.WELCOME.pct+' %)','−'+kr(T.disc)]); if(S.nohose) ex.push(['Vask hjemme hos Viktor','+'+kr(T.hose)]);
+    if(S.first&&T.disc) ex.push(['Første vask (−'+VB.WELCOME.pct+' %)','−'+kr(T.disc)]); if(S.nohose) ex.push(['Vask hjemme hos mig i Blistrup','+'+kr(T.hose)]);
     if(S.dirty) ex.push(['Ekstra beskidt','+'+kr(T.dirty)]); if(S.dog&&hasInside()) ex.push(['Hundehår','op til +'+kr(FEES.dogMax)]);
-    if(!atViktor()) ex.push(T.kmSet?['Kørsel ('+esc(String(S.km).trim())+' km fra Blistrup)',T.drive?'+'+kr(T.drive):'0 kr.']:['Kørsel','Viktor bekræfter']);
-    const box=(h,rows,cls)=>'<section class="bk-box'+(cls?' '+cls:'')+'"><h2>'+h+'</h2>'+rows+'</section>';
+    if(!atViktor()) ex.push(T.kmSet?['Kørsel ('+esc(String(S.km).trim())+' km fra Blistrup)',T.drive?'+'+kr(T.drive):'0 kr.']:['Kørsel','Jeg bekræfter prisen']);
+    const box=(h,rows,cls,go)=>'<section class="bk-box'+(cls?' '+cls:'')+'"><h3>'+h+(go===undefined?'':'<button type="button" class="bk-edit" data-go="'+go+'" aria-label="Ret '+h.toLowerCase()+'">Ret</button>')+'</h3>'+rows+'</section>';
     const row=(a,b,sub)=>'<div class="bk-li"><span>'+svg(CHECK,14,3)+'<b>'+a+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="mono">'+b+'</span></div>';
     const fastBox=FAST?box('Fast vaskeaftale',
         row('Interval',ivName()||'Ikke valgt')+
@@ -245,19 +305,20 @@
         '<label class="bk-accept'+(S.accept?' on':'')+'"><input type="checkbox" id="f-accept"'+(S.accept?' checked':'')+' aria-describedby="bk-acc-err"><span>Jeg har læst og accepterer <a href="vilkaar.html#fast" target="_blank" rel="noopener">vilkårene for fast vaskeaftale</a>.</span></label>'+
         '<p class="bk-err" id="bk-acc-err"'+(S.accErr?'':' hidden')+'>Sæt flueben for at acceptere vilkårene, før du kan åbne SMS’en.</p>','bk-fast'):'';
     return '<div class="bk-sum">'+
-      box(FAST?'Vask (hver gang)':'Vask',T.L.map(l=>row(l.pkg,kr(l.price),l.label+(modelsOf(l.k).length?' · '+esc(modelsOf(l.k).join(', ')):'')+' · '+l.dur)).join(''))+
-      (ex.length?box(FAST?'Tilvalg og kørsel (ingen rabat)':'Tilvalg og kørsel',ex.map(e=>row(e[0],e[1])).join('')):'')+
-      box(FAST?'Første vask':'Tidspunkt','<p class="bk-big">'+(S.date?dayTxt(S.date):'Ikke valgt')+(S.time?', '+S.time.toLowerCase():'')+'</p>'+(S.wish?'<p class="bk-sm">'+esc(S.wish)+'</p>':'')+(atViktor()?'<p class="bk-sm">Hjemme hos Viktor i Blistrup. Viktor skriver til dig på SMS med adressen, når vi kommer lidt tættere på datoen.</p>':'<p class="bk-sm">'+esc([S.street,[S.zip,S.city].filter(Boolean).join(' ')].filter(Boolean).join(', '))+'</p>')+'<p class="bk-sm">Ved frost, sne, kraftig regn eller andre uforsvarlige forhold kan vasken blive flyttet gratis. Du får besked på SMS. Ved 0 °C eller koldere laver Viktor kun indvendig vask, hvis det kan gøres forsvarligt.</p>')+
+      box(FAST?'Vask (hver gang)':'Vask',T.L.map(l=>row(l.pkg,kr(l.price),l.label+(modelsOf(l.k).length?' · '+esc(modelsOf(l.k).join(', ')):'')+' · '+l.dur)).join(''),'',0)+
+      (ex.length?box(FAST?'Tilvalg og kørsel (ingen rabat)':'Tilvalg og kørsel',ex.map(e=>row(e[0],e[1])).join(''),'',1):'')+
+      box(FAST?'Første vask':'Tidspunkt','<p class="bk-big">'+(S.date?dayTxt(S.date):'Ikke valgt')+(S.time?', '+S.time.toLowerCase():'')+'</p>'+(S.wish?'<p class="bk-sm">'+esc(S.wish)+'</p>':'')+(atViktor()?'<p class="bk-sm">Hjemme hos mig i Blistrup. Jeg skriver adressen til dig på SMS, når vi kommer tættere på datoen.</p>':'<p class="bk-sm">'+esc([S.street,[S.zip,S.city].filter(Boolean).join(' ')].filter(Boolean).join(', '))+'</p>')+'<p class="bk-sm">Ved frost, sne, kraftig regn eller andre uforsvarlige forhold kan jeg flytte vasken gratis. Du får besked på SMS. Ved 0 °C eller koldere laver jeg kun indvendig vask, hvis det kan gøres forsvarligt.</p>','',1)+
+      box('Dine oplysninger','<p class="bk-big">'+esc(S.name)+'</p>'+(S.note.trim()?'<p class="bk-sm">'+esc(S.note.trim())+'</p>':''),'',2)+
       '<section class="bk-box bk-tot"><div class="bk-li"><span>'+svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',16)+'<b>Forventet tid</b></span><span class="mono">'+durTxt()+'</span></div>'+
-        '<div class="bk-li bk-grand"><b>'+(FAST?'Første vask i alt':'Forventet pris')+'</b><b class="mono">'+kr(T.total)+'</b></div>'+
+        '<div class="bk-li bk-grand"><b>'+(FAST?'Første vask, forventet pris':'Forventet pris')+'</b><b class="mono">'+kr(T.total)+'</b></div>'+
         (FAST?'<div class="bk-li"><span><b>Fra anden vask</b></span><span class="mono">'+kr(T.fastWash+T.hose+T.dirty+T.drive)+'</span></div><p class="bk-sm">Fra anden vask med samme tillæg og kørsel. Rabatten gælder kun selve vasken.</p>':'')+
-        (atViktor()||T.kmSet?'':'<p class="bk-sm">Kørsel er ikke med i prisen endnu: gratis op til '+VB.DRIVE.freeKm+' km fra Blistrup, derefter +'+kr(VB.DRIVE.stepFee)+' pr. påbegyndt '+VB.DRIVE.stepKm+' km. Viktor bekræfter den endelige kørselspris.</p>')+'</section>'+
+        (atViktor()||T.kmSet?'':'<p class="bk-sm">Kørsel er ikke med i prisen endnu: gratis op til '+VB.DRIVE.freeKm+' km fra Blistrup, derefter +'+kr(VB.DRIVE.stepFee)+' pr. påbegyndt '+VB.DRIVE.stepKm+' km. Jeg bekræfter kørselsprisen.</p>')+(S.dog&&hasInside()?'<p class="bk-sm">Tillægget for hundehår, op til '+kr(FEES.dogMax)+', er ikke med i prisen endnu. Det afhænger af mængden.</p>':'')+'</section>'+
       fastBox+
-      '<section class="bk-box"><h2>Betaling</h2><div class="bk-pay">'+[['Kontant','Betal når bilen er vasket','<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'],['MobilePay','Betal når bilen er vasket','<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/>']].map(p=>'<button type="button" data-pay="'+p[0]+'" aria-pressed="'+(S.pay===p[0])+'" class="'+(S.pay===p[0]?'on':'')+'">'+svg(p[2],18)+'<span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></button>').join('')+'</div><p class="bk-sm">'+(FAST?'Du betaler efter hver udført vask. ':'')+'Valget er ikke bindende. Der trækkes ingen betaling på hjemmesiden.</p></section>'+
-      '<section class="bk-box"><h2>Afbud</h2><p class="bk-sm">Gratis afbud senest dagen før kl. 18. Senere afbud koster '+kr(FEES.lateCancel)+' Læs <a href="vilkaar.html" target="_blank" rel="noopener">vilkårene</a> og <a href="privatliv.html" target="_blank" rel="noopener">privatlivspolitikken</a>.</p></section>'+
-      '<details class="bk-msg"><summary>Se beskeden til Viktor</summary><pre id="bk-pre"></pre></details>'+
-      '<div class="bk-alt"><button type="button" class="bk-ghost" id="bk-copy">'+svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',16)+'Kopiér SMS-teksten</button><a class="bk-ghost" id="bk-mail" href="mailto:'+MAIL+'">'+svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',16)+'Send på mail i stedet</a></div>'+
-      '<p class="bk-sm">Åbner SMS-appen ikke, eller sidder du ved en computer? Kopiér teksten og send den til <span class="mono">61 30 22 94</span>, eller send den på mail.</p>'+
+      '<section class="bk-box"><h3>Betaling</h3><div class="bk-pay">'+[['Kontant','Betal når bilen er vasket','<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'],['MobilePay','Betal når bilen er vasket','<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/>']].map(p=>'<button type="button" data-pay="'+p[0]+'" aria-pressed="'+(S.pay===p[0])+'" class="'+(S.pay===p[0]?'on':'')+'">'+svg(p[2],18)+'<span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></button>').join('')+'</div><p class="bk-sm">'+(FAST?'Du betaler efter hver udført vask. ':'')+'Der trækkes ingen penge på hjemmesiden. Du kan skifte betalingsform på dagen.</p></section>'+
+      '<section class="bk-box"><h3>Afbud</h3><p class="bk-sm">Gratis afbud senest dagen før kl. 18. Senere afbud koster '+kr(FEES.lateCancel)+' Læs <a href="vilkaar.html" target="_blank" rel="noopener">vilkårene</a> og <a href="privatliv.html" target="_blank" rel="noopener">privatlivspolitikken</a>.</p></section>'+
+      '<details class="bk-msg"><summary>Se den færdige besked</summary><pre id="bk-pre"></pre></details>'+
+      '<div class="bk-alt"><button type="button" class="bk-ghost" id="bk-copy">'+svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',16)+'<span>Kopiér beskeden</span></button><a class="bk-ghost" id="bk-mail" href="mailto:'+MAIL+'">'+svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',16)+'Send via mail i stedet</a></div>'+
+      '<p class="bk-sm">Sidder du ved en computer, eller åbner SMS-appen ikke? Kopiér beskeden, og send den til <span class="mono">61 30 22 94</span>, eller send den på mail.</p>'+
       '<p class="bk-tip">'+svg('<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',18)+'<span>Vedhæft gerne et billede af bilen i SMS’en, især hvis den er ekstra beskidt eller har hundehår.</span></p>'+
       '</div>';
   };
@@ -265,21 +326,21 @@
   function fastTerms(){
     return ['Første vask er til normalpris. Fra anden gennemførte vask får du '+VB.FAST.pct+' % rabat på selve vasken, uanset interval.',
       'Du betaler efter hver udført vask, kontant eller med MobilePay.',
-      'Aftalen er som udgangspunkt på minimum '+VB.FAST.minWashes+' vaske. Du betaler kun for vaske, der er udført.',
+      'Aftalen er som udgangspunkt på minimum tre vaske. Stopper du før, koster det ikke et gebyr, og du betaler kun for de vaske, der er udført.',
       'Rabatten gælder ikke kørsel og tillæg, og den kan ikke kombineres med velkomstrabatten.',
-      'Aflyste og flyttede vaske tæller ikke som gennemførte. Flytter Viktor på grund af vejret, beholder du rabatten.',
+      'Aflyste og flyttede vaske tæller ikke som gennemførte. Flytter jeg på grund af vejret, beholder du rabatten.',
       'Du har 14 dages fortrydelsesret, og du kan altid opsige aftalen efter reglerne i <a href="vilkaar.html#fast" target="_blank" rel="noopener">vilkårene</a>.',
-      'Tiden er først bekræftet, når Viktor har svaret på din SMS.'];
+      'Tiden er først bekræftet, når jeg har svaret på din besked.'];
   }
   function doneView(){
-    return '<div class="bk-done"><span class="bk-done-ic">'+svg('<path d="M4 5h16v11H9l-5 4z"/>',30,2.2)+'</span><h1>Din SMS er klar</h1>'+
-      '<p>Tryk <b>Send</b> i din SMS-app for at sende bestillingen til Viktor. Din tid er først bekræftet, når Viktor har svaret.</p>'+
+    return '<div class="bk-done"><span class="bk-done-ic">'+svg('<path d="M4 5h16v11H9l-5 4z"/>',30,2.2)+'</span><h2>Din SMS er klar</h2>'+
+      '<p>Tryk <b>Send</b> i din SMS-app, så jeg får din bestilling. Din tid er først aftalt, når jeg har svaret og bekræftet den.</p>'+
       '<p class="bk-big">'+(FAST?'Fast vaskeaftale, '+ivName().toLowerCase()+'. Første vask: ':'Ønsket tid: ')+(S.date?dayTxt(S.date):'')+(S.time?', '+S.time.toLowerCase():'')+'</p>'+
-      (atViktor()?'<p class="bk-sm">Bilen vaskes hjemme hos Viktor i Blistrup. Viktor skriver til dig på SMS med adressen, når vi kommer lidt tættere på datoen.</p>':'')+'<p class="bk-sm">Du betaler først, når bilen er vasket. Ved frost, sne, kraftig regn eller andre uforsvarlige forhold kan Viktor flytte tiden gratis og skriver til dig.</p>'+
+      (atViktor()?'<p class="bk-sm">Bilen vaskes hjemme hos mig i Blistrup. Jeg skriver adressen til dig på SMS, når vi kommer tættere på datoen.</p>':'')+'<p class="bk-sm">Du betaler først, når bilen er vasket. Ved frost, sne, kraftig regn eller andre uforsvarlige forhold kan jeg flytte tiden gratis, og så skriver jeg til dig.</p>'+
       '<p class="bk-sm">Skal du aflyse, så skriv senest dagen før kl. 18, så er det gratis. Derefter koster det '+kr(FEES.lateCancel)+' <a href="vilkaar.html">Læs vilkårene</a>.</p>'+
-      '<div class="bk-done-btns"><a class="bk-next" id="bk-resend" href="'+esc(smsHref())+'">'+svg('<path d="M4 5h16v11H9l-5 4z"/>',18)+'Åbn SMS igen</a><button type="button" class="bk-ghost" id="bk-copy">Kopiér SMS-teksten</button><a class="bk-ghost" href="'+esc(mailHref())+'">Send på mail</a></div>'+
+      '<div class="bk-done-btns"><a class="bk-next" id="bk-resend" href="'+esc(smsHref())+'">'+svg('<path d="M4 5h16v11H9l-5 4z"/>',18)+'Åbn SMS igen</a><button type="button" class="bk-ghost" id="bk-copy">Kopiér beskeden</button><a class="bk-ghost" href="'+esc(mailHref())+'">Send via mail</a></div>'+
       '<div class="bk-done-btns"><button type="button" class="bk-ghost" id="bk-edit">Ret bestillingen</button><a class="bk-ghost" href="index.html">Til forsiden</a></div>'+
-      '<p class="bk-sm">Kom SMS-appen ikke frem? Kopiér teksten og send den til <span class="mono" style="user-select:all">61 30 22 94</span>, eller ring til Viktor.</p></div>';
+      '<p class="bk-sm">Kom SMS-appen ikke frem? Kopiér beskeden, og send den til <span class="mono" style="user-select:all">61 30 22 94</span>, eller ring til mig.</p></div>';
   }
 
   // ---------- SMS ----------
@@ -318,7 +379,7 @@
   const mailHref=()=>'mailto:'+MAIL+'?subject='+encodeURIComponent(FAST?'Bestilling af fast vaskeaftale':'Bestilling af bilvask')+'&body='+encodeURIComponent(smsBody());
   function copySms(btn){
     const txt=smsBody();
-    const ok=()=>{ btn.textContent='Kopieret!'; btn.classList.add('ok'); clearTimeout(btn._t); btn._t=setTimeout(()=>{ btn.textContent='Kopiér SMS-teksten'; btn.classList.remove('ok'); },2000); };
+    const ok=()=>{ const l=btn.querySelector('span')||btn; l.textContent='Kopieret!'; btn.classList.add('ok'); clearTimeout(btn._t); btn._t=setTimeout(()=>{ l.textContent='Kopiér beskeden'; btn.classList.remove('ok'); },2000); };
     const fallback=()=>{ const t=document.createElement('textarea'); t.value=txt; t.setAttribute('readonly',''); t.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(t); t.select(); let done=false; try{ done=document.execCommand('copy'); }catch(e){} t.remove(); if(done) ok(); else { const d=stage.querySelector('.bk-msg'); if(d){ d.open=true; const r=document.createRange(); r.selectNodeContents($('bk-pre')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); } } };
     try{ navigator.clipboard.writeText(txt).then(ok,fallback); }catch(e){ fallback(); }
   }
@@ -326,8 +387,11 @@
   // ---------- visning ----------
   function update(){
     const T=lines(); $('bk-total').textContent=kr(T.total);
-    // Vis først prisen, når man er nået til pakken (eller kom fra en bestemt pakke)
-    $('bk-total').parentNode.style.visibility=(S.step===0&&!q.get('pakke')&&!S.done)?'hidden':'visible';
+    // Sådan er prisen sat sammen: rabat og tillæg er altid synlige
+    const c=[]; if(T.disc) c.push('Vask '+kr(T.wash),'første vask −'+kr(T.disc)); if(T.dirty) c.push('ekstra beskidt +'+kr(T.dirty)); if(T.hose) c.push('hjemme hos mig +'+kr(T.hose)); if(T.drive) c.push('kørsel +'+kr(T.drive));
+    if(S.dog&&hasInside()) c.push('hundehår kan koste op til '+kr(FEES.dogMax)+' ekstra'); if(!atViktor()&&!T.kmSet) c.push('evt. kørsel over '+VB.DRIVE.freeKm+' km er ikke med');
+    const cs=c.join(' · '); $('bk-calc').textContent=cs?cs[0].toUpperCase()+cs.slice(1):'';
+    save();
     const body=smsBody();
     // Fast vask: SMS'en kan først åbnes, når vilkårene er accepteret
     const locked=FAST&&!S.accept;
@@ -344,32 +408,57 @@
     if(S.date&&udvDay(S.date)&&!onlyUdv()){ S.udvMsg=dayTxt(S.date)+' kan kun bookes til Standard Udvendig, så datoen er fjernet. Vælg en anden dag.'; S.date=null; }
     const s=STEPS[S.step];
     app.classList.toggle('is-done',S.done);
-    stage.innerHTML=S.done?doneView():'<div class="bk-view bk-'+s.key+'">'+head(s)+V[s.key]()+'</div>';
-    let vis=0; [...prog.children].forEach((li,i)=>{ li.hidden=skipStep(i); if(!li.hidden) li.querySelector('.bk-num').textContent=++vis; li.className=i===S.step&&!S.done?'now':(i<S.step||S.done?'past':''); li.querySelector('button').disabled=i>S.reached; if(i===S.step) li.querySelector('button').setAttribute('aria-current','step'); else li.querySelector('button').removeAttribute('aria-current'); });
-    { const vis=STEPS.map((x,i)=>i).filter(i=>!skipStep(i)); const pos=vis.indexOf(S.step); const nx=STEPS[vis[pos+1]]; $('bk-where').innerHTML=S.done?'':'<b>Trin '+(pos+1)+' af '+vis.length+': '+s.label+'</b>'+(nx?'<span>Derefter: '+nx.label+'</span>':''); }
-    $('bk-bar').style.width=(S.done?100:(S.step/(STEPS.length-1))*100)+'%';
+    stage.innerHTML=S.done?doneView():'<div class="bk-view bk-'+s.key+'">'+chosenBox()+head(s)+stepHtml(s)+(S.step===0&&S.reached>0||S.step===3?'<p class="bk-hint"><button type="button" class="bk-reset" id="bk-reset">Slet mine valg, og start forfra</button></p>':'')+'</div>';
+    [...prog.children].forEach((li,i)=>{ const b=li.querySelector('button'); li.className=i===S.step&&!S.done?'now':(i<S.step||S.done?'past':''); b.disabled=i>S.reached||S.done; if(i===S.step) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+    $('bk-where').innerHTML=S.done?'':'<b>Trin '+(S.step+1)+' af '+STEPS.length+'</b>';
+    $('bk-bar').style.width=(S.done?100:((S.step+1)/STEPS.length)*100)+'%';
     back.style.visibility=S.step>0&&!S.done?'visible':'hidden';
     const last=S.step===STEPS.length-1;
     next.hidden=last||S.done; send.hidden=!last||S.done;
     $('bk-foot').hidden=S.done;
     update();
-    const now=prog.children[S.step]; if(now&&now.scrollIntoView&&prog.scrollWidth>prog.clientWidth) prog.scrollTo({left:now.offsetLeft-prog.clientWidth/2+now.offsetWidth/2,behavior:REDUCE?'auto':'smooth'});
     if(focus){ window.scrollTo({top:Math.max(0,app.getBoundingClientRect().top+scrollY-90),behavior:REDUCE?'auto':'smooth'}); stage.focus({preventScroll:true}); }
     if(!REDUCE&&focus&&stage.firstElementChild&&stage.firstElementChild.animate) stage.firstElementChild.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(0.23,1,0.32,1)'});
   }
-  function err(show){ const e=$('bk-err'); if(e){ e.hidden=!show; if(show&&e.animate&&!REDUCE) e.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220}); } return !show; }
-  function valid(i){
-    const k=STEPS[i].key;
-    if(k==='bil') return err(!sel().length);
-    if(k==='tilvalg'&&FAST) return err(!S.interval);
-    if(k==='tid') return err(!(S.date&&(S.time||S.wish.trim())));
-    if(k==='sted') return err(!S.street.trim());
-    if(k==='info') return err(!S.name.trim());
-    return true;
+  // Hvad der skal være udfyldt i hver del, og hvor markøren skal hen, hvis det mangler
+  const CHECKS={
+    bil:{ok:()=>sel().length>0, at:'.bk-tile'},
+    tilvalg:{ok:()=>!FAST||!!S.interval, at:'[data-iv]', err:'iv'},
+    tid:{ok:()=>!!(S.date&&(S.time||S.wish.trim())), at:'.bk-cal'},
+    sted:{ok:()=>!!S.street.trim(), at:'#f-street'},
+    info:{ok:()=>!!S.name.trim(), at:'#f-name'}
+  };
+  // Viser fejl ved de dele, der mangler. Giver true, når hele trinnet er i orden
+  function valid(i,only){
+    let ok=true;
+    partsOf(STEPS[i]).forEach(p=>{ const c=CHECKS[p]; if(!c) return; const good=c.ok(), e=$('bk-err-'+(c.err||p)), f=/^#/.test(c.at)&&stage.querySelector(c.at);
+      if(!good) ok=false;
+      if(e&&(!only||!e.hidden)) e.hidden=good;
+      if(f&&(!only||f.hasAttribute('aria-invalid'))){ if(good) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid','true'); } });
+    return ok;
   }
-  function go(i,dir){ dir=dir||1; while(skipStep(i)) i+=dir; S.step=Math.max(0,Math.min(STEPS.length-1,i)); S.reached=Math.max(S.reached,S.step); render(true); }
-  next.addEventListener('click',()=>{ if(valid(S.step)) go(S.step+1); });
-  back.addEventListener('click',()=>go(S.step-1,-1));
+  function showMissing(i){
+    const p=partsOf(STEPS[i]).find(p=>CHECKS[p]&&!CHECKS[p].ok()); if(!p) return;
+    const el=stage.querySelector(CHECKS[p].at); if(!el) return;
+    el.scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'}); if(el.focus) el.focus({preventScroll:true});
+  }
+  // Hvert trin får sin egen plads i browserens historik, så telefonens tilbage-knap går ét trin tilbage
+  function show(i){ S.done=false; S.step=Math.max(0,Math.min(STEPS.length-1,i)); S.reached=Math.max(S.reached,S.step); render(true); }
+  function go(i){
+    const st=history.state||{};
+    if(i<S.step&&st.vbPrev===i){ history.back(); return; }
+    if(i>S.step) history.pushState({vbStep:i,vbPrev:S.step},''); else history.replaceState({vbStep:i},'');
+    show(i);
+  }
+  // Frem til et senere trin: stop ved det første trin, der mangler noget
+  const missing=k=>partsOf(STEPS[k]).some(p=>CHECKS[p]&&!CHECKS[p].ok());
+  function jump(i){
+    for(let k=S.step;k<i;k++) if(missing(k)){ if(k!==S.step) go(k); valid(k); showMissing(k); return; }
+    if(i!==S.step) go(i);
+  }
+  addEventListener('popstate',e=>{ const s=e.state&&e.state.vbStep; if(typeof s==='number') show(s); });
+  next.addEventListener('click',()=>jump(S.step+1));
+  back.addEventListener('click',()=>go(S.step-1));
   send.addEventListener('click',e=>{
     if(FAST&&!S.accept){ e.preventDefault(); S.accErr=true; render(); const c=$('f-accept'); if(c){ c.focus(); c.closest('.bk-accept').scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'}); } return; }
     setTimeout(()=>{ S.done=true; render(true); },600);
@@ -381,14 +470,17 @@
     const t=e.target;
     if(t.dataset.model){ const [k,i]=t.dataset.model.split('-'); S.models[k][+i]=t.value; update(); return; }
     const map={'f-wish':'wish','f-street':'street','f-zip':'zip','f-city':'city','f-name':'name','f-note':'note','f-km':'km'};
-    if(map[t.id]){ S[map[t.id]]=t.value; update(); if(t.id==='f-km'){ const kt=$('bk-km'); if(kt) kt.textContent=kmTxt(); } const er=$('bk-err'); if(er&&!er.hidden) valid(S.step); }
+    if(map[t.id]){ S[map[t.id]]=t.value; update(); if(t.id==='f-km'){ const kt=$('bk-km'); if(kt) kt.textContent=kmTxt(); } valid(S.step,true); }
   });
   stage.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.tagName==='INPUT'){ e.preventDefault(); next.click(); } });
   stage.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b) return;
-    if(b.id==='bk-edit'){ S.done=false; go(STEPS.length-1); return; }
+    if(b.id==='bk-edit'){ show(STEPS.length-1); return; }
+    if(b.id==='bk-reset'){ forget(); location.href=location.pathname; return; }
+    if(b.dataset.go){ go(+b.dataset.go); return; }
     if(b.id==='bk-copy'){ copySms(b); return; }
     const d=b.dataset;
+    const open=[...stage.querySelectorAll('.bk-err[id]:not([hidden])')].map(e=>e.id); // fejl, der allerede vises
     if(d.type){ const k=d.type; S.types[k]=S.types[k]?0:1; if(S.types[k]) S.tab=k; render(); }
     else if(d.cnt){ const k=d.cnt, before=S.types[k]; S.types[k]=Math.min(10,Math.max(1,S.types[k]+(+d.d))); S.newField[k]=S.types[k]>before?S.types[k]-1:-1; render(); S.newField[k]=-1;
       if(S.types[k]>before){ const inp=stage.querySelector('[data-model="'+k+'-'+(S.types[k]-1)+'"]'); if(inp){ inp.scrollIntoView({block:'nearest',behavior:REDUCE?'auto':'smooth'}); } } }
@@ -396,8 +488,7 @@
     else if(d.pkg){ const [k,i]=S.tab.split('-'); if(k!=='van'){ units().forEach(u=>{ if(u.k!=='van') S.pkgs[u.k][u.i]=u.p; }); S.pkgs[k][+i]=d.pkg; S.pkg[k]=d.pkg; }
       // gå automatisk videre til næste bil, så man kan vælge dens vask
       const ids=units().map(u=>u.k+'-'+u.i), nx=ids.indexOf(S.tab)+1; if(nx>0&&nx<ids.length){ S.tab=ids[nx]; render(); const tb=document.querySelector('.bk-tabs'); if(tb) tb.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'}); return; }
-      // sidste (eller eneste) bil: vis valget et øjeblik og gå så videre til næste trin
-      render(); const st=S.step; setTimeout(()=>{ if(S.step===st&&valid(S.step)) go(S.step+1); },REDUCE?0:450); }
+      render(); }
     else if(d.add){ S[d.add]=!S[d.add]; render(); }
     else if(d.iv){ S.interval=d.iv; render(); }
     else if(d.mon){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+(+d.mon),1,12); render(); }
@@ -408,8 +499,9 @@
     // behold fokus på knappen efter genopbygning
     const sel2=Object.keys(d).map(k=>'[data-'+k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())+'="'+d[k]+'"]').join('');
     const nb=sel2&&stage.querySelector(sel2); if(nb) nb.focus({preventScroll:true});
-    const er=$('bk-err'); if(er&&!er.hidden) valid(S.step);
+    if(open.length){ valid(S.step); [...stage.querySelectorAll('.bk-err[id]')].forEach(e=>{ if(!open.includes(e.id)) e.hidden=true; }); }
   });
 
+  history.replaceState(Object.assign({},history.state,{vbStep:S.step}),'');
   render(false);
 })();
