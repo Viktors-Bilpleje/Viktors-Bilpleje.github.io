@@ -1540,10 +1540,5 @@ footer .foot-col ul{gap:0}
 @media (min-width:761px) and (max-width:1100px) and (max-height:500px){.topnav{display:none}} /* liggende telefon: menuknappen er nok */
 @media (max-width:420px){.lc-links a{white-space:nowrap; font-size:.92rem; padding-inline:.6rem; justify-content:center}}
 
-/* forsidens topbillede: Viktor i en rigtig indkørsel. På computer fylder det kun højre side, så det ikke forstørres og bliver uskarpt */
-@media (min-width:761px){
-  .hero-img{left:auto; right:0; width:66%; object-position:100% 45%;
-    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 42%); mask-image:linear-gradient(to right,transparent 0%,#000 42%)}
-}
-@media (max-width:760px){.hero-img{object-position:100% 52%}}
+/* anmeldelser: sådan kommer de på siden */
 .r-how{margin:0 0 1.2rem; color:var(--muted); font-size:1rem}
