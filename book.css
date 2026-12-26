@@ -1,7 +1,7 @@
 /* Bookingside i VIP-stil: næsten sort, serif-overskrifter, elfenben til valg, gul knap til at gå videre */
 .bk-page{
   --bk-bg:#0A0B0C; --bk-card:#131416; --bk-card2:#18191C; --bk-line:#2A2C30; --bk-line2:#3A3D42;
-  --bk-ink:#F3F0E8; --bk-muted:#9C9890; --bk-ivory:#EDE6D6; --bk-serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --bk-ink:#F3F0E8; --bk-muted:#9C9890; --bk-ivory:#EDE6D6; --bk-serif:var(--font-display);
   background:var(--bk-bg); color:var(--bk-ink)}
 .bk-page footer{border-top:1px solid var(--bk-line)}
 .bk-wrap{max-width:1080px; margin:0 auto; padding:clamp(1.25rem,4vw,2.5rem) max(16px,env(safe-area-inset-right,0px)) 7rem max(16px,env(safe-area-inset-left,0px))}
@@ -271,3 +271,103 @@
 /* fejlbeskeder: høj kontrast */
 .bk-err{color:#FFD0C8; font-weight:600}
 @media (prefers-reduced-motion:reduce){ .bk-page *,.bk-page *::before,.bk-page *::after{transition-duration:.01ms!important; animation-duration:.01ms!important} }
+
+/* ===== Booking i fire trin ===== */
+.bk-prog{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.4rem; max-width:46rem; padding:0; overflow:visible}
+.bk-prog button{width:100%; min-height:44px; flex-direction:column; justify-content:flex-start; gap:.4rem; padding:.35rem .2rem; border:0; border-radius:12px; text-transform:none; letter-spacing:0; font-size:.88rem; line-height:1.2; text-align:center}
+.bk-prog button:disabled{opacity:1}
+.bk-prog .now button{background:none; color:var(--bk-ink)}
+.bk-num{width:30px; height:30px; font-size:.9rem}
+.bk-prog .now .bk-num{background:var(--signal); border-color:var(--signal); color:var(--on-signal)}
+@media (max-width:760px){.bk-prog li:not(.now) .bk-lbl{display:block}.bk-prog li:not(.now) button{padding:.35rem .1rem}.bk-prog button{font-size:.8rem}}
+.bk-bar{height:4px; max-width:46rem}
+.bk-bar span{background:var(--signal)}
+.bk-where{margin:.7rem 0 0}
+.bk-where b{font-size:1rem!important; color:var(--bk-muted); font-weight:600}
+.bk-stage{padding-top:1.2rem}
+.bk-head{margin-bottom:1.4rem}
+.bk-head h2,.bk-done h2{font:700 clamp(1.7rem,4.2vw,2.3rem)/1.12 var(--font-display); letter-spacing:-.02em; margin:0; color:var(--bk-ink)}
+.bk-part+.bk-part{margin-top:2.4rem; padding-top:2rem; border-top:1px solid var(--bk-line)}
+.bk-part-h{text-align:center; margin:0 auto 1.1rem; max-width:34rem}
+.bk-part-h h3,.bk-sub-h{font:700 1.3rem/1.2 var(--font-display); margin:0; color:var(--bk-ink)}
+.bk-part-h p{margin:.35rem 0 0; color:var(--bk-muted)}
+.bk-intro{max-width:36rem; margin-inline:auto}
+.bk-links{margin:0 0 1.4rem; display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem 1.4rem; color:var(--bk-muted)}
+.bk-links a{display:inline-flex; align-items:center; min-height:44px; color:var(--bk-ink); font-weight:600; text-underline-offset:3px}
+/* det valgte, med ret-knap */
+.bk-chosen{max-width:34rem; margin:0 auto 1.4rem; border:1px solid var(--bk-line2); border-radius:14px; background:var(--bk-card)}
+.bk-ch{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.5rem .5rem .5rem 1rem}
+.bk-ch+.bk-ch{border-top:1px solid var(--bk-line)}
+.bk-ch>span{display:grid; gap:.1rem; min-width:0; overflow-wrap:anywhere}
+.bk-ch small{color:var(--bk-muted); font-size:.88rem}
+.bk-edit,.bk-reset{min-height:44px; min-width:52px; padding:0 .8rem; border:0; background:none; color:var(--signal); font:600 1rem/1 var(--font-body); text-decoration:underline; text-underline-offset:4px; cursor:pointer}
+.bk-reset{color:var(--bk-muted); font-weight:500}
+.bk-box h3{display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:32px; margin:0 0 .4rem; font:700 1rem/1.2 var(--font-display); color:var(--bk-muted)}
+.bk-box h3 .bk-edit{margin:-.5rem -.6rem -.5rem 0}
+/* pakkekort: kort tekst, resten kan foldes ud */
+.bk-pk{padding:0; gap:0; cursor:default; overflow:hidden}
+.bk-pk-main{display:flex; flex-direction:column; gap:.4rem; flex:1; padding:1.1rem 1.1rem .7rem; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer}
+.bk-page .bk-pk-main:focus-visible{outline-offset:-4px; border-radius:16px}
+.bk-pk-top{justify-content:space-between}
+.bk-pk-top b{font-family:var(--font-display)}
+.bk-badge{position:static; transform:none; box-shadow:none; font-size:.8rem; letter-spacing:0; text-transform:none; font-family:var(--font-body)}
+.bk-pk small{font-size:1rem; min-height:0}
+.bk-dur{font-size:.95rem}
+.bk-price s{font-size:1.05rem; font-weight:500; color:var(--bk-muted); margin-right:.3rem}
+.bk-pk-btn{display:flex; align-items:center; justify-content:center; gap:.4rem; min-height:48px; margin-top:auto; font-size:1rem}
+.bk-inc{padding:0 1.1rem .5rem}
+.bk-inc summary{display:flex; align-items:center; min-height:44px; cursor:pointer; color:var(--bk-muted); text-decoration:underline; text-underline-offset:4px; font-size:.95rem}
+.bk-pk .bk-inc ul{margin:0 0 .6rem}
+.bk-pk li{font-size:.95rem}
+.bk-add-t b{font-family:var(--font-display); font-size:1.05rem}
+.bk-add-t small,.bk-tile small,.bk-times button small,.bk-hint,.bk-note{font-size:.95rem}
+.bk-cal-h button{width:44px; height:44px}
+.bk-cal{padding:.8rem .6rem}
+.bk-cal-d button{min-height:44px; width:100%; aspect-ratio:auto; font-size:1rem}
+.bk-times button{min-height:56px}
+/* bund: pris, rabat og tillæg er altid synlige */
+.bk-foot{gap:.35rem .8rem; padding-top:.55rem}
+.bk-calc{grid-column:1/-1; margin:0; color:var(--bk-muted); font-size:.85rem; line-height:1.3; text-align:center}
+.bk-calc:empty{display:none}
+.bk-back{min-height:48px; min-width:48px}
+.bk-next{min-height:52px}
+.bk-total{justify-self:end}
+.bk-total span{text-transform:none; letter-spacing:0; font-family:var(--font-body); font-size:.85rem; margin-bottom:.15rem}
+.bk-wrap{padding-bottom:9rem}
+.bk-app input,.bk-app textarea{scroll-margin-block:7rem 9rem}
+.bk-field [aria-invalid]{border-color:#FF8A7A}
+.bk-field+.bk-err{margin:.5rem 0 0; text-align:left}
+.bk-ghost{min-height:48px}
+@media (max-width:420px){.bk-foot{gap:.35rem .55rem}.bk-next{padding:0 .9rem; font-size:.98rem}.bk-send svg{display:none}.bk-alt .bk-ghost{width:100%; justify-content:center}}
+@media (max-width:340px){.bk-total b{font-size:1.1rem}.bk-total span{font-size:.76rem}.bk-next{padding:0 .75rem}}
+.bk-app .bk-send{color:var(--on-signal); text-decoration:none}
+.bk-app .bk-send.is-off{color:#D9D5CC}
+.bk-type .bk-models-h{font-size:.92rem}
+.bk-app fieldset,.bk-type,.bk-type>*{min-width:0}
+@media (max-width:360px){
+  .bk-type .bk-models{padding-inline:.8rem}
+  .bk-mfield input{width:100%}
+  .bk-foot{padding-inline:.6rem; gap:.3rem .4rem}
+  .bk-back{width:44px; min-width:44px}
+  .bk-next{padding:0 .8rem; font-size:.95rem}
+  .bk-next svg{display:none}
+}
+.bk-later .bk-intro p,.bk-later .bk-links{display:none}
+.bk-links{margin-bottom:.6rem}
+.bk-wrap>.pn-short{max-width:46rem; margin:2.5rem auto 0}
+@media (max-width:360px){.bk-prog button{font-size:.74rem}.bk-prog{gap:.15rem}}
+.bk-part{padding-block:0}
+.bk-part+.bk-part{padding-top:2rem}
+/* fase 2: plads under indholdet svarer altid til bundlinjens rigtige højde */
+.bk-wrap{padding-bottom:calc(var(--foot,7rem) + 2rem)}
+html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
+.bk-pk .saves{display:block; font-size:.97rem}
+.bk-page .ask-s .ask-t{color:var(--muted)}
+.bk-page .ask-s .ask-t b{color:var(--ink)}
+@media (max-width:17em){ /* kraftigt forstørret tekst */
+  .bk-foot{grid-template-columns:minmax(0,1fr); position:sticky}
+  .bk-foot>*{min-width:0; grid-column:1!important; grid-row:auto!important}
+  .bk-calc{display:none}
+  .bk-next{width:100%; justify-content:center}
+  .bk-pk-top{flex-wrap:wrap}
+}

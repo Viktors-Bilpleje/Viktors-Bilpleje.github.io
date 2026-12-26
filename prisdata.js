@@ -11,6 +11,9 @@
     big:{voks:700, fuld:600, udv:350, uvoks:400, ind:400},
     van:{ind:250}
   };
+  // Nye priser fra en bestemt dato. Skriv dem her, når de er besluttet, så skifter hele hjemmesiden selv på datoen:
+  // VB.NEXT_PRICES={ from:'2027-01-01', car:{voks:…, fuld:…, udv:…, uvoks:…, ind:…}, big:{…}, van:{ind:…} };
+  VB.NEXT_PRICES=null;
   // Tillæg i kr.
   VB.FEES={ nohose:50, dirty:150, dogMax:150, lateCancel:200 };
 
@@ -40,6 +43,7 @@
   VB.fastPrice=price=>Math.round(price*(100-VB.FAST.pct)/100);
   // Minimum tre vaske: første til normalpris + to med rabat
   VB.fastMin=price=>price+(VB.FAST.minWashes-1)*VB.fastPrice(price);
+  VB.fastDiff=price=>price-VB.fastPrice(price);
   VB.fastSave=price=>VB.FAST.minWashes*price-VB.fastMin(price);
 
   // ---------- datoer ----------
@@ -49,6 +53,7 @@
     if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return q;
     const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   };
+  if(VB.NEXT_PRICES&&VB.today()>=VB.NEXT_PRICES.from) VB.PRICES={car:VB.NEXT_PRICES.car, big:VB.NEXT_PRICES.big, van:VB.NEXT_PRICES.van};
   VB.welcomeActive=()=>VB.today()<=VB.WELCOME.lastDay;
 
   VB.kr=n=>Number(n).toLocaleString('da-DK')+' kr.';
@@ -62,6 +67,7 @@
     // Tekst der først skal vises efter en dato: data-from="2027-02-01"
     document.querySelectorAll('[data-from]').forEach(el=>{ el.hidden=today<el.dataset.from; });
     // Priser i teksten: data-vb="car.voks" (grundpris), data-vb="fast.car.voks" (fra anden vask),
+    // data-vb="diff.car.voks" (besparelse pr. vask fra anden vask),
     // data-vb="min.car.voks" (minimum tre vaske), data-vb="save.car.voks" (besparelse efter tre vaske), data-vb="minprice" (laveste pris)
     document.querySelectorAll('[data-vb]').forEach(el=>{
       const p=el.dataset.vb.split('.'); let v;
@@ -71,11 +77,11 @@
       else if(p[0]==='welcome') v=VB.WELCOME.pct;
       else if(p[0]==='fee') v=VB.FEES[p[1]];
       else {
-        const fn={fast:VB.fastPrice,min:VB.fastMin,save:VB.fastSave}[p[0]];
+        const fn={fast:VB.fastPrice,diff:VB.fastDiff,min:VB.fastMin,save:VB.fastSave}[p[0]];
         const base=fn?(VB.PRICES[p[1]]||{})[p[2]]:(VB.PRICES[p[0]]||{})[p[1]];
         if(base!==undefined) v=fn?fn(base):base;
       }
-      if(v!==undefined) el.textContent=VB.num(v);
+      if(v!==undefined&&el.textContent!==VB.num(v)) el.textContent=VB.num(v);
     });
     // Strukturerede data: fjern FAQ-svar om velkomsttilbuddet, når det er udløbet
     if(!VB.welcomeActive()) document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{

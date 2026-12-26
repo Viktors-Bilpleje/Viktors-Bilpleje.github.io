@@ -16,7 +16,8 @@ const pages=fs.readdirSync(R).filter(f=>f.endsWith('.html'));
     ok(!/noindex/i.test(html),p+': ingen noindex');
     for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){ try{ JSON.parse(m[1]); }catch(e){ ok(false,p+': JSON-LD parser ikke'); } }
     // menu
-    ok(/href="fast-vask.html"( aria-current="page")?>Fast vask<\/a>/.test(html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0]),p+': Fast vask i hovedmenu');
+const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^>]*>([^<]*)</g)].map(m=>m[1]); ok(tn.join('|')==='Forside|Priser og pakker|Før og efter|Anmeldelser|Hvorfor håndvask?',p+': hovedmenuen har de fem punkter');
+    const dn=[...html.match(/<ul class="drawer-list">[\s\S]*?<\/ul>/)[0].matchAll(/<b>([^<]*)</g)].map(m=>m[1]); ok(dn.length===8&&dn[4]==='Fast vask'&&dn[6]==='Ofte stillede spørgsmål'&&dn[7]==='Kontakt',p+': mobilmenuen har otte punkter og Book en tid');
     ok(/drawer-list[\s\S]*fast-vask\.html[\s\S]*<\/ul>/.test(html),p+': Fast vask i mobilmenu');
     ok(/<footer[\s\S]*fast-vask\.html[\s\S]*<\/footer>/.test(html),p+': Fast vask i sidefod');
     ok(!/admin|login|kunderegister|regnskabsapp|gavekort|omsætning|statistik/i.test(html.replace(/<script[\s\S]*?<\/script>/g,'')),p+': ingen admin/regnskab/gavekort');
@@ -44,10 +45,10 @@ const pages=fs.readdirSync(R).filter(f=>f.endsWith('.html'));
     const diff=await pg.evaluate(h=>{ const d=new DOMParser().parseFromString(h,'text/html'); const st=[...d.querySelectorAll('[data-vb]')].map(e=>e.textContent); const live=[...document.querySelectorAll('[data-vb]')].map(e=>e.textContent); return st.map((s,i)=>s!==live[i]?s+'≠'+live[i]:null).filter(Boolean); },html);
     ok(diff.length===0,p+': statisk pristekst = prisdata.js '+diff.join(','));
   }
-  await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='600,500,250,300,300','prisside personbil 600,500,250,300,300 ('+pp+')');
-  await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='700,600,350,400,400','prisside stor bil');
+  await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='500,600,250,300,300','prisside personbil 500,600,250,300,300 ('+pp+')');
+  await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='600,700,350,400,400','prisside stor bil');
   await pg.click('#size-van'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='250','prisside varevogn 250');
-  await pg.click('#size-car'); await pg.check('#first',{force:true}); ok((await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent))).join()==='480,400,200,240,240','prisside med 20 % første vask');
+  await pg.click('#size-car'); await pg.check('#first',{force:true}); ok((await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent))).join()==='400,480,200,240,240','prisside med 20 % første vask');
   const jl=JSON.parse(fs.readFileSync(R+'index.html','utf8').match(/"@type": "AutoWash"[\s\S]*?"priceRange": "([^"]*)"/)[1].length?'{}':'{}');
   ok(/"priceRange": "250–700 kr\."/.test(fs.readFileSync(R+'index.html','utf8')),'JSON-LD priceRange 250–700 kr. svarer til prisdata');
   // mobilmenu

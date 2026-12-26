@@ -23,81 +23,184 @@
 
   // Priser, rabat og SMS-links (kun på Priser og booking)
   if(document.getElementById('first')&&window.VB){
-  const PHONE='+4561302294';
   // Priserne kommer fra prisdata.js. Velkomstrabatten kan kun slås til, indtil den udløber.
   const W=VB.WELCOME.pct, disc=p=>Math.round(p*(100-W)/100);
-  const firstBox=document.getElementById('first');
+  const firstBox=document.getElementById('first'), KEY='vb-valg';
+  const sizes=[...document.querySelectorAll('.sizes button')], kr=VB.kr;
+  let size='car', touched=false;
+  // Valgene huskes i denne fane, så de står rigtigt, hvis man går tilbage fra bookingen
+  try{ const o=JSON.parse(sessionStorage.getItem(KEY)); if(o&&VB.PRICES[o.size]){ size=o.size; firstBox.checked=!!o.first; touched=true; } }catch(e){}
+  // Et delt link eller et link fra en anden side kan have bil og pakke med: priser.html?pakke=voks&bil=big#premiumvask
+  const inq=new URLSearchParams(location.search), inPkg=inq.get('pakke'), inBil=inq.get('bil');
+  if(VB.PRICES[inBil]&&(!inPkg||VB.PRICES[inBil][inPkg])){ size=inBil; touched=true; }
+  else if(inPkg&&VB.PRICES.car[inPkg]&&!VB.PRICES[size][inPkg]) size='car';
   if(!VB.welcomeActive()){ firstBox.checked=false; const pr=document.querySelector('.promo'); if(pr) pr.remove(); }
-  const sizeNames={car:'personbil',big:'store bil',van:'varevogn'};
-  let size='car';
-  const kr=VB.kr;
-  const smsHref=body=>'sms:'+PHONE+'?&body='+encodeURIComponent(body);
-
-  function smsText(pkg,price,first){
-    const lines=['Hej Viktor!','',
-      'Jeg vil gerne bestille '+pkg+' til min '+sizeNames[size]+' ('+(first?kr(disc(price))+' med '+W+' % rabat på første vask':kr(price))+').'];
-    if(first) lines.push('Det er vores første vask hos dig.');
-    lines.push('','Antal biler: ','Adresse: ','Det passer mig bedst: ','','Venlig hilsen');
-    return lines.join('\n');
-  }
 
   function update(){
-    const first=firstBox.checked;
+    const first=firstBox.checked, P=VB.PRICES[size];
+    sizes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===size));
     document.querySelectorAll('.prog').forEach(card=>{
       const el=card.querySelector('[data-price]');
-      const price=(VB.PRICES[size]||{})[el.dataset.key];
+      const price=P[el.dataset.key];
       card.hidden=price===undefined;
       if(price===undefined) return;
       const wrap=el.parentElement;
       let old=wrap.querySelector('s'); if(!old){old=document.createElement('s');wrap.prepend(old)}
-      let tag=wrap.querySelector('.disc'); if(!tag){tag=document.createElement('span');tag.className='disc';tag.textContent='første vask';wrap.append(tag)}
+      let save=card.querySelector('.saves'); if(!save){save=document.createElement('p');save.className='saves';wrap.after(save)}
+      save.hidden=!first; save.textContent='Du sparer '+kr(price-disc(price))+' på første vask';
       old.textContent=kr(price); old.hidden=!first;
       const nv=VB.num(first?disc(price):price);
       if(el.textContent!==nv){ el.textContent=nv; if(el.dataset.ready) bump(el); }
       el.dataset.ready='1';
       wrap.classList.toggle('is-first',first);
     });
+    compare(); if(findDraw) findDraw();
     const durNote={car:'Meget beskidte biler tager lidt længere.',big:'Store og meget beskidte biler tager lidt længere.',van:'Meget beskidte varevogne tager lidt længere.'}[size];
     document.querySelectorAll('.dur').forEach(el=>{
       const d=JSON.parse(el.dataset.dur)[size];
-      if(d){el.querySelector('.dur-t').textContent=d; el.querySelector('.dur-n').textContent=durNote;}
+      if(d) el.querySelector('.dur-t').textContent=d;
     });
+    document.getElementById('dur-n').textContent=durNote;
     const hose=document.getElementById('hose-pill'); if(hose) hose.hidden=size==='van';
     document.getElementById('size-desc').innerHTML={
       car:'<strong>Personbil:</strong> 3- og 5-dørs biler og almindelige familiebiler, fx stationcars.',
-      big:'<strong>Store biler:</strong> 7-personers, store SUV’er, pickups og lignende.',
+      big:'<strong>Stor bil:</strong> 7-personers, store SUV’er, pickups og lignende.',
       van:'<strong>Varevogn:</strong> Kun indvendig vask af førerkabinen. Det kræver ikke en vandslange, kun adgang til strøm.'
     }[size];
+    // Biltype og første vask følger med til bookingen
+    document.querySelectorAll('main a[href^="book.html"]').forEach(a=>{
+      const u=new URL(a.getAttribute('href'),location.href);
+      if(touched||u.searchParams.has('pakke')) u.searchParams.set('bil',size);
+      if(touched&&VB.welcomeActive()) u.searchParams.set('foerste',first?'1':'0'); else u.searchParams.delete('foerste');
+      a.href='book.html'+u.search;
+    });
   }
-  document.querySelectorAll('.sizes button').forEach(b=>b.addEventListener('click',()=>{
-    size=b.dataset.size;
-    document.querySelectorAll('.sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    update();
-  }));
-  firstBox.addEventListener('change',update);
+  // ---------- sammenligning af Standard og Premium ----------
+  const NAVN={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'Premium Udvendig',ind:'Standard Indvendig'};
+  const now=k=>{ const p=VB.PRICES[size][k]; return firstBox.checked?disc(p):p; };
+  const priceHtml=k=>(firstBox.checked?'<s>'+kr(VB.PRICES[size][k])+'</s> ':'')+kr(now(k));
+  const durOf=k=>JSON.parse(document.querySelector('[data-key="'+k+'"]').closest('.prog').querySelector('.dur').dataset.dur)[size];
+  // "For 100 kr. ekstra får du også ...": forskellen regnes ud af de priser, kunden ser lige nu
+  const extraTxt=ud=>'For '+kr(now(ud?'uvoks':'voks')-now(ud?'udv':'fuld'))+' ekstra får du også voksbehandling, dækshine'+(ud?' og glasforsegling.':', glasforsegling og læderpleje, hvis bilen har læder.');
+  const cmpBox=document.getElementById('forskel'); let par='hel';
+  function compare(){
+    cmpBox.hidden=size==='van'; if(size==='van') return; // varevogne har kun én vask
+    const ud=par==='ud', ks=ud?['udv','uvoks']:['fuld','voks'];
+    cmpBox.querySelectorAll('[data-par]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.par===par));
+    cmpBox.querySelectorAll('[data-hel]').forEach(r=>r.hidden=ud);
+    document.getElementById('cmp-txt').textContent='Begge vaske gør bilen lige grundigt ren. '+extraTxt(ud);
+    ks.forEach((k,i)=>{
+      cmpBox.querySelector('[data-ch="'+i+'"]').textContent=NAVN[k];
+      cmpBox.querySelector('[data-cd="'+i+'"]').textContent=durOf(k);
+      cmpBox.querySelector('[data-cmp="'+i+'"]').innerHTML=priceHtml(k);
+      const a=cmpBox.querySelector('[data-cb="'+i+'"]'); a.href='book.html?pakke='+k+'&bil='+size; a.querySelector('.sr').textContent=' '+NAVN[k];
+    });
+    document.getElementById('cmp-bil').textContent=({car:'personbil',big:'stor bil'}[size]||'')+(firstBox.checked?', første vask':'');
+  }
+  cmpBox.addEventListener('click',e=>{ const b=e.target.closest('[data-par]'); if(b){ par=b.dataset.par; update(); } });
+
+  // ---------- Find den rigtige vask (frivillig) ----------
+  let findDraw=null;
+  const findBox=document.getElementById('find-box'), findBtn=document.getElementById('find-open');
+  (function(){
+    const BIL={car:'Personbil',big:'Stor bil',van:'Varevogn'};
+    const INK={ud:['To lag skum som forvask','Fælge, dæk og ruder','Håndvask og håndtørring'], ind:['Støvsugning af gulv, sæder, måtter og bagagerum','Aftørring af instrumentbræt, døre og konsol','Dørkarme, pedaler og indvendige ruder'], plus:['Voks på lakken','Dækshine','Glasforsegling af ruderne']};
+    const DEL={udv:['ud'],uvoks:['ud','plus'],ind:['ind'],fuld:['ud','ind'],voks:['ud','ind','plus']};
+    let A={}; // bil, hvad (ind/ud/hel), voks (ja/nej/tvivl)
+    const pkgOf=()=>A.bil==='van'||A.hvad==='ind'?'ind':(A.hvad==='ud'?(A.voks==='ja'?'uvoks':'udv'):(A.voks==='ja'?'voks':'fuld'));
+    const href=k=>'book.html?pakke='+k+'&amp;bil='+A.bil;
+    const q=(id,t,opts)=>'<h3 id="find-q" tabindex="-1">'+t+'</h3><div class="find-opts" role="group" aria-labelledby="find-q">'+opts.map(o=>'<button type="button" data-q="'+id+'" data-a="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+    function why(k){
+      const P=VB.PRICES[size];
+      if(A.bil==='van') return 'Til varevogne tilbyder jeg indvendig vask af førerkabinen. Det kræver kun strøm.';
+      return {ind:'Du vil have kabinen gjort ren, så du behøver ikke betale for en udvendig vask.',
+        udv:'Bilen bliver vasket grundigt udenpå, og du betaler ikke for voks, når du ikke har brug for det.',
+        uvoks:'Bilen bliver vasket grundigt udenpå og får voks, så vand og snavs lettere preller af.',
+        fuld:'Hele bilen bliver gjort ren, både inde og ude.'+(P.fuld<P.udv+P.ind?' Det er '+kr(P.udv+P.ind-P.fuld)+' billigere end at bestille de to vaske hver for sig.':''),
+        voks:'Hele bilen bliver gjort ren, både inde og ude, og lakken får voks, så vand og snavs lettere preller af.'}[k];
+    }
+    function result(k){
+      let inc=DEL[k].flatMap(d=>INK[d]); if(k==='voks') inc.push('Læderpleje, hvis bilen har læder');
+      if(A.bil==='van') inc=['Støvsugning af førerkabinen, sæder og måtter','Aftørring af instrumentbræt, døre og konsol','Dørkarme, pedaler og indvendige ruder'];
+      const inde=DEL[k].includes('ind'), P=VB.PRICES[size][k];
+      const till=['<a href="#beskidt">Ekstra beskidt bil +'+kr(VB.FEES.dirty)+'</a>']; if(inde) till.push('<a href="#hund">Hundehår op til +'+kr(VB.FEES.dogMax)+'</a>'); till.push('<a href="#tillaeg">Kørsel over '+VB.DRIVE.freeKm+' km fra Blistrup</a>');
+      return '<div class="find-res"><p class="find-s">Jeg anbefaler til din '+BIL[A.bil].toLowerCase()+'</p><h3 id="find-q" tabindex="-1">'+NAVN[k]+'</h3><p>'+why(k)+'</p>'+
+        '<p class="find-p mono">'+priceHtml(k)+'</p>'+(firstBox.checked?'<p class="saves">Du sparer '+kr(P-disc(P))+' på første vask</p>':'')+'<p class="find-d">Tager '+durOf(k)+'</p>'+
+        '<ul>'+inc.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="find-t"><b>Mulige tillæg:</b> '+till.join(' ')+'</p>'+
+        '<div class="find-b"><a class="btn btn-signal" id="find-go" href="'+href(k)+'">Vælg denne vask</a><a class="btn btn-ghost" href="#pakker">Se alle pakker</a></div></div>';
+    }
+    function doubt(){
+      const ud=A.hvad==='ud', ks=ud?['udv','uvoks']:['fuld','voks'];
+      return '<h3 id="find-q" tabindex="-1">Begge gør bilen lige grundigt ren</h3><p>'+extraTxt(ud)+' Voksen gør, at vand og snavs lettere preller af. Er det ikke vigtigt for dig, er '+NAVN[ks[0]]+' nok.</p>'+
+        '<div class="find-two">'+ks.map(k=>'<div><b>'+NAVN[k]+'</b><span class="find-p mono">'+priceHtml(k)+'</span><span class="find-d">'+durOf(k)+'</span><a class="btn btn-ghost" href="'+href(k)+'">Vælg '+NAVN[k]+'</a></div>').join('')+'</div><p><a href="#forskel">Se hele sammenligningen</a></p>';
+    }
+    findDraw=(focus)=>{
+      if(findBox.hidden) return;
+      if(A.bil) A.bil=size; // skifter man biltype øverst på siden, følger anbefalingen med
+      let h;
+      if(!A.bil) h=q('bil','Hvilken bil har du?',Object.entries(BIL));
+      else if(A.bil==='van') h=result('ind');
+      else if(!A.hvad) h=q('hvad','Hvad trænger din bil til?',[['ind','Kun indvendig rengøring'],['ud','Kun udvendig vask'],['hel','Både indvendig og udvendig vask']]);
+      else if(A.hvad!=='ind'&&!A.voks) h=q('voks','Vil du også have ekstra glans og beskyttelse?',[['ja','Ja, gerne voks og ekstra beskyttelse'],['nej','Nej, en grundig vask er nok'],['tvivl','Jeg er i tvivl']]);
+      else h=A.voks==='tvivl'?doubt():result(pkgOf());
+      findBox.innerHTML=(A.bil&&A.bil!=='van'&&!A.hvad?'<p class="find-s">'+BIL[A.bil]+' <button type="button" data-om="bil">Ret bil</button></p>':'')+h+(A.bil?'<button type="button" class="find-re" data-om="alt">Start forfra</button>':'');
+      if(focus){ const t=document.getElementById('find-q'); t.focus({preventScroll:true}); const r=findBox.parentElement.getBoundingClientRect(); if(r.top<70||t.getBoundingClientRect().bottom>innerHeight-90) scrollTo({top:r.top+scrollY-84,behavior:REDUCE?'auto':'smooth'}); }
+    };
+    function open(){ findBox.hidden=false; findBtn.hidden=true; findBtn.setAttribute('aria-expanded','true'); A=touched?{bil:size}:{}; findDraw(true); }
+    findBtn.addEventListener('click',open);
+    findBox.addEventListener('click',e=>{
+      const b=e.target.closest('button'); if(!b) return;
+      if(b.dataset.om) A={};
+      else { A[b.dataset.q]=b.dataset.a; if(b.dataset.q==='bil'){ size=b.dataset.a; changed(); } }
+      findDraw(true); update();
+    });
+    const auto=()=>{ if(location.hash==='#find'&&findBox.hidden) open(); };
+    addEventListener('hashchange',auto); setTimeout(auto,0);
+  })();
+
+  // ---------- Del denne vask ----------
+  document.querySelectorAll('.prog').forEach(card=>{
+    const b=document.createElement('button'), k=card.querySelector('[data-key]').dataset.key; b.type='button'; b.className='del'; b.textContent='Del denne vask'; b.setAttribute('aria-label','Del '+NAVN[k]);
+    card.append(b);
+    b.addEventListener('click',async()=>{
+      // Linket indeholder kun pakke og biltype, aldrig noget om kunden
+      const url=new URL('priser.html?pakke='+k+'&bil='+size+'#'+card.id,location.href).href;
+      if(navigator.share){ try{ await navigator.share({title:NAVN[k]+' hos Viktors Bilpleje',url}); return; }catch(e){ if(e.name==='AbortError') return; } }
+      const say=t=>{ b.textContent=t; clearTimeout(b._t); b._t=setTimeout(()=>{ b.textContent='Del denne vask'; },2500); };
+      try{ await navigator.clipboard.writeText(url); say('Linket er kopieret'); }
+      catch(e){ let i=card.querySelector('.del-url'); if(!i){ i=document.createElement('input'); i.className='del-url'; i.readOnly=true; i.setAttribute('aria-label','Link til '+NAVN[k]); b.after(i); } i.value=url; i.focus(); i.select(); }
+    });
+    if(k===inPkg) card.classList.add('is-shared');
+  });
+
+  const changed=()=>{ touched=true; try{ sessionStorage.setItem(KEY,JSON.stringify({size,first:firstBox.checked})); }catch(e){} update(); };
+  sizes.forEach(b=>b.addEventListener('click',()=>{ size=b.dataset.size; changed(); }));
+  firstBox.addEventListener('change',changed);
   update();
   }
 
   // Anmeldelser: tilføj godkendte anmeldelser her, de sødeste først (4 stjerner og under nederst).
-  // Eksempel: {stars:5, name:'Mette fra Helsinge', date:'2026-11-01', text:'Bilen har aldrig været så ren.'}
+  // Filen er offentlig, så skriv kun det forkortede navn her, aldrig hele navnet.
+  // Eksempel: {stars:5, name:'Met…, Helsinge', date:'2026-11-01', text:'Bilen har aldrig været så ren.'}
   const REVIEWS=[
-    {stars:5, name:'And**** H********* M*******', date:'2026-12-25', text:'Kæmpe anbefaling af Viktor – de var utroligt grundige, tog sig god tid, og både min og min kones bil har aldrig været så rene før. Det var alle pengene værd, og vi vil helt sikkert fortsætte med at bruge dem fremover!'},
-    {stars:5, name:'Birgitte Schmidt, Alsønderup', date:'2026-12-06', text:'Har lige fået ordnet bil. Vi er yderst tilfredse, vil gerne give 5 stjerner.'},
-    {stars:5, name:'Gitte, Hillerød', date:'2026-11-30', text:'Super tilfreds med Viktor og kollega. Rigtig god kundeservice, søde og tiltalende unge mennesker, som knokler. Bilen har ALDRIG været flottere indvendig. ...og bagagerummet, som ikke var tømt, (jeg troede, rengøringen kun gjaldt kabinen) blev tømt og rengjort. T A K. De får min varmeste anbefaling.'},
-    {stars:5, name:'Charlotte', date:'2026-12-01', text:'MEGET flot og grundig vask af min bil, både ude og indvendig - den har aldrig været så flot 🤩 vil helt sikkert anbefale Viktor til alle 🙏'},
-    {stars:5, name:'Mette, Gilleleje', date:'2026-12-01', text:'Sikke en forkælelse at få sin virkelig snavsese bil gjort så fint i stand! Det er absolut ikke sidste gang. Det er som af få en ny bil.  Jeg kan virkelig anbefale det.'},
-    {stars:5, name:'Helene', date:'2026-11-14', text:'10 stjerner herfra🤩 helt igennem fantastisk rengøring af vores bil, den ser ud som ny både indvendig og udvendig. Vil helt klart benytte os af Viktor igen!!'},
+    {stars:5, name:'And… H. M.', date:'2026-12-25', text:'Kæmpe anbefaling af Viktor – de var utroligt grundige, tog sig god tid, og både min og min kones bil har aldrig været så rene før. Det var alle pengene værd, og vi vil helt sikkert fortsætte med at bruge dem fremover!'},
+    {stars:5, name:'Bir… S., Alsønderup', date:'2026-12-06', text:'Har lige fået ordnet bil. Vi er yderst tilfredse, vil gerne give 5 stjerner.'},
+    {stars:5, name:'Git…, Hillerød', date:'2026-11-30', text:'Super tilfreds med Viktor og kollega. Rigtig god kundeservice, søde og tiltalende unge mennesker, som knokler. Bilen har ALDRIG været flottere indvendig. ...og bagagerummet, som ikke var tømt, (jeg troede, rengøringen kun gjaldt kabinen) blev tømt og rengjort. T A K. De får min varmeste anbefaling.'},
+    {stars:5, name:'Cha…', date:'2026-12-01', text:'MEGET flot og grundig vask af min bil, både ude og indvendig - den har aldrig været så flot 🤩 vil helt sikkert anbefale Viktor til alle 🙏'},
+    {stars:5, name:'Met…, Gilleleje', date:'2026-12-01', text:'Sikke en forkælelse at få sin virkelig snavsese bil gjort så fint i stand! Det er absolut ikke sidste gang. Det er som af få en ny bil.  Jeg kan virkelig anbefale det.'},
+    {stars:5, name:'Hel…', date:'2026-11-14', text:'10 stjerner herfra🤩 helt igennem fantastisk rengøring af vores bil, den ser ud som ny både indvendig og udvendig. Vil helt klart benytte os af Viktor igen!!'},
     {stars:5, name:'Nan', date:'2026-11-09', text:'Altså ⭐️ Top professionel og super tillidsfuld anbefaling fra os. Vi overlod en snavset bil til Victors bilpleje og kom hjem til et velduftende og håndpoleret pragteksemplar. 1000 tak!'},
-    {stars:5, name:'Maja, Esbønderup', date:'2026-11-15', text:'Jeg vil stærkt anbefale Viktors bilpleje!! Jeg har både fåret vasket privatbil og firmabil hos Viktor, og han er bare super dygtigt. Han har vasket for mig 2 gange, og kommer helt sikkert til det igen🤩'},
-    {stars:5, name:'Caroline, Alsønderup', date:'2026-11-07', text:'Få din bil ordnet af Viktor! De var så gode og vi er mere end tilfredse med resultatet! Det var intet problem at få ordnet en ekstra bil i samme omgang. En kæmpe anbefaling herfra!'},
-    {stars:5, name:'Ghi**, Helsinge', date:'2026-11-01', text:'Viktor fortjener helt sikkert en kæmpe anbefaling herfra. Aldrig har min bil været så fin og ren! Super service og god og nem kommunikation.'},
-    {stars:5, name:'Luna', date:'2026-11-15', text:'Fantastiske mennesker, min bil er så flot og lækker både inde og ude 🙂'},
-    {stars:5, name:'Laila', date:'2026-11-09', text:'Fik klargjort 2 biler og de blev virkelig flot, og super søde og venlige var de. Vil bestemt bruge dem igen'},
-    {stars:5, name:'Gus***', date:'2026-11-01', text:'Det var en rigtig grundig klargøring af min bil, det kan 100% anbefales herfra.'},
-    {stars:4, name:'Mette, Hornbæk', date:'2026-12-01', text:'Jeg var yderst tilfreds med vask af min bil både ud- og indvendigt.'}
+    {stars:5, name:'Maj…, Esbønderup', date:'2026-11-15', text:'Jeg vil stærkt anbefale Viktors bilpleje!! Jeg har både fåret vasket privatbil og firmabil hos Viktor, og han er bare super dygtigt. Han har vasket for mig 2 gange, og kommer helt sikkert til det igen🤩'},
+    {stars:5, name:'Car…, Alsønderup', date:'2026-11-07', text:'Få din bil ordnet af Viktor! De var så gode og vi er mere end tilfredse med resultatet! Det var intet problem at få ordnet en ekstra bil i samme omgang. En kæmpe anbefaling herfra!'},
+    {stars:5, name:'Ghi…, Helsinge', date:'2026-11-01', text:'Viktor fortjener helt sikkert en kæmpe anbefaling herfra. Aldrig har min bil været så fin og ren! Super service og god og nem kommunikation.'},
+    {stars:5, name:'Lun…', date:'2026-11-15', text:'Fantastiske mennesker, min bil er så flot og lækker både inde og ude 🙂'},
+    {stars:5, name:'Lai…', date:'2026-11-09', text:'Fik klargjort 2 biler og de blev virkelig flot, og super søde og venlige var de. Vil bestemt bruge dem igen'},
+    {stars:5, name:'Gus…', date:'2026-11-01', text:'Det var en rigtig grundig klargøring af min bil, det kan 100% anbefales herfra.'},
+    {stars:4, name:'Met…, Hornbæk', date:'2026-12-01', text:'Jeg var yderst tilfreds med vask af min bil både ud- og indvendigt.'}
   ];
   const starSvg=(n,size)=>Array.from({length:5},(_,i)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="currentColor" class="'+(i<n?'':'off')+'" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>').join('');
-  const maskName=n=>{const [who,...rest]=String(n).split(',');const m=who.trim().split(/\s+/).map((p,i)=>i===0?p.slice(0,3)+'*'.repeat(Math.max(0,p.length-3)):p[0]+'*'.repeat(Math.max(0,p.length-1))).join(' ');return rest.length?m+','+rest.join(','):m};
+  // Ekstra sikkerhed: skulle et helt navn være skrevet ovenfor, vises det alligevel kun forkortet
+  const maskName=n=>{const [who,...rest]=String(n).split(',');const m=who.trim().split(/\s+/).map((p,i)=>{const c=p.replace(/\*/g,''); return i?c[0]+'.':(p.length>3?c.slice(0,3)+'…':c);}).join(' ');return rest.length?m+','+rest.join(','):m};
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // De nyeste anmeldelser på forsiden
   (function(){
@@ -168,6 +271,17 @@
   })();
 
 
+  // Stor billedvisning: telefonens tilbageknap lukker billedet i stedet for at forlade siden
+  const lbHist=(function(){
+    let shut=null, y=0;
+    addEventListener('popstate',()=>{ if(!shut) return; const f=shut; shut=null; f(); if(Math.abs(scrollY-y)>2) scrollTo({top:y,behavior:'instant'}); });
+    // Tab bliver inde i visningen, så længe den er åben
+    addEventListener('keydown',e=>{ if(!shut||e.key!=='Tab') return;
+      const f=[...document.querySelectorAll('#lb button,#lb a[href],#lb input,#lb video')].filter(x=>x.offsetParent), a=document.activeElement, z=f[f.length-1];
+      if(e.shiftKey&&a===f[0]){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&a===z){ e.preventDefault(); f[0].focus(); } });
+    return { open(f){ shut=f; y=scrollY; history.pushState({vbLb:1},''); }, close(){ if(shut) history.back(); } };
+  })();
+
   // Før/efter-galleri
   (function(){
     if(!document.querySelector('.ba')) return;
@@ -237,15 +351,20 @@
       slot.replaceChildren(clone); initBA(clone,true); slideIn(clone,dir);
       document.getElementById('lb-title').textContent=card.querySelector('.ba-cap b').textContent;
       document.getElementById('lb-sub').textContent=card.querySelector('.ba-cap span').textContent;
+      setGo(card);
       if(nav){ nav.hidden=cards.length<2; count.textContent=(idx+1)+' / '+cards.length; }
       // hent naboerne i forvejen, så bladring føles øjeblikkelig
       [idx+1,idx-1].forEach(j=>{const c=cards[(j+cards.length)%cards.length]; c.querySelectorAll('.ba img').forEach(im=>{const p=new Image(); p.sizes=BIG; p.srcset=im.srcset; p.src=im.src;});});
     }
-    function step(d){ if(mode==='ph') showPh(pi+d); else showCard(idx+d); }
+    // Knap til samme slags vask. Den faktiske pakke kendes ikke altid, så den fører til typen af vask.
+    const go=document.createElement('a'); go.className='btn btn-signal lb-go'; go.textContent='Få samme behandling'; go.hidden=true;
+    if(document.getElementById('galleri')) lb.querySelector('.lb-inner').append(go);
+    function setGo(card){ const c=(card.dataset.cat||'').split(' '); go.hidden=false; go.href=c.includes('dyrehaar')?'hundehaar.html':'priser.html#'+(c.includes('indvendig')?'indvendig':'udvendig'); }
+    function step(d){ if(lb.dataset.pics) return; if(mode==='ph') showPh(pi+d); else showCard(idx+d); }
     function openLB(card,btn){
       last=btn; mode='ba'; cards=allCards.filter(shown); idx=-1;
       showCard(cards.indexOf(card));
-      lb.hidden=false; document.body.classList.add('lb-lock');
+      lb.hidden=false; document.body.classList.add('lb-lock'); lbHist.open(closeLB);
       requestAnimationFrame(()=>lb.classList.add('open'));
       document.getElementById('lb-close').focus({preventScroll:true});
     }
@@ -261,7 +380,7 @@
     function closeLB(){
       lb.classList.remove('open'); document.body.classList.remove('lb-lock');
       setTimeout(()=>{lb.hidden=true; slot.replaceChildren();},220);
-      if(last) last.focus({preventScroll:true});
+      if(last) last.focus({preventScroll:true}); last=null;
     }
     document.querySelectorAll('.ba-card').forEach(card=>{
       const btn=card.querySelector('.ba-open');
@@ -273,6 +392,10 @@
       box.addEventListener('click',e=>{ if(!moved && e.target.tagName!=='BUTTON') openLB(card,btn); });
     });
     // Videoer hentes og spiller først, når de er på skærmen (sparer data på telefonen), og pauser igen bagefter
+    // Stillbilledet til en video hentes først, når man nærmer sig den, så de øverste billeder kommer hurtigst frem
+    const poster=v=>{ if(v.dataset.poster){ v.poster=v.dataset.poster; delete v.dataset.poster; } };
+    const pv=[...document.querySelectorAll('video[data-poster]')];
+    if('IntersectionObserver' in window){ const pio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ poster(e.target); pio.unobserve(e.target); } }),{rootMargin:'1200px 0px'}); pv.forEach(v=>pio.observe(v)); } else pv.forEach(poster);
     const vids=[...document.querySelectorAll('.g-ph video[data-autoplay]')];
     if(!reduce && 'IntersectionObserver' in window){
       const vio=new IntersectionObserver(es=>es.forEach(e=>{
@@ -300,18 +423,18 @@
     allPhs.forEach(fig=>{
       const btn=fig.querySelector('button');
       btn.addEventListener('click',()=>{
-        last=btn; mode='ph'; phs=allPhs.filter(shown); pi=-1;
-        showPh(phs.indexOf(fig));
+        last=btn; mode='ph'; phs=allPhs.filter(shown); pi=-1; go.hidden=true;
+        showPh(phs.indexOf(fig)); lbHist.open(closeLB);
         lb.hidden=false; document.body.classList.add('lb-lock');
         requestAnimationFrame(()=>lb.classList.add('open'));
         document.getElementById('lb-close').focus({preventScroll:true});
       });
     });
-    document.getElementById('lb-close').addEventListener('click',closeLB);
-    lb.addEventListener('click',e=>{ if(e.target===lb) closeLB(); });
+    document.getElementById('lb-close').addEventListener('click',lbHist.close);
+    lb.addEventListener('click',e=>{ if(e.target===lb) lbHist.close(); });
     document.addEventListener('keydown',e=>{
       if(lb.hidden) return;
-      if(e.key==='Escape') closeLB();
+      if(e.key==='Escape') lbHist.close();
       // piletaster bladrer – undtagen når skyderen har fokus (så flytter de stregen)
       else if(nav && !nav.hidden && (e.key==='ArrowRight'||e.key==='ArrowLeft') && !(e.target.matches&&e.target.matches('input[type=range]'))){
         e.preventDefault(); step(e.key==='ArrowRight'?1:-1);
@@ -347,7 +470,7 @@
       const u=new URL(location.href); if(f==='alle') u.searchParams.delete('vis'); else u.searchParams.set('vis',f); history.replaceState(null,'',u);
     }
     bar.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) apply(b.dataset.f,true); });
-    const start=new URL(location.href).searchParams.get('vis');
+    const start=({'foer-efter':'alle'})[new URL(location.href).searchParams.get('vis')]||new URL(location.href).searchParams.get('vis'); // gamle links med ?vis=foer-efter virker stadig
     if(start && bar.querySelector(`[data-f="${start}"]`)) apply(start,false);
   })();
 
@@ -378,38 +501,40 @@
     function show(k,dir){
       i=(k+figs.length)%figs.length;
       const f=figs[i], img=f.querySelector('img').cloneNode(true);
-      img.className='lb-img'; img.loading='eager'; img.removeAttribute('width'); img.removeAttribute('height');
+      img.className='lb-img'; img.loading='eager'; img.sizes='100vw'; img.removeAttribute('width'); img.removeAttribute('height');
       slot.replaceChildren(img); slideIn(img,dir);
       document.getElementById('lb-title').textContent=f.querySelector('figcaption').textContent;
       document.getElementById('lb-sub').textContent='Eksempel på en ekstra beskidt bil';
       nav.hidden=figs.length<2; count.textContent=(i+1)+' / '+figs.length;
     }
+    // før/efter-billederne bruger samme visning; kun den, der åbnede den, må bladre
+    const step=d=>{ if(lb.dataset.pics) show(i+d,d); };
     function open(k,btn){
-      last=btn; show(k);
+      last=btn; lb.dataset.pics='1'; show(k); lbHist.open(close);
       lb.hidden=false; document.body.classList.add('lb-lock');
       requestAnimationFrame(()=>lb.classList.add('open'));
       document.getElementById('lb-close').focus({preventScroll:true});
     }
     function close(){
       lb.classList.remove('open'); document.body.classList.remove('lb-lock');
-      setTimeout(()=>{lb.hidden=true; slot.replaceChildren();},220);
-      if(last) last.focus({preventScroll:true});
+      setTimeout(()=>{lb.hidden=true; slot.replaceChildren(); delete lb.dataset.pics;},220);
+      if(last) last.focus({preventScroll:true}); last=null;
     }
     figs.forEach((f,k)=>{const b=f.querySelector('.dirty-open'); if(b) b.addEventListener('click',()=>open(k,b));});
-    document.getElementById('lb-prev').addEventListener('click',()=>show(i-1,-1));
-    document.getElementById('lb-next').addEventListener('click',()=>show(i+1,1));
+    document.getElementById('lb-prev').addEventListener('click',()=>step(-1));
+    document.getElementById('lb-next').addEventListener('click',()=>step(1));
     document.getElementById('lb-close').addEventListener('click',close);
     lb.addEventListener('click',e=>{ if(e.target===lb) close(); });
     document.addEventListener('keydown',e=>{
       if(lb.hidden) return;
       if(e.key==='Escape') close();
-      else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); show(i+(e.key==='ArrowRight'?1:-1),e.key==='ArrowRight'?1:-1); }
+      else if(lb.dataset.pics&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){ e.preventDefault(); step(e.key==='ArrowRight'?1:-1); }
     });
     // stryg til siden for at bladre
     let tx=null, ty=0;
     lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX; ty=e.touches[0].clientY;},{passive:true});
     lb.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
-      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) show(i+(dx<0?1:-1),dx<0?1:-1); },{passive:true});
+      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) step(dx<0?1:-1); },{passive:true});
   })();
 
   // Fast knapbjælke på telefonen: gemmes væk, når bestillingen er på skærmen (den har sin egen bund med pris og knapper)
@@ -428,16 +553,19 @@
     const BOUNDS=[[55.8791,11.9644],[56.1295,12.512]];
     // Vektorkort (MapLibre + OpenFreeMap, mørk stil): skarpt på alle skærme, gratis og uden nøgle
     let started=false;
+    // Kan kortet ikke hentes, vises området som tekst i stedet for et tomt felt
+    function mapFail(){ if(el.classList.contains('mp-fail')) return; el.className='mp-map mp-fail'; el.removeAttribute('role'); el.removeAttribute('aria-label');
+      el.innerHTML='<p><b>Kortet kan ikke vises lige nu.</b> Jeg holder til i Blistrup og kører fra Frederiksværk i vest til Hornbæk i øst og ned til Hillerød og Fredensborg.</p><p><a href="https://www.google.com/maps/search/?api=1&query=Blistrup+3230" target="_blank" rel="noopener">Se Blistrup på Google Maps</a>, eller <a href="sms:+4561302294">spørg mig på SMS</a>, om jeg kører ud til dig.</p>'; }
     function start(){
       if(started) return; started=true;
       let n=0; const ready=()=>{ if(++n===2) init(); };
-      const fail=()=>{ const l=el.querySelector('.mp-loading'); if(l) l.textContent='Kortet kunne ikke indlæses. Viktor kører fra Frederiksværk til Hornbæk og ned til Hillerød.'; };
+const fail=()=>mapFail();
       const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'; css.onload=ready; css.onerror=ready; document.head.appendChild(css);
       const js=document.createElement('script'); js.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'; js.onload=ready; js.onerror=fail;
       document.head.appendChild(js);
     }
     function init(){
-      if(!window.maplibregl){ const l=el.querySelector('.mp-loading'); if(l) l.textContent='Kortet kunne ikke indlæses. Viktor kører fra Frederiksværk til Hornbæk og ned til Hillerød.'; return; }
+if(!window.maplibregl){ mapFail(); return; }
       el.innerHTML=''; el.classList.add('live','gl');
       const ring=ZONE[0][0].map(([la,lo])=>[lo,la]);
       const bounds=[[BOUNDS[0][1],BOUNDS[0][0]],[BOUNDS[1][1],BOUNDS[1][0]]];
@@ -447,7 +575,8 @@
         attributionControl:{compact:true}, minZoom:8, maxZoom:15, fadeDuration:0});
       map.touchZoomRotate.disableRotation();
       map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
-      map.on('load',()=>{
+      let ok=false; setTimeout(()=>{ if(!ok) mapFail(); },12000);
+      map.on('load',()=>{ ok=true;
         const layers=map.getStyle().layers;
         // danske navne, lidt lysere tekst og vand med et strejf af blå, så kysten kan ses
         layers.forEach(l=>{ if(l.type==='symbol'&&l.layout&&l.layout['text-field']){ map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:da'],['get','name']]); map.setPaintProperty(l.id,'text-color','#B9C6CC'); map.setPaintProperty(l.id,'text-halo-color','#0B0F12'); } });
@@ -468,7 +597,7 @@
       const pin=document.createElement('div'); pin.className='mp-pin'; pin.style.cssText='width:18px;height:18px';
       pin.innerHTML='<span class="mp-ring"></span><span class="mp-dot"></span><span class="mp-lbl">Blistrup</span>';
       new maplibregl.Marker({element:pin}).setLngLat([HOME[1],HOME[0]]).addTo(map);
-      addEventListener('resize',()=>map.fitBounds(bounds,{padding:14,animate:false}));
+      addEventListener('resize',()=>ok&&map.fitBounds(bounds,{padding:14,animate:false}));
     }
     if('IntersectionObserver' in window){
       const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); start(); } },{rootMargin:'300px'});
@@ -507,13 +636,6 @@
   });
 
 })();
-
-// Pakkeknapper → bookingsiden med pakke og biltype valgt
-document.querySelectorAll('a[data-pkg][href^="book.html"]').forEach(a=>a.addEventListener('click',()=>{
-  const p=document.querySelector('.sizes button[aria-pressed="true"]');
-  const u=new URL(a.getAttribute('href'),location.href); if(p&&p.dataset.size) u.searchParams.set('bil',p.dataset.size); const f=document.getElementById('first'); if(f&&f.checked) u.searchParams.set('foerste','1'); else u.searchParams.delete('foerste');
-  a.href=u.pathname.split('/').pop()+u.search;
-}));
 
 // Bevægelse fra videoerne: Lenis (blød scroll på computer) + GSAP (ord-for-ord overskrift, priser der hopper op, magnetiske knapper).
 // Hentes efter siden er vist, så intet venter på det. Slås fra ved "reducer bevægelse".
