@@ -1499,3 +1499,42 @@ footer .foot-col ul{gap:0}
 .mp-fail p{margin:0}
 .mp-fail a{color:var(--ink); text-underline-offset:4px}
 .find:has(#find-box:not([hidden])) .find-in p{display:none}
+@media (min-width:1101px){.top .wrap{max-width:1400px}.topnav{overflow:visible}.topnav a{font-size:1rem; padding-inline:.7rem}}
+@media (min-width:1101px) and (max-width:1340px){.top-tel{display:none}.topnav a{padding-inline:.55rem}}
+.pk-grid.pk-3>.pk{grid-column:auto}
+@media (min-width:901px){.pk-grid.pk-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.pk-grid.pk-3{grid-template-columns:minmax(0,1fr)}}
+/* sidefoden fylder det halve på mobil */
+@media (max-width:520px){
+  footer .wrap.foot{grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem 1rem}
+  .foot-brand,.foot-col:nth-child(4),.foot-col:nth-child(5){grid-column:1/-1}
+  .foot-towns{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1rem}
+}
+/* forstørret tekst i telefonen: intet må ryge ud over kanten */
+@media (max-width:760px){
+  main .wrap,main .wrap>*,main .wrap>*>*,.prog>*,.pk>*,.lc-rows>*,.drawer-list>*,.drawer-list a>*{min-width:0}
+  main .wrap{max-width:100%}
+  main h1,main h2,main h3,main p,main li,main dd,main b{overflow-wrap:break-word}
+  .hero-rating,.tag{max-width:100%; flex-wrap:wrap}
+}
+@media (max-width:17em){ /* kun når teksten er forstørret kraftigt */
+  .pk-rows a,.lc-rows>div,.prog-head,.prog-top,.prog .price{display:flex; flex-wrap:wrap}
+  main li,main li>span{min-width:0; overflow-wrap:anywhere}
+  .tag{white-space:normal; margin-left:0}
+  .hero-price b,.pk-rows .mono{white-space:nowrap}
+  .fee-chips a,.g-filter button{white-space:normal}
+  .mbar a svg{display:none}
+  .km-row{flex-wrap:wrap}
+  .cmpt-tabs{display:grid; border-radius:24px}
+  .g-block>*,.g-block .wrap>*{min-width:0; max-width:100%}
+  .prog h3,main h2{font-size:1.25rem; hyphens:auto; overflow-wrap:anywhere}
+  .size-rules a{white-space:normal}
+  .fv-table{table-layout:fixed; width:100%; max-width:100%; font-size:.72rem}
+  .fv-table th,.fv-table td{white-space:normal; overflow-wrap:anywhere; padding-inline:.15rem}
+  .dirty>*,.dirty>*>*,.fast>*,.fast>*>*{min-width:0; max-width:100%}
+  main p,main h3,main h3 span{overflow-wrap:anywhere}
+}
+@media (min-width:901px){.programs{align-items:stretch} .prog-top{min-height:1.9rem}}
+@media (max-width:700px){.fv-stack td{gap:.3rem}.fv-stack td::before{margin-right:auto}}
+@media (min-width:761px) and (max-width:1100px) and (max-height:500px){.topnav{display:none}} /* liggende telefon: menuknappen er nok */
+@media (max-width:420px){.lc-links a{white-space:nowrap; font-size:.92rem; padding-inline:.6rem; justify-content:center}}

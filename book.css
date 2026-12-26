@@ -364,3 +364,10 @@ html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
 .bk-pk .saves{display:block; font-size:.97rem}
 .bk-page .ask-s .ask-t{color:var(--muted)}
 .bk-page .ask-s .ask-t b{color:var(--ink)}
+@media (max-width:17em){ /* kraftigt forstørret tekst */
+  .bk-foot{grid-template-columns:minmax(0,1fr); position:sticky}
+  .bk-foot>*{min-width:0; grid-column:1!important; grid-row:auto!important}
+  .bk-calc{display:none}
+  .bk-next{width:100%; justify-content:center}
+  .bk-pk-top{flex-wrap:wrap}
+}

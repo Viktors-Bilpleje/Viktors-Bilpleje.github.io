@@ -16,7 +16,8 @@ const pages=fs.readdirSync(R).filter(f=>f.endsWith('.html'));
     ok(!/noindex/i.test(html),p+': ingen noindex');
     for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){ try{ JSON.parse(m[1]); }catch(e){ ok(false,p+': JSON-LD parser ikke'); } }
     // menu
-    ok(/href="fast-vask.html"( aria-current="page")?>Fast vask<\/a>/.test(html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0]),p+': Fast vask i hovedmenu');
+const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^>]*>([^<]*)</g)].map(m=>m[1]); ok(tn.join('|')==='Forside|Priser og pakker|Før og efter|Anmeldelser|Hvorfor håndvask?',p+': hovedmenuen har de fem punkter');
+    const dn=[...html.match(/<ul class="drawer-list">[\s\S]*?<\/ul>/)[0].matchAll(/<b>([^<]*)</g)].map(m=>m[1]); ok(dn.length===8&&dn[4]==='Fast vask'&&dn[6]==='Ofte stillede spørgsmål'&&dn[7]==='Kontakt',p+': mobilmenuen har otte punkter og Book en tid');
     ok(/drawer-list[\s\S]*fast-vask\.html[\s\S]*<\/ul>/.test(html),p+': Fast vask i mobilmenu');
     ok(/<footer[\s\S]*fast-vask\.html[\s\S]*<\/footer>/.test(html),p+': Fast vask i sidefod');
     ok(!/admin|login|kunderegister|regnskabsapp|gavekort|omsætning|statistik/i.test(html.replace(/<script[\s\S]*?<\/script>/g,'')),p+': ingen admin/regnskab/gavekort');

@@ -1,6 +1,6 @@
-// Layout på 10 skærmbredder: ingen vandret rulning, afklippet tekst, for små knapper eller for lille tekst.
+// Layout på 13 skærmbredder: ingen vandret rulning, afklippet tekst, for små knapper eller for lille tekst.
 const {chromium}=require('playwright'); const fs=require('fs'); const B='http://localhost:8765/';
-const W=[320,360,375,390,393,414,430,768,1024,1440];
+const W=[320,360,375,390,393,414,430,768,1024,1110,1200,1350,1440];
 const pages=[...fs.readdirSync('.').filter(f=>f.endsWith('.html')),'book.html?pakke=voks&bil=big'];
 (async()=>{
   const br=await chromium.launch(); const q=[...pages]; let fails=0; const out=[];
@@ -8,6 +8,7 @@ const pages=[...fs.readdirSync('.').filter(f=>f.endsWith('.html')),'book.html?pa
     const ctx=await br.newContext({viewport:{width:390,height:740},reducedMotion:'reduce'}); await ctx.route(/^(?!http:\/\/localhost)/,r=>r.abort()); const pg=await ctx.newPage(); await pg.goto(B+p);
     for(const w of W){ await pg.setViewportSize({width:w,height:w<800?740:900}); await pg.waitForTimeout(60);
       const r=await pg.evaluate(w=>{ const o=[]; const vis=e=>e.checkVisibility({visibilityProperty:true,opacityProperty:true})&&!e.closest('[inert],.sr,.mp-map'); const t=e=>(e.className&&e.className.baseVal===undefined?e.tagName+'.'+e.className:e.tagName)+' "'+(e.textContent||'').trim().slice(0,30)+'"';
+        const hd=[...document.querySelectorAll('.top .logo,.topnav a,.top-tel,.top .btn,.burger')].filter(vis).map(e=>[t(e),e.getBoundingClientRect()]); if(w>760) for(let i=0;i<hd.length;i++) for(let j=i+1;j<hd.length;j++){ const a=hd[i][1],b=hd[j][1]; if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1) o.push('menu overlapper: '+hd[i][0]+' / '+hd[j][0]); }
         if(document.documentElement.scrollWidth>w) o.push('vandret rulning '+document.documentElement.scrollWidth);
         for(const e of document.querySelectorAll('h1,h2,h3,p,a,button,li,td,th,label,summary,b')){ if(!vis(e)) continue; const b=e.getBoundingClientRect(); if(!b.width) continue;
           if((b.right>w+1||b.left<-1)&&!e.closest('.hr-list,.g-filter,.topnav')) o.push('uden for skærmen: '+t(e));
