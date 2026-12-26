@@ -43,6 +43,7 @@
   VB.fastPrice=price=>Math.round(price*(100-VB.FAST.pct)/100);
   // Minimum tre vaske: første til normalpris + to med rabat
   VB.fastMin=price=>price+(VB.FAST.minWashes-1)*VB.fastPrice(price);
+  VB.fastDiff=price=>price-VB.fastPrice(price);
   VB.fastSave=price=>VB.FAST.minWashes*price-VB.fastMin(price);
 
   // ---------- datoer ----------
@@ -66,6 +67,7 @@
     // Tekst der først skal vises efter en dato: data-from="2027-02-01"
     document.querySelectorAll('[data-from]').forEach(el=>{ el.hidden=today<el.dataset.from; });
     // Priser i teksten: data-vb="car.voks" (grundpris), data-vb="fast.car.voks" (fra anden vask),
+    // data-vb="diff.car.voks" (besparelse pr. vask fra anden vask),
     // data-vb="min.car.voks" (minimum tre vaske), data-vb="save.car.voks" (besparelse efter tre vaske), data-vb="minprice" (laveste pris)
     document.querySelectorAll('[data-vb]').forEach(el=>{
       const p=el.dataset.vb.split('.'); let v;
@@ -75,7 +77,7 @@
       else if(p[0]==='welcome') v=VB.WELCOME.pct;
       else if(p[0]==='fee') v=VB.FEES[p[1]];
       else {
-        const fn={fast:VB.fastPrice,min:VB.fastMin,save:VB.fastSave}[p[0]];
+        const fn={fast:VB.fastPrice,diff:VB.fastDiff,min:VB.fastMin,save:VB.fastSave}[p[0]];
         const base=fn?(VB.PRICES[p[1]]||{})[p[2]]:(VB.PRICES[p[0]]||{})[p[1]];
         if(base!==undefined) v=fn?fn(base):base;
       }

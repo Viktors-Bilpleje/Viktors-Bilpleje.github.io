@@ -1375,3 +1375,127 @@ footer .foot-col ul{gap:0}
 @media (max-width:360px){.hero-rating{font-size:.92rem; gap:.4rem; padding-inline:.7rem}}
 @media (max-width:760px) and (max-height:620px){.hero-img{aspect-ratio:16/6}section.hero .wrap{margin-top:-3.6rem; gap:.6rem}.hero .lead{font-size:1rem}}
 .r-form input:focus-visible,.r-form textarea:focus-visible,.star-btns input:focus-visible+svg{outline:3px solid var(--signal); outline-offset:2px}
+
+/* ===== Fase 2, december 2026: menu, pakkevælger, sammenligning, billedvisning og ydelsessider ===== */
+/* menuen åbner i samme side som knappen, og de ni punkter kan være på en lille telefon */
+.drawer{left:auto; right:0; transform:translateX(100%); gap:.9rem; padding-right:max(1.25rem,env(safe-area-inset-right,0px)); overscroll-behavior:contain}
+.drawer.open{box-shadow:-12px 0 40px -12px #00000080}
+.drawer-list{gap:.1rem}
+.drawer-list a{min-height:48px; padding:.3rem .6rem; gap:.75rem}
+.drawer-list b{font-size:1.08rem; font-weight:600}
+.d-ico{width:36px; height:36px}
+.drawer-foot{gap:.5rem; padding-top:.9rem}
+.drawer-foot .btn{color:var(--on-signal); font-size:1.05rem; justify-content:center}
+.drawer-foot .drawer-tel{display:flex; align-items:center; justify-content:center; min-height:44px; font-size:1.1rem; font-weight:600}
+@media (min-width:761px) and (max-width:1100px){.topnav a{font-size:.95rem}}
+@media (min-width:1101px) and (max-width:1320px){.topnav a{font-size:.95rem; padding-inline:.5rem}.logo-name{font-size:1rem}}
+.mbar a:active{background:#FFFFFF2B}
+.mbar .mbar-book:active{background:#E5B92E}
+@media (min-width:861px){footer .wrap.foot{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)); gap:1.6rem}}
+/* find den rigtige vask */
+.find{margin:0 0 1rem; padding:1.1rem 1.2rem; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); scroll-margin-top:84px}
+.find-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.9rem 1.5rem}
+.find-in>div{flex:1 1 20rem}
+.find-in h2{margin:0; font-size:1.25rem; font-weight:600; letter-spacing:-.02em}
+.find-in p{margin:.25rem 0 0; color:var(--muted)}
+#find-box:not([hidden]){margin-top:1.1rem; padding-top:1.1rem; border-top:1px solid var(--line); display:grid; gap:.8rem; justify-items:start}
+#find-box p{margin:0}
+#find-box a:not(.btn){color:var(--ink); text-underline-offset:4px}
+#find-q{margin:0; font-size:1.35rem; font-weight:600; letter-spacing:-.02em}
+#find-q:focus{outline:none}
+.find-opts{display:grid; gap:.6rem; width:100%; grid-template-columns:repeat(3,minmax(0,1fr))}
+.find-opts button{min-height:56px; padding:.7rem 1rem; border-radius:14px; border:1.5px solid #FFFFFF33; background:#FFFFFF0A; color:var(--ink); font:600 1.02rem/1.3 var(--font-body); cursor:pointer; text-align:left}
+.find-opts button:active{transform:scale(.98)}
+@media (hover:hover){.find-opts button:hover{border-color:var(--signal)}}
+.find-s{color:var(--muted)}
+.find-re,.find-s button{min-height:44px; padding:0; border:0; background:none; color:var(--ink); font:500 1rem/1.2 var(--font-body); text-decoration:underline; text-underline-offset:4px; cursor:pointer}
+.find-s button{margin-left:.5rem}
+.find-res{display:grid; gap:.6rem; width:100%}
+.find-p{font-size:1.7rem; font-weight:700; line-height:1.2}
+.find-p s{font-size:1rem; font-weight:500; color:var(--muted)}
+.find-d{color:var(--muted)}
+.find-res ul{list-style:none; margin:.2rem 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem 1.4rem}
+.find-res li{padding-left:1.3rem; position:relative}
+.find-res li::before{content:""; position:absolute; left:.1rem; top:.42em; width:.62rem; height:.32rem; border:solid var(--signal); border-width:0 0 2.5px 2.5px; transform:rotate(-45deg)}
+.find-t a{display:inline-block; line-height:44px; margin-right:.9rem}
+.find-t b{margin-right:.6rem}
+.find-b{display:flex; flex-wrap:wrap; gap:.7rem}
+.find-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; width:100%}
+.find-two>div{display:grid; gap:.35rem; align-content:start; padding:1rem; border-radius:16px; border:1px solid #FFFFFF26}
+.find-two .btn{margin-top:.4rem; justify-content:center; padding-inline:.6rem}
+@media (max-width:700px){.find-opts,.find-res ul{grid-template-columns:minmax(0,1fr)}.find-in .btn,.find-b .btn{width:100%; justify-content:center}}
+@media (max-width:460px){.find-two{grid-template-columns:minmax(0,1fr)}}
+/* besparelse, deling og sammenligning */
+.saves{margin:0; color:var(--signal); font-weight:600; font-size:1rem}
+.saves[hidden]{display:none}
+.del{justify-self:center; min-height:44px; padding:0 .8rem; border:0; background:none; color:var(--muted); font:500 .97rem/1.2 var(--font-body); text-decoration:underline; text-underline-offset:4px; cursor:pointer}
+.del:hover{color:var(--ink)}
+.del-url{width:100%; min-height:44px; padding:0 .8rem; border-radius:10px; border:1px solid #FFFFFF33; background:var(--bg); color:var(--ink); font:400 16px/1.2 var(--font-body)}
+.prog.is-shared{outline:2px solid var(--signal); outline-offset:3px}
+.cmpt-tabs{display:inline-flex; gap:.25rem; padding:.25rem; margin:0 0 .9rem; border-radius:999px; background:var(--surface); border:1px solid var(--line)}
+.cmpt-tabs button{min-height:44px; padding:0 1.1rem; border:0; border-radius:999px; background:none; color:var(--ink); font:600 1rem/1 var(--font-body); cursor:pointer}
+.cmpt-tabs button[aria-pressed="true"]{background:var(--ink); color:#0C1820}
+.cmpt-t s{display:block; font-weight:500; color:var(--muted); font-size:.92rem}
+.cmpt-t [hidden]{display:none}
+/* send billeder og få en vurdering */
+.ask{scroll-margin-top:84px}
+.ask-t{flex:1 1 20rem}
+.ask h2{margin:0; font-size:1.35rem; font-weight:600; letter-spacing:-.02em}
+.ask-t p{margin:.3rem 0 0; color:var(--muted)}
+.ask-b{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.2rem}
+.ask-m{display:inline-flex; align-items:center; min-height:44px; color:var(--ink); text-underline-offset:4px}
+.ask .ask-n{flex:1 1 100%; color:var(--muted); font-size:.95rem}
+.ask-s{margin-top:1rem; padding:1rem 1.1rem}
+@media (max-width:560px){.ask-b{width:100%; justify-content:center}}
+/* forsidens tre indgange */
+.pk-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pk-rows{display:grid; margin-top:auto; border-top:1px solid var(--line)}
+.pk-rows a{display:flex; align-items:center; justify-content:space-between; gap:.8rem; min-height:60px; padding:.55rem 0; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none}
+.pk-rows a:last-child{border-bottom:0}
+.pk-rows b{display:block; font-weight:600; text-decoration:underline; text-decoration-color:#FFFFFF55; text-underline-offset:4px}
+.pk-rows a:hover b{text-decoration-color:var(--signal)}
+.pk-rows small{display:block; color:var(--muted); font-size:.93rem; line-height:1.35}
+.pk-rows .mono{flex:none; color:var(--signal); font-weight:700; font-size:1.1rem; white-space:nowrap}
+.pk-end{display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.6rem; margin-top:1.3rem}
+@media (max-width:900px){.pk-3{grid-template-columns:minmax(0,1fr)}.pk-3 .pk-img{display:none}}
+@media (max-width:560px){.pk-end .btn{width:100%; justify-content:center}}
+/* galleri og stor visning */
+.ba-go{display:inline-flex; align-items:center; min-height:44px; color:var(--signal); font-weight:600; text-underline-offset:4px}
+.lb .ba,.lb .lb-img{max-height:calc(100dvh - 270px)}
+.lb .ba{width:min(100%,calc((100dvh - 270px) * 4 / 3))}
+.lb-go{justify-self:center}
+.lb-go[hidden]{display:none}
+@media (max-height:520px) and (orientation:landscape){
+  .lb-inner{gap:.3rem}
+  .lb-go{display:none}
+  .lb .ba,.lb .lb-img,.lb .g-pair{max-height:calc(100dvh - 90px)}
+  .lb .ba{width:min(calc(100% - 140px),calc((100dvh - 90px) * 4 / 3))}
+  .lb-nav{position:absolute; inset:auto 12px 40%; justify-content:space-between; pointer-events:none}
+  .lb-arrow{pointer-events:auto}
+  .lb-count{display:none}
+}
+/* sådan vasker jeg */
+.why-steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem 1.2rem; counter-reset:ws}
+.why-steps li{counter-increment:ws; display:grid; gap:.3rem; align-content:start}
+.why-steps figure{margin:0 0 .5rem}
+.why-steps img{display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r)}
+.why-steps b{font-size:1.12rem}
+.why-steps b::before{content:counter(ws) ". "}
+.why-steps span{color:var(--muted)}
+.why-vid{margin:2rem 0 0}
+.why-vid video{display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:var(--r); background:#000}
+.why-vid figcaption{margin-top:.6rem; color:var(--muted)}
+.why-vid a{color:var(--ink); text-underline-offset:4px}
+@media (min-width:900px){.why-vid{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1.6rem; align-items:center}}
+@media (max-width:820px){.why-steps{grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem .9rem}.why-steps b{font-size:1.04rem}}
+/* ydelsessider */
+.yd-no{margin:0; padding-left:1.2rem; display:grid; gap:.45rem; color:var(--muted)}
+.yd-no a,.lc-card p a,.fq p a{color:var(--ink); text-underline-offset:4px}
+.yd-ba{grid-template-columns:repeat(2,minmax(0,1fr))}
+.yd-more{margin:1rem 0 0}
+@media (max-width:700px){.yd-ba{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.g-cta-b{width:100%}}
+.mp-map.mp-fail{aspect-ratio:auto; display:grid; gap:.7rem; padding:1.1rem 1.2rem; height:auto; min-height:0}
+.mp-fail p{margin:0}
+.mp-fail a{color:var(--ink); text-underline-offset:4px}
+.find:has(#find-box:not([hidden])) .find-in p{display:none}

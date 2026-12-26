@@ -358,3 +358,9 @@
 @media (max-width:360px){.bk-prog button{font-size:.74rem}.bk-prog{gap:.15rem}}
 .bk-part{padding-block:0}
 .bk-part+.bk-part{padding-top:2rem}
+/* fase 2: plads under indholdet svarer altid til bundlinjens rigtige højde */
+.bk-wrap{padding-bottom:calc(var(--foot,7rem) + 2rem)}
+html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
+.bk-pk .saves{display:block; font-size:.97rem}
+.bk-page .ask-s .ask-t{color:var(--muted)}
+.bk-page .ask-s .ask-t b{color:var(--ink)}
