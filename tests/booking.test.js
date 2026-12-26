@@ -45,11 +45,11 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
   await next(pg);
   await pg.fill('#f-street','Testvej 1'); await pg.fill('#f-zip','3400'); await pg.fill('#f-city','Hillerød'); await pg.fill('#f-km','23');
   ok(/\+50 kr/.test(await pg.textContent('#bk-km')),'23 km giver +50 kr. ('+await pg.textContent('#bk-km')+')');
-  await pg.fill('#f-name','Test Testesen'); await pg.fill('#f-note','Bilen står i carporten'); await next(pg);
+  await pg.fill('#f-name','Test Testesen'); await pg.fill('#f-note','Bilen står i carporten'); await pg.selectOption('#f-src','Facebook'); await next(pg);
   // 600+250+600=1450 +450 dirty +50 drive = 1950
   ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='1.950 kr.','flere biler total 1.950 kr. ('+await pg.textContent('#bk-total')+')');
   let sms=await smsText(pg);
-  for(const s of ['Antal biler: 3','Premiumvask, Personbil','Standard Udvendig, Personbil','Standardvask, Stor bil','VW Golf','Bilen er ekstra beskidt (+450 kr.)','Køreafstand fra Blistrup: ca. 23 km, kørselstillæg +50 kr.','Forventet pris: 1.950 kr.','Dato: Søndag d. 10. januar, formiddag','Adresse: Testvej 1, 3400 Hillerød','Betaling: Kontant','Besked: Bilen står i carporten','Venlig hilsen\nTest Testesen'])
+  for(const s of ['Antal biler: 3','Premiumvask, Personbil','Standard Udvendig, Personbil','Standardvask, Stor bil','VW Golf','Bilen er ekstra beskidt (+450 kr.)','Køreafstand fra Blistrup: ca. 23 km, kørselstillæg +50 kr.','Forventet pris: 1.950 kr.','Dato: Søndag d. 10. januar, formiddag','Adresse: Testvej 1, 3400 Hillerød','Betaling: Kontant','Besked: Bilen står i carporten','Hørt om dig: Facebook','Venlig hilsen\nTest Testesen'])
     ok(sms.includes(s),'SMS indeholder "'+s.replace('\n',' / ')+'"');
   ok((await pg.getAttribute('#bk-send','href')).startsWith('sms:+4561302294?&body='),'sms-link format sms:+4561302294?&body=');
   ok(/%C3%B8|%C3%A6|%C3%A5/.test(await pg.getAttribute('#bk-send','href'))&&/%0A/.test(await pg.getAttribute('#bk-send','href')),'danske tegn og linjeskift URL-kodet');
