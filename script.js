@@ -233,7 +233,7 @@
       // hent naboerne i forvejen, så bladring føles øjeblikkelig
       [idx+1,idx-1].forEach(j=>{const c=cards[(j+cards.length)%cards.length]; c.querySelectorAll('.ba img').forEach(im=>{const p=new Image(); p.src=im.src;});});
     }
-    function step(d){ if(mode==='ph') showPh(pi+d); else showCard(idx+d); }
+    function step(d){ if(lb.dataset.pics) return; if(mode==='ph') showPh(pi+d); else showCard(idx+d); }
     function openLB(card,btn){
       last=btn; mode='ba'; cards=allCards.filter(shown); idx=-1;
       showCard(cards.indexOf(card));
@@ -253,7 +253,7 @@
     function closeLB(){
       lb.classList.remove('open'); document.body.classList.remove('lb-lock');
       setTimeout(()=>{lb.hidden=true; slot.replaceChildren();},220);
-      if(last) last.focus({preventScroll:true});
+      if(last) last.focus({preventScroll:true}); last=null;
     }
     document.querySelectorAll('.ba-card').forEach(card=>{
       const btn=card.querySelector('.ba-open');
@@ -370,31 +370,34 @@
       nav.hidden=figs.length<2; count.textContent=(i+1)+' / '+figs.length;
     }
     function open(k,btn){
-      last=btn; show(k);
+      last=btn; lb.dataset.pics='1'; show(k);
       lb.hidden=false; document.body.classList.add('lb-lock');
       requestAnimationFrame(()=>lb.classList.add('open'));
       document.getElementById('lb-close').focus({preventScroll:true});
     }
+    // samme visning bruges af før/efter-sliderne; kun den, der åbnede den, må bladre
+    const step=d=>{ if(lb.dataset.pics) show(i+d,d); };
     function close(){
+      delete lb.dataset.pics;
       lb.classList.remove('open'); document.body.classList.remove('lb-lock');
       setTimeout(()=>{lb.hidden=true; slot.replaceChildren();},220);
-      if(last) last.focus({preventScroll:true});
+      if(last) last.focus({preventScroll:true}); last=null;
     }
     figs.forEach((f,k)=>{const b=f.querySelector('.dirty-open'); if(b) b.addEventListener('click',()=>open(k,b));});
-    document.getElementById('lb-prev').addEventListener('click',()=>show(i-1,-1));
-    document.getElementById('lb-next').addEventListener('click',()=>show(i+1,1));
+    document.getElementById('lb-prev').addEventListener('click',()=>step(-1));
+    document.getElementById('lb-next').addEventListener('click',()=>step(1));
     document.getElementById('lb-close').addEventListener('click',close);
     lb.addEventListener('click',e=>{ if(e.target===lb) close(); });
     document.addEventListener('keydown',e=>{
       if(lb.hidden) return;
       if(e.key==='Escape') close();
-      else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); show(i+(e.key==='ArrowRight'?1:-1),e.key==='ArrowRight'?1:-1); }
+      else if(lb.dataset.pics&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){ e.preventDefault(); step(e.key==='ArrowRight'?1:-1); }
     });
     // stryg til siden for at bladre
     let tx=null, ty=0;
     lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX; ty=e.touches[0].clientY;},{passive:true});
     lb.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
-      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) show(i+(dx<0?1:-1),dx<0?1:-1); },{passive:true});
+      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) step(dx<0?1:-1); },{passive:true});
   })();
 
   // Fast knapbjælke på telefonen: gemmes væk, når bestillingen er på skærmen (den har sin egen bund med pris og knapper)
