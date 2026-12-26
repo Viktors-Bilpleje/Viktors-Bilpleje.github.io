@@ -1,3 +1,4 @@
+@font-face{font-family:"Inter"; font-style:normal; font-weight:100 900; font-display:swap; src:url("inter-latin.woff2") format("woff2")}
 img{max-width:100%; height:auto}
 /* Layout: mørk "vådt lak"-hero med skumbobler → fire pakker → hvorfor håndvask → område + kontakt */
 :root{
@@ -1538,3 +1539,6 @@ footer .foot-col ul{gap:0}
 @media (max-width:700px){.fv-stack td{gap:.3rem}.fv-stack td::before{margin-right:auto}}
 @media (min-width:761px) and (max-width:1100px) and (max-height:500px){.topnav{display:none}} /* liggende telefon: menuknappen er nok */
 @media (max-width:420px){.lc-links a{white-space:nowrap; font-size:.92rem; padding-inline:.6rem; justify-content:center}}
+
+/* anmeldelser: sådan kommer de på siden */
+.r-how{margin:0 0 1.2rem; color:var(--muted); font-size:1rem}

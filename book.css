@@ -36,7 +36,7 @@
 .bk-field{display:grid; gap:.4rem; margin-top:1rem}
 .bk-field span{font-weight:600; font-size:.88rem}
 .bk-field i{font-style:normal; color:var(--bk-muted); font-weight:500}
-.bk-field input,.bk-field textarea{width:100%; box-sizing:border-box; min-height:48px; padding:.75rem .9rem; border-radius:10px; border:1px solid var(--bk-line2); background:var(--bk-card); color:var(--bk-ink); font:500 1rem/1.4 var(--font-body); transition:border-color .15s ease, box-shadow .15s ease}
+.bk-field input,.bk-field textarea,.bk-field select{width:100%; box-sizing:border-box; min-height:48px; padding:.75rem .9rem; border-radius:10px; border:1px solid var(--bk-line2); background:var(--bk-card); color:var(--bk-ink); font:500 1rem/1.4 var(--font-body); transition:border-color .15s ease, box-shadow .15s ease}
 .bk-field textarea{resize:vertical}
 .bk-field input::placeholder,.bk-field textarea::placeholder{color:#6E6B65}
 .bk-field input:focus,.bk-field textarea:focus{outline:none; border-color:var(--bk-ivory); box-shadow:0 0 0 3px #EDE6D626}
@@ -224,7 +224,7 @@
 .bk-prog{display:none}
 .bk-step button{width:48px; height:48px; font-size:1.5rem}
 .bk-field span{font-size:1rem}
-.bk-field input,.bk-field textarea{font-size:1.1rem}
+.bk-field input,.bk-field textarea,.bk-field select{font-size:1.1rem}
 .bk-total span{font-size:.8rem}
 .bk-sm{font-size:.95rem}
 .bk-app,.bk-wrap{--bk-muted:#BDB8AE}
@@ -238,7 +238,7 @@
 .bk-price,.bk-total b,.bk-li .mono,.bk-add-p,.bk-step b{font-variant-numeric:tabular-nums}
 /* tydelig fokusmarkering ved tastatur */
 .bk-page :is(button,a,input,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--signal); outline-offset:3px}
-.bk-field input:focus-visible,.bk-field textarea:focus-visible,.bk-mfield input:focus-visible{outline:3px solid var(--signal); outline-offset:1px}
+.bk-field input:focus-visible,.bk-field textarea:focus-visible,.bk-field select:focus-visible,.bk-mfield input:focus-visible{outline:3px solid var(--signal); outline-offset:1px}
 /* valgte elementer: lille flueben-markør også for farveblinde */
 .bk-times button.on b::before,.bk-pay button.on b::before{content:"✓ "}
 /* fast vask: kun to pakker */

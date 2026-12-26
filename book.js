@@ -74,7 +74,7 @@
   const S={
     types:{car:0,big:0,van:0}, pkg:{car:startPkg,big:startPkg,van:'ind'}, pkgs:{car:[],big:[],van:[]}, models:{car:[],big:[],van:[]}, newField:{car:-1,big:-1,van:-1}, tab:startType,
     first:false, nohose:false, dirty:false, dog:false, interval:startIv, km:'', accept:false,
-    date:null, time:'', wish:'', street:'', zip:'', city:'', name:'', note:'', pay:'Kontant',
+    date:null, time:'', wish:'', street:'', zip:'', city:'', name:'', note:'', src:'', pay:'Kontant',
     step:0, reached:0, done:false
   };
   S.types[startType]=1; if(startType==='van') S.pkg.van='ind'; if(WELCOME&&q.get('foerste')==='1') S.first=true; // efter udløbsdatoen kan rabatten ikke slås til via adressen
@@ -113,7 +113,7 @@
 
   // ---------- husk valgene i denne fane ----------
   // Så intet går tabt ved tilbage-knappen, genindlæsning eller når SMS-appen har været åbnet. Slettes, når fanen lukkes.
-  const KEY='vb-booking'+(FAST?'-fast':''), KEY_ME='vb-kontakt', ME=['street','zip','city','km','name','note','pay'];
+  const KEY='vb-booking'+(FAST?'-fast':''), KEY_ME='vb-kontakt', ME=['street','zip','city','km','name','note','src','pay'];
   const KEEP=['types','pkg','pkgs','models','tab','first','nohose','dirty','dog','interval','time','wish','step','reached'];
   const read=k=>{ try{ return JSON.parse(sessionStorage.getItem(k))||null; }catch(e){ return null; } };
   function save(){
@@ -289,9 +289,11 @@
     const km=Number(raw.replace(',','.')); if(!isFinite(km)||km<0) return 'Skriv afstanden som et tal, fx 14.';
     const f=VB.driveFee(km); return f?'Kørsel: +'+kr(f)+' (én gang pr. besøg). Jeg bekræfter afstanden.':'Kørsel: gratis (op til '+VB.DRIVE.freeKm+' km).';
   }
+  const SRC=['Facebook','Google','En ven eller nabo','Jeg er kunde i forvejen','Et andet sted'];
   V.info=()=>'<div class="bk-form">'+
       '<label class="bk-field"><span>Dit navn</span><input id="f-name" type="text" autocomplete="name" placeholder="Fx Mette Hansen" value="'+esc(S.name)+'" aria-describedby="bk-err-info"></label>'+errBox('info','Skriv dit navn.')+
       '<label class="bk-field"><span>Besked til mig <i>(valgfri)</i></span><textarea id="f-note" rows="3" placeholder="Fx bilen står i carporten, eller der er sand i bagagerummet">'+esc(S.note)+'</textarea></label>'+
+      '<label class="bk-field"><span>Hvor har du hørt om mig? <i>(valgfri)</i></span><select id="f-src"><option value="">Vælg</option>'+SRC.map(x=>'<option'+(S.src===x?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
       '<p class="bk-note">'+svg('<path d="M4 5h16v11H9l-5 4z"/>',18)+'<span>Jeg svarer på det nummer, du sender SMS’en fra.</span></p>'+
       '</div>';
   V.sum=()=>{
@@ -375,6 +377,7 @@
     if(!atViktor()) L.push('Adresse: '+[S.street,[S.zip,S.city].filter(Boolean).join(' ')].filter(Boolean).join(', '));
     L.push('Betaling: '+S.pay+(FAST?' efter hver vask.':'.'));
     if(S.note) L.push('','Besked: '+S.note);
+    if(SRC.includes(S.src)) L.push('','Hørt om dig: '+S.src);
     L.push('','Jeg har læst vilkårene: gratis afbud senest dagen før kl. 18, derefter '+kr(FEES.lateCancel));
     L.push('','Venlig hilsen',S.name);
     return L.join('\n');
@@ -475,7 +478,7 @@
   stage.addEventListener('input',e=>{
     const t=e.target;
     if(t.dataset.model){ const [k,i]=t.dataset.model.split('-'); S.models[k][+i]=t.value; update(); return; }
-    const map={'f-wish':'wish','f-street':'street','f-zip':'zip','f-city':'city','f-name':'name','f-note':'note','f-km':'km'};
+    const map={'f-wish':'wish','f-street':'street','f-zip':'zip','f-city':'city','f-name':'name','f-note':'note','f-src':'src','f-km':'km'};
     if(map[t.id]){ S[map[t.id]]=t.value; update(); if(t.id==='f-km'){ const kt=$('bk-km'); if(kt) kt.textContent=kmTxt(); } valid(S.step,true); }
   });
   stage.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.tagName==='INPUT'){ e.preventDefault(); next.click(); } });
