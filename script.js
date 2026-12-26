@@ -306,8 +306,8 @@
         const r=box.getBoundingClientRect(); set(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)));
       });
       box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end); box.addEventListener('dragstart',e=>e.preventDefault());
-      // Ét roligt glid, første gang billedet kommer frem, så man ser, at stregen kan flyttes
-      const keys=[[0,50],[700,72],[1700,28],[2400,50]];
+      // Ét roligt glid fra kant til kant og tilbage, første gang billedet kommer frem: hele før, hele efter og midten igen
+      const keys=[[0,50],[1100,100],[1400,100],[3300,0],[3600,0],[4700,50]];
       function play(){
         if(reduce||touched) return;
         const t0=performance.now();
@@ -325,7 +325,7 @@
       // Rører man selv skyderen, stopper det.
       if('IntersectionObserver' in window){
         const io=new IntersectionObserver(es=>es.forEach(e=>{
-          if(e.isIntersecting){ io.disconnect(); setTimeout(play,250); }
+          if(e.isIntersecting){ io.disconnect(); Promise.all([...box.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>setTimeout(play,250)); }
         }),{threshold:.6});
         io.observe(box);
       } else setTimeout(play,400);
