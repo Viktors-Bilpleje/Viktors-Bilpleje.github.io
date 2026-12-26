@@ -1170,3 +1170,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .foot-towns{margin-top:.9rem!important}
 .fv-card .btn:not(.btn-signal),.fv-cta .btn-ghost{background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(242,238,230,.28)}
 @media (hover:hover){.fv-card .btn:not(.btn-signal):hover{box-shadow:inset 0 0 0 1px #E9C46A; color:#FFE9A8}}
+
+/* Galleri: store ens billedkort, bookingfelter og "vis alle" */
+.ba,.ba input[type=range]{cursor:ew-resize}
+.ba input[type=range]{pointer-events:none}
+.g-sub h2{margin:0; font:800 clamp(1.6rem,3.6vw,2.3rem)/1.12 var(--font-display); letter-spacing:-.015em}
+.g-block .ba-list{gap:clamp(1.6rem,3vw,2.2rem) clamp(1rem,2vw,1.5rem)}
+.g-block .ba-cap{display:grid; gap:.15rem; justify-content:stretch}
+@media (min-width:701px){.g-lead>.ba-card:first-child{grid-column:1 / -1}.g-lead>.ba-card:first-child .ba{aspect-ratio:16/10}}
+.g-h3{margin:clamp(2rem,4vw,2.8rem) 0 1rem; font:700 1.3rem/1.2 var(--font-display)}
+.g-cta{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem 2rem; margin-top:clamp(2rem,4vw,3rem); padding-block:1.4rem; border-block:1px solid var(--line)}
+.g-cta p{margin:0; display:grid; gap:.15rem}
+.g-cta b{font:700 1.2rem/1.25 var(--font-display)}
+.g-cta span{color:var(--muted)}
+.g-cta-b{display:flex; flex-wrap:wrap; gap:.7rem}
+.g-all{display:flex; margin:1.8rem auto 0}
+.g-all[hidden]{display:none}
+.g-note{margin:1.4rem 0 0; color:var(--muted); font-size:.88rem}
+.ba-card.g-over{display:none}
+.ba-hint svg{flex:none}
