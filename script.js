@@ -275,6 +275,10 @@
       box.addEventListener('click',e=>{ if(!moved && e.target.tagName!=='BUTTON') openLB(card,btn); });
     });
     // Videoer hentes og spiller først, når de er på skærmen (sparer data på telefonen), og pauser igen bagefter
+    // Stillbilledet til en video hentes først, når man nærmer sig den, så de øverste billeder kommer hurtigst frem
+    const poster=v=>{ if(v.dataset.poster){ v.poster=v.dataset.poster; delete v.dataset.poster; } };
+    const pv=[...document.querySelectorAll('video[data-poster]')];
+    if('IntersectionObserver' in window){ const pio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ poster(e.target); pio.unobserve(e.target); } }),{rootMargin:'1200px 0px'}); pv.forEach(v=>pio.observe(v)); } else pv.forEach(poster);
     const vids=[...document.querySelectorAll('.g-ph video[data-autoplay]')];
     if(!reduce && 'IntersectionObserver' in window){
       const vio=new IntersectionObserver(es=>es.forEach(e=>{
@@ -435,13 +439,13 @@
     function start(){
       if(started) return; started=true;
       let n=0; const ready=()=>{ if(++n===2) init(); };
-      const fail=()=>{ const l=el.querySelector('.mp-loading'); if(l) l.textContent='Kortet kunne ikke indlæses. Viktor kører fra Frederiksværk til Hornbæk og ned til Hillerød.'; };
+      const fail=()=>{ const l=el.querySelector('.mp-loading'); if(l) l.textContent='Kortet kunne ikke indlæses. Jeg kører fra Frederiksværk til Hornbæk og ned til Hillerød.'; };
       const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'; css.onload=ready; css.onerror=ready; document.head.appendChild(css);
       const js=document.createElement('script'); js.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'; js.onload=ready; js.onerror=fail;
       document.head.appendChild(js);
     }
     function init(){
-      if(!window.maplibregl){ const l=el.querySelector('.mp-loading'); if(l) l.textContent='Kortet kunne ikke indlæses. Viktor kører fra Frederiksværk til Hornbæk og ned til Hillerød.'; return; }
+      if(!window.maplibregl){ const l=el.querySelector('.mp-loading'); if(l) l.textContent='Kortet kunne ikke indlæses. Jeg kører fra Frederiksværk til Hornbæk og ned til Hillerød.'; return; }
       el.innerHTML=''; el.classList.add('live','gl');
       const ring=ZONE[0][0].map(([la,lo])=>[lo,la]);
       const bounds=[[BOUNDS[0][1],BOUNDS[0][0]],[BOUNDS[1][1],BOUNDS[1][0]]];
