@@ -45,12 +45,12 @@ const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^
     const diff=await pg.evaluate(h=>{ const d=new DOMParser().parseFromString(h,'text/html'); const st=[...d.querySelectorAll('[data-vb]')].map(e=>e.textContent); const live=[...document.querySelectorAll('[data-vb]')].map(e=>e.textContent); return st.map((s,i)=>s!==live[i]?s+'≠'+live[i]:null).filter(Boolean); },html);
     ok(diff.length===0,p+': statisk pristekst = prisdata.js '+diff.join(','));
   }
-  await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='600,700,300,400,400','prisside personbil 600,700,300,400,400 ('+pp+')');
+  await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='600,700,350,400,400','prisside personbil 600,700,350,400,400 ('+pp+')');
   await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='700,800,400,500,500','prisside stor bil');
   await pg.click('#size-van'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='350','prisside varevogn 350');
-  await pg.click('#size-car'); await pg.check('#first',{force:true}); ok((await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent))).join()==='480,560,240,320,320','prisside med 20 % første vask');
+  await pg.click('#size-car'); ok(!(await pg.$('#first'))&&!(await pg.$('.promo')),'prisside uden velkomstrabat');
   const jl=JSON.parse(fs.readFileSync(R+'index.html','utf8').match(/"@type": "AutoWash"[\s\S]*?"priceRange": "([^"]*)"/)[1].length?'{}':'{}');
-  ok(/"priceRange": "300–800 kr\."/.test(fs.readFileSync(R+'index.html','utf8')),'JSON-LD priceRange 300–800 kr. svarer til prisdata');
+  ok(/"priceRange": "350–800 kr\."/.test(fs.readFileSync(R+'index.html','utf8')),'JSON-LD priceRange 350–800 kr. svarer til prisdata');
   // mobilmenu
   const m=await br.newContext({...devices['iPhone 13']}); await m.route(/^(?!http:\/\/localhost)/,r=>r.abort()); const mp=await m.newPage();
   await mp.goto(B+'index.html'); await mp.click('#burger'); await mp.waitForTimeout(400);

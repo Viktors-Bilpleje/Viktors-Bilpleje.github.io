@@ -334,7 +334,7 @@
     return ['Første vask er til normalpris. Fra anden gennemførte vask får du '+VB.FAST.pct+' % rabat på selve vasken, uanset interval.',
       'Du betaler efter hver udført vask, kontant eller med MobilePay.',
       'Aftalen er som udgangspunkt på minimum tre vaske. Stopper du før, koster det ikke et gebyr, og du betaler kun for de vaske, der er udført.',
-      'Rabatten gælder ikke kørsel og tillæg, og den kan ikke kombineres med velkomstrabatten.',
+      'Rabatten gælder ikke kørsel og tillæg.',
       'Aflyste og flyttede vaske tæller ikke som gennemførte. Flytter jeg på grund af vejret, beholder du rabatten.',
       'Du har 14 dages fortrydelsesret, og du kan altid opsige aftalen efter reglerne i <a href="vilkaar.html#fast" target="_blank" rel="noopener">vilkårene</a>.',
       'Tiden er først bekræftet, når jeg har svaret på din besked.'];
