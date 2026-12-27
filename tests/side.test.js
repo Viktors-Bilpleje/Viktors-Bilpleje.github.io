@@ -12,7 +12,7 @@ const pages=fs.readdirSync(R).filter(f=>f.endsWith('.html'));
     await pg.goto(B+p,{waitUntil:'load'});
     // SEO
     const meta=await pg.evaluate(()=>({t:document.title,d:document.querySelector('meta[name=description]')?.content,c:document.querySelector('link[rel=canonical]')?.href,og:document.querySelector('meta[property="og:image"]')?.content,ogt:document.querySelector('meta[property="og:title"]')?.content,robots:document.querySelector('meta[name=robots]')?.content,h1:document.querySelectorAll('h1').length}));
-    ok(meta.t&&meta.d&&meta.c===('https://viktors-bilpleje.github.io/'+(p==='index.html'?'':p))&&meta.og&&meta.ogt&&!meta.robots,p+': title/description/canonical/OG, ingen noindex');
+    ok(meta.t&&meta.d&&meta.c===('https://viktorsbilpleje.dk/'+(p==='index.html'?'':p))&&meta.og&&meta.ogt&&!meta.robots,p+': title/description/canonical/OG, ingen noindex');
     ok(!/noindex/i.test(html),p+': ingen noindex');
     for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){ try{ JSON.parse(m[1]); }catch(e){ ok(false,p+': JSON-LD parser ikke'); } }
     // menu
@@ -35,9 +35,9 @@ const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^
     if(!fs.existsSync(R+f)) bad.push(from+' -> '+l); else if(hash&&ids[f]&&!ids[f].includes(hash)) bad.push(from+' -> '+l+' (anker mangler)'); }
   ok(bad.length===0,'ingen ødelagte interne links '+bad.join('; '));
   // sitemap
-  const sm=fs.readFileSync(R+'sitemap.xml','utf8'); const locs=[...sm.matchAll(/<loc>https:\/\/viktors-bilpleje\.github\.io\/([^<]*)<\/loc>/g)].map(m=>m[1]||'index.html');
+  const sm=fs.readFileSync(R+'sitemap.xml','utf8'); const locs=[...sm.matchAll(/<loc>https:\/\/viktorsbilpleje\.dk\/([^<]*)<\/loc>/g)].map(m=>m[1]||'index.html');
   ok(locs.every(l=>fs.existsSync(R+l))&&pages.every(p=>locs.includes(p)),'sitemap: alle sider med, ingen døde ('+locs.length+')');
-  ok(/Sitemap: https:\/\/viktors-bilpleje.github.io\/sitemap.xml/.test(fs.readFileSync(R+'robots.txt','utf8')),'robots.txt peger på sitemap');
+  ok(/Sitemap: https:\/\/viktorsbilpleje.dk\/sitemap.xml/.test(fs.readFileSync(R+'robots.txt','utf8')),'robots.txt peger på sitemap');
   ok(/google-site-verification" content="c2ioREOj2eTr7HeyhuQ7gdRxW4uDvwzYm4MthZ-tGNI"/.test(fs.readFileSync(R+'index.html','utf8')),'Search Console-verifikation bevaret');
   // prisernes reserve-tekst = central prisdata
   for(const p of ['index.html','priser.html','fast-vask.html','bilvask-gilleleje.html']){
