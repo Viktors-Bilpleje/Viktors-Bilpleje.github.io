@@ -183,6 +183,7 @@
   // Filen er offentlig, så skriv kun det forkortede navn her, aldrig hele navnet.
   // Eksempel: {stars:5, name:'Met…, Helsinge', date:'2026-11-01', text:'Bilen har aldrig været så ren.'}
   const REVIEWS=[
+    {stars:5, name:'Lei… S.', date:'2026-12-27', text:'Skinnende ren - både ude og inde. Ser helt ny ud. Virkelig godt, omhyggeligt og grundigt arbejde. Jeg er meget, meget tilfreds. Jeg er fan. Kan kun give Viktors bilpleje min allerbedste anbefaling.'},
     {stars:5, name:'And… H. M.', date:'2026-12-25', text:'Kæmpe anbefaling af Viktor – de var utroligt grundige, tog sig god tid, og både min og min kones bil har aldrig været så rene før. Det var alle pengene værd, og vi vil helt sikkert fortsætte med at bruge dem fremover!'},
     {stars:5, name:'Bir… S., Alsønderup', date:'2026-12-06', text:'Har lige fået ordnet bil. Vi er yderst tilfredse, vil gerne give 5 stjerner.'},
     {stars:5, name:'Git…, Hillerød', date:'2026-11-30', text:'Super tilfreds med Viktor og kollega. Rigtig god kundeservice, søde og tiltalende unge mennesker, som knokler. Bilen har ALDRIG været flottere indvendig. ...og bagagerummet, som ikke var tømt, (jeg troede, rengøringen kun gjaldt kabinen) blev tømt og rengjort. T A K. De får min varmeste anbefaling.'},
