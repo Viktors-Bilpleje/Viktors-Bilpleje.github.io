@@ -1,23 +1,19 @@
 // PRISER OG KAMPAGNER – ét sted for hele hjemmesiden.
 // Ret priserne her, så følger forsiden, prissiden, bookingen, fast vask og SMS'erne med.
 // (Tekst i HTML-filerne er kun en reserve, hvis JavaScript er slået fra. Tjek dem også, når priserne ændres.)
-// Priserne for 2027 er godkendt af Viktor 26. december 2026 og skifter af sig selv 1. januar (NEXT_PRICES).
+// Priserne for 2027 er godkendt af Viktor 26. december 2026 og har efter hans ønske været gældende siden 28. december 2026.
 (function(){
   const VB={};
   // Grundpriser i kr. pr. bil. car = personbil, big = stor bil, van = varevogn (kun førerkabinen)
   // voks = Premiumvask, fuld = Standardvask, udv = Standard Udvendig, uvoks = Premium Udvendig, ind = Standard Indvendig
   VB.PRICES={
-    car:{voks:600, fuld:500, udv:250, uvoks:300, ind:300},
-    big:{voks:700, fuld:600, udv:350, uvoks:400, ind:400},
-    van:{ind:250}
-  };
-  // Nye priser fra en bestemt dato. Hele hjemmesiden skifter selv på datoen. Sæt til null, hvis der ingen er.
-  VB.NEXT_PRICES={
-    from:'2027-01-01',
     car:{voks:700, fuld:600, udv:300, uvoks:400, ind:400},
     big:{voks:800, fuld:700, udv:400, uvoks:500, ind:500},
     van:{ind:350}
   };
+  // Nye priser fra en bestemt dato, fx {from:'2028-01-01', car:{...}, big:{...}, van:{...}}.
+  // Hele hjemmesiden skifter selv på datoen. Sæt til null, hvis der ingen er.
+  VB.NEXT_PRICES=null;
   // Tillæg i kr.
   VB.FEES={ nohose:50, dirty:150, dogMax:150, lateCancel:200 };
 

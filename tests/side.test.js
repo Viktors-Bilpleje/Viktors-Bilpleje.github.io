@@ -45,12 +45,12 @@ const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^
     const diff=await pg.evaluate(h=>{ const d=new DOMParser().parseFromString(h,'text/html'); const st=[...d.querySelectorAll('[data-vb]')].map(e=>e.textContent); const live=[...document.querySelectorAll('[data-vb]')].map(e=>e.textContent); return st.map((s,i)=>s!==live[i]?s+'≠'+live[i]:null).filter(Boolean); },html);
     ok(diff.length===0,p+': statisk pristekst = prisdata.js '+diff.join(','));
   }
-  await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='500,600,250,300,300','prisside personbil 500,600,250,300,300 ('+pp+')');
-  await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='600,700,350,400,400','prisside stor bil');
-  await pg.click('#size-van'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='250','prisside varevogn 250');
-  await pg.click('#size-car'); await pg.check('#first',{force:true}); ok((await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent))).join()==='400,480,200,240,240','prisside med 20 % første vask');
+  await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='600,700,300,400,400','prisside personbil 600,700,300,400,400 ('+pp+')');
+  await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='700,800,400,500,500','prisside stor bil');
+  await pg.click('#size-van'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='350','prisside varevogn 350');
+  await pg.click('#size-car'); await pg.check('#first',{force:true}); ok((await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent))).join()==='480,560,240,320,320','prisside med 20 % første vask');
   const jl=JSON.parse(fs.readFileSync(R+'index.html','utf8').match(/"@type": "AutoWash"[\s\S]*?"priceRange": "([^"]*)"/)[1].length?'{}':'{}');
-  ok(/"priceRange": "250–700 kr\."/.test(fs.readFileSync(R+'index.html','utf8')),'JSON-LD priceRange 250–700 kr. svarer til prisdata');
+  ok(/"priceRange": "300–800 kr\."/.test(fs.readFileSync(R+'index.html','utf8')),'JSON-LD priceRange 300–800 kr. svarer til prisdata');
   // mobilmenu
   const m=await br.newContext({...devices['iPhone 13']}); await m.route(/^(?!http:\/\/localhost)/,r=>r.abort()); const mp=await m.newPage();
   await mp.goto(B+'index.html'); await mp.click('#burger'); await mp.waitForTimeout(400);
@@ -61,7 +61,7 @@ const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^
   let smsUrl=null; mp.on('request',r=>{ if(r.url().startsWith('sms:')) smsUrl=r.url(); });
   await mp.evaluate(()=>{ document.getElementById('r-form').requestSubmit(); }).catch(()=>{});
   await mp.waitForTimeout(300); ok(!(await mp.$eval('#r-err',e=>!e.hidden)),'anmeldelsesformular indsendes uden fejl (bygger SMS som før)');
-  const rc=await mp.$$eval('#r-list .r-card',a=>a.length); ok(rc===14,'14 anmeldelser vises');
+  const rc=await mp.$$eval('#r-list .r-card',a=>a.length); ok(rc===15,'15 anmeldelser vises');
   await mp.goto(B+'bilvask-gilleleje.html'); ok((await mp.$$eval('#town-reviews .r-card',a=>a.length))>=1,'lokal side viser rigtig anmeldelse fra området');
   await mp.goto(B+'bilvask-helsinge.html'); ok((await mp.$$eval('#town-reviews .r-card',a=>a.length))>=1,'Helsinge: anmeldelse fra området');
   // galleri: filter og videoer
