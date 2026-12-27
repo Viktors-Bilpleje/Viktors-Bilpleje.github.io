@@ -2,7 +2,7 @@
 // Der sendes aldrig noget: sms:- og mailto:-links læses kun.
 const {chromium}=require('playwright'); const fs=require('fs'); const B='http://localhost:8765/';
 let fails=0; const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) fails++; };
-const P={car:{voks:700,fuld:600,udv:300,uvoks:400,ind:400},big:{voks:800,fuld:700,udv:400,uvoks:500,ind:500},van:{ind:350}};
+const P={car:{voks:700,fuld:600,udv:350,uvoks:400,ind:400},big:{voks:800,fuld:700,udv:400,uvoks:500,ind:500},van:{ind:350}};
 const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'Premium Udvendig',ind:'Standard Indvendig'};
 (async()=>{
   const br=await chromium.launch();
@@ -23,18 +23,16 @@ const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'P
     await p.click('[data-a="car"]'); await p.click('[data-a="hel"]'); await p.click('[data-a="tvivl"]'); t=await p.innerText('#find-box'); ok(/For 100 kr\. ekstra/.test(t)&&t.includes('600 kr.')&&t.includes('700 kr.'),'tvivl: viser begge og forskellen på 100 kr.');
     ok((await p.$$eval('#find-box .btn-signal',a=>a.length))===0,'tvivl: ingen af de to vaske er fremhævet');
     await p.click('#size-big'); ok((await p.innerText('#find-box')).includes('800 kr.'),'skifter man biltype, følger vælgeren med');
-    await p.check('#first',{force:true}); t=await p.innerText('#find-box'); ok(/For 80 kr\. ekstra/.test(t)&&t.includes('560 kr.')&&t.includes('640 kr.'),'rabat: 560, 640 og forskel 80 kr.');
     await p.reload(); await p.waitForSelector('#find-q'); ok(/Hvad trænger/.test(await p.innerText('#find-q')),'biltypen genbruges og spørges der ikke om igen');
     await p.goto(B+'book.html?pakke=ind&bil=van'); ok((await p.innerText('.bk-chosen')).includes('Varevogn'),'varevogn føres med til booking'); await p.context().close();
   },
   async()=>{ // sammenligning, besparelse og deling
     const p=await ny(); await p.goto(B+'priser.html'); const c=()=>p.innerText('#forskel');
     let t=await c(); ok(/For 100 kr\. ekstra/.test(t)&&/Læderpleje/.test(t)&&/2–3 timer/.test(t),'sammenligning hele bilen: 100 kr., læder og tid');
-    await p.click('[data-par="ud"]'); t=await c(); ok(/For 100 kr\. ekstra/.test(t)&&!/Læder/i.test(t)&&t.includes('300 kr.')&&t.includes('400 kr.'),'sammenligning kun udvendig: 100 kr., ingen læderpleje');
+    await p.click('[data-par="ud"]'); t=await c(); ok(/For 50 kr\. ekstra/.test(t)&&!/Læder/i.test(t)&&t.includes('350 kr.')&&t.includes('400 kr.'),'sammenligning kun udvendig: 50 kr., ingen læderpleje');
     ok((await p.getAttribute('[data-cb="1"]','href')).includes('pakke=uvoks'),'Book fører til Premium Udvendig');
-    await p.click('[data-par="hel"]'); await p.check('#first',{force:true}); t=await c(); ok(/For 80 kr\. ekstra/.test(t)&&t.includes('480 kr.')&&t.includes('560 kr.'),'sammenligning med rabat');
-    for(const [k,v] of Object.entries(P.car)){ const s=await p.innerText(`.prog:has([data-key="${k}"])`); ok(s.includes(v+' kr.')&&s.includes(String(v*.8))&&s.includes('Du sparer '+v*.2+' kr.'),`${N[k]}: normalpris ${v}, rabatpris ${v*.8}, sparer ${v*.2}`); }
-    await p.uncheck('#first',{force:true}); ok(!(await p.isVisible('.prog .saves')),'uden rabat vises ingen besparelse');
+    await p.click('[data-par="hel"]'); t=await c(); ok(/For 100 kr\. ekstra/.test(t)&&t.includes('600 kr.')&&t.includes('700 kr.'),'sammenligning tilbage på hele bilen');
+    ok(!(await p.isVisible('.prog .saves')),'der vises ingen besparelse');
     await p.click('#size-van'); ok(await p.isHidden('#forskel'),'varevogn: ingen sammenligning'); await p.click('#size-big');
     await p.evaluate(()=>{ window.__s=null; navigator.share=async d=>{ window.__s=d; }; }); await p.click('#premiumvask .del'); let u=(await p.evaluate(()=>window.__s)).url; ok(u===B+'priser.html?pakke=voks&bil=big#premiumvask','delingslink: '+u);
     await p.evaluate(()=>{ navigator.share=undefined; Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.__c=t}},configurable:true}); }); await p.click('#premiumvask .del'); await p.waitForTimeout(50); ok((await p.evaluate(()=>window.__c))===u&&/kopieret/.test(await p.innerText('#premiumvask .del')),'uden delefunktion kopieres linket');
@@ -75,7 +73,7 @@ const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'P
   },
   async()=>{ // årsskiftet og rabattens slutdato
     const p=await ny();
-    await p.goto(B+'priser.html?dato=2027-01-31'); ok(await p.isVisible('.promo'),'31. januar: rabatten er der'); await p.goto(B+'priser.html?dato=2027-02-01'); ok(!(await p.$('.promo'))&&!(await p.isVisible('.saves')),'1. februar: rabatten er væk');
+    await p.goto(B+'priser.html?dato=2027-01-31'); ok(!(await p.$('.promo')),'januar: ingen rabat'); await p.goto(B+'priser.html?dato=2027-02-01'); ok(!(await p.$('.promo'))&&!(await p.isVisible('.saves')),'1. februar: rabatten er væk');
     await p.goto(B+'book.html?pakke=fuld&bil=car&foerste=1&dato=2027-02-01'); ok((await p.innerText('#bk-total'))==='600 kr.','efter udløb kan rabatten ikke slås til i adressen'); await p.context().close();
     const c=await ny();
     for(const [d,T] of [['2026-12-31',P],['2027-01-01',P]]){
@@ -85,14 +83,14 @@ const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'P
       await c.goto(B+'fast-vask.html?dato='+d); ok((await c.innerText('[data-vb="diff.car.fuld"]'))===String(T.car.fuld*.15),d+' fast vask: sparer '+T.car.fuld*.15);
       for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){ await c.goto(B+f+'?dato='+d); const bad=await c.evaluate(T=>[...document.querySelectorAll('[data-vb]')].filter(e=>{ const [a,b]=e.dataset.vb.split('.'); return T[a]&&e.textContent!==String(T[a][b]); }).map(e=>e.dataset.vb),T);
         const hoved=await c.evaluate(()=>[document.querySelector('meta[name="description"]').content,(document.querySelector('meta[property="og:description"]')||{}).content,...[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>(JSON.parse(e.textContent),e.textContent))].join(' '));
-        const gl=/250 kr|250–700|fra 500 kr/; ok(!bad.length&&!gl.test(hoved),d+' '+f+': priser og beskrivelse '+bad); }
+        const gl=/250 kr|300 kr|[23][05]0–700|300–800|fra 500 kr/; ok(!bad.length&&!gl.test(hoved),d+' '+f+': priser og beskrivelse '+bad); }
       ok(await c.goto(B+'index.html?dato='+d).then(()=>c.evaluate(()=>/Nye priser fra 1\. januar/.test(document.body.innerText)))===false,d+' ingen besked om nye priser'); }
     await c.context().close();
   },
   async()=>{ // alle kombinationer af bil, pakke, rabat, tillæg og kørsel mod en selvstændig udregning
     const p=await ny(); let n=0,bad=[]; for(const bil in P) for(const k in P[bil]) for(const f of [0,1]) for(const d of [0,1]) for(const h of bil==='van'?[0]:[0,1]) for(const km of h?['']:['','20','25','41']){
       await p.goto(B+`book.html?pakke=${k}&bil=${bil}&foerste=${f}`); if(d) await p.click('[data-add="dirty"]'); if(h) await p.click('[data-add="nohose"]');
-      const want=P[bil][k]*(f?.8:1)+d*150+h*50+(km===''?0:{20:0,25:50,41:100}[km]);
+      const want=P[bil][k]+d*150+h*50+(km===''?0:{20:0,25:50,41:100}[km]);
       if(km!==''){ await p.evaluate(km=>{ sessionStorage.setItem('vb-kontakt',JSON.stringify({km})); },km); await p.reload(); }
       const got=await p.innerText('#bk-total'); n++; if(got!==want.toLocaleString('da-DK')+' kr.') bad.push([bil,k,f,d,h,km,got,want].join('/')); await p.evaluate(()=>sessionStorage.clear()); await p.goto('about:blank'); }
     ok(!bad.length,n+' priskombinationer regnet rigtigt '+bad.slice(0,4)); await p.context().close();

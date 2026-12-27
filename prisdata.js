@@ -7,7 +7,7 @@
   // Grundpriser i kr. pr. bil. car = personbil, big = stor bil, van = varevogn (kun førerkabinen)
   // voks = Premiumvask, fuld = Standardvask, udv = Standard Udvendig, uvoks = Premium Udvendig, ind = Standard Indvendig
   VB.PRICES={
-    car:{voks:700, fuld:600, udv:300, uvoks:400, ind:400},
+    car:{voks:700, fuld:600, udv:350, uvoks:400, ind:400},
     big:{voks:800, fuld:700, udv:400, uvoks:500, ind:500},
     van:{ind:350}
   };
@@ -25,8 +25,9 @@
     return Math.ceil((km-VB.DRIVE.freeKm)/VB.DRIVE.stepKm)*VB.DRIVE.stepFee;
   };
 
-  // Velkomsttilbud: 20 % på selve vasken første gang. Udløber automatisk efter sidste dag.
-  VB.WELCOME={ pct:20, lastDay:'2027-01-31' };
+  // Velkomsttilbud: rabat på selve vasken første gang. Stoppet af Viktor 28. december 2026.
+  // Teksterne om tilbuddet er fjernet fra siderne, så det kræver mere end en ny dato at starte det igen.
+  VB.WELCOME={ pct:20, lastDay:'2026-12-26' };
 
   // Fast vaskeaftale: kun Premiumvask og Standardvask (i den rækkefølge), 15 % fra anden gennemførte vask
   VB.FAST={

@@ -22,10 +22,10 @@
     el.animate([{transform:'translateX('+(dir*32)+'px)',opacity:.35},{transform:'none',opacity:1}],{duration:220,easing:EASE}); }
 
   // Priser, rabat og SMS-links (kun på Priser og booking)
-  if(document.getElementById('first')&&window.VB){
+  if(document.querySelector('.sizes')&&window.VB){
   // Priserne kommer fra prisdata.js. Velkomstrabatten kan kun slås til, indtil den udløber.
   const W=VB.WELCOME.pct, disc=p=>Math.round(p*(100-W)/100);
-  const firstBox=document.getElementById('first'), KEY='vb-valg';
+  const firstBox=document.getElementById('first')||{checked:false}, KEY='vb-valg';
   const sizes=[...document.querySelectorAll('.sizes button')], kr=VB.kr;
   let size='car', touched=false;
   // Valgene huskes i denne fane, så de står rigtigt, hvis man går tilbage fra bookingen
@@ -175,7 +175,7 @@
 
   const changed=()=>{ touched=true; try{ sessionStorage.setItem(KEY,JSON.stringify({size,first:firstBox.checked})); }catch(e){} update(); };
   sizes.forEach(b=>b.addEventListener('click',()=>{ size=b.dataset.size; changed(); }));
-  firstBox.addEventListener('change',changed);
+  if(firstBox.addEventListener) firstBox.addEventListener('change',changed);
   update();
   }
 

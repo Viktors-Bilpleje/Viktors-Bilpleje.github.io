@@ -4,7 +4,7 @@ Kør fra repo-roden med en lokal server:
 
 ```
 python3 -m http.server 8765 &
-node tests/booking.test.js   # almindelig booking, fast vask, priser, SMS, kalender, velkomstrabat
+node tests/booking.test.js   # almindelig booking, fast vask, priser, SMS, kalender, stoppet velkomstrabat
 node tests/scenarier.test.js # 37 kundescenarier fra bilvalg til færdig besked (nummer som argument kører kun ét)
 node tests/mobil.test.js     # layout, knapstørrelser og labels på 13 skærmbredder
 node tests/side.test.js      # links, menuer, SEO, sitemap, priser på alle sider, galleri, anmeldelser
