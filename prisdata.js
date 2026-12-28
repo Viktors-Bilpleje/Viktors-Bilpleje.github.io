@@ -8,7 +8,7 @@
   // voks = Premiumvask, fuld = Standardvask, udv = Standard Udvendig, uvoks = Premium Udvendig, ind = Standard Indvendig
   VB.PRICES={
     car:{voks:700, fuld:600, udv:350, uvoks:400, ind:400},
-    big:{voks:800, fuld:700, udv:400, uvoks:500, ind:500},
+    big:{voks:800, fuld:700, udv:450, uvoks:500, ind:500},
     van:{ind:350}
   };
   // Nye priser fra en bestemt dato, fx {from:'2028-01-01', car:{...}, big:{...}, van:{...}}.

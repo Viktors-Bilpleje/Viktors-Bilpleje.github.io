@@ -46,7 +46,7 @@ const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^
     ok(diff.length===0,p+': statisk pristekst = prisdata.js '+diff.join(','));
   }
   await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='600,700,350,400,400','prisside personbil 600,700,350,400,400 ('+pp+')');
-  await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='700,800,400,500,500','prisside stor bil');
+  await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='700,800,450,500,500','prisside stor bil');
   await pg.click('#size-van'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='350','prisside varevogn 350');
   await pg.click('#size-car'); ok(!(await pg.$('#first'))&&!(await pg.$('.promo')),'prisside uden velkomstrabat');
   const jl=JSON.parse(fs.readFileSync(R+'index.html','utf8').match(/"@type": "AutoWash"[\s\S]*?"priceRange": "([^"]*)"/)[1].length?'{}':'{}');
