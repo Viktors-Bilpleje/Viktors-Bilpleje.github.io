@@ -2,7 +2,7 @@
 // Der sendes aldrig noget: sms:- og mailto:-links læses kun.
 const {chromium}=require('playwright'); const fs=require('fs'); const B='http://localhost:8765/';
 let fails=0; const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) fails++; };
-const P={car:{voks:700,fuld:600,udv:350,uvoks:400,ind:400},big:{voks:800,fuld:700,udv:400,uvoks:500,ind:500},van:{ind:350}};
+const P={car:{voks:700,fuld:600,udv:350,uvoks:400,ind:400},big:{voks:800,fuld:700,udv:450,uvoks:500,ind:500},van:{ind:350}};
 const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'Premium Udvendig',ind:'Standard Indvendig'};
 (async()=>{
   const br=await chromium.launch();
