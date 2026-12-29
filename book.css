@@ -390,4 +390,4 @@ html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
 @media (max-width:480px){.bk-total{min-width:0; text-align:right}.bk-total b,.bk-next{white-space:nowrap}}
 /* Bundlinjen må ikke dække vilkår og privatlivspolitik nederst på siden */
 @media (min-width:722px){.bk-page footer{padding-bottom:calc(var(--foot,7rem) + 1rem)}}
-@media (max-width:359px){.bk-sum .bk-li .mono{white-space:normal; text-align:right; min-width:0; flex:0 1 auto}}
+@media (max-width:359px){.bk-sum .bk-li .mono{white-space:normal; text-align:right; flex:none; max-width:60%; overflow-wrap:normal}}
