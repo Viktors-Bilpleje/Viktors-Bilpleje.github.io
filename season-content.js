@@ -119,7 +119,7 @@ window.VB_SEASON={
     frost:['Det er frostvejr. Kabinen kan stadig gøres grundigt ren, når forholdene tillader det.','Book indvendig rengøring','book.html?pakke=ind'],
     cold:['Det er koldt, men kabinen kan stadig gøres grundigt ren, når forholdene tillader det.','Book indvendig rengøring','book.html?pakke=ind'],
     mild:['Det ser mildt og tørt ud det næste døgn. Jeg vurderer altid vejret igen på selve dagen.','Book en komplet vask','book.html?pakke=fuld'],
-    wet:['Der er meget regn eller sne på vej. Du kan booke en senere dag eller lade mig finde den.','Vælg fleksibel dato','book.html?fleksibel=1']
+    wet:['Der er meget nedbør på vej. Du kan booke en senere dag eller lade mig finde den.','Vælg fleksibel dato','book.html?fleksibel=1']
   },
 
   // ---------- BILLEDPAR TIL FORSIDEN ----------

@@ -74,7 +74,7 @@
   // ---------- tilstand ----------
   const q=new URLSearchParams(location.search);
   const startPkg=PKG_ORDER.includes(q.get('pakke'))?q.get('pakke'):PKG_ORDER[0];
-  const startType=TYPES[q.get('bil')]?q.get('bil'):'car';
+  const startType=Object.hasOwn(TYPES,q.get('bil')||'')?q.get('bil'):'car';
   const startIv=IV.some(x=>x.k===q.get('interval'))?q.get('interval'):'';
   const S={
     types:{car:0,big:0,van:0}, pkg:{car:startPkg,big:startPkg,van:'ind'}, pkgs:{car:[],big:[],van:[]}, models:{car:[],big:[],van:[]}, newField:{car:-1,big:-1,van:-1}, tab:startType,
@@ -104,7 +104,7 @@
   const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const firstFree=new Date(FIRST_FREE+'T12:00:00');
   const today=new Date(VB.today()+'T12:00:00');
-  const minDay=new Date(Math.max(firstFree, today.getTime()+864e5));
+  const minDay=new Date(Math.max(firstFree, new Date(today.getFullYear(),today.getMonth(),today.getDate()+1,12).getTime()));
   // Vask hjemme hos Viktor: ingen adresse nødvendig, når alle biler skal have udvendig eller komplet vask.
   // Biler med kun indvendig rengøring (også varevogne) kan gøres rene hos kunden, så dér skal adressen stadig bruges.
   const atViktor=()=>S.nohose&&hoseCars()>0&&!inOnly();
@@ -125,7 +125,7 @@
   // ---------- husk valgene i denne fane ----------
   // Så intet går tabt ved tilbage-knappen, genindlæsning eller når SMS-appen har været åbnet. Slettes, når fanen lukkes.
   const KEY='vb-booking'+(FAST?'-fast':''), KEY_ME='vb-kontakt', ME=['street','zip','city','km','name','note','src','pay'];
-  const KEEP=['types','pkg','pkgs','models','tab','first','flex','nohose','dirty','dog','interval','time','wish','step','reached'];
+  const KEEP=['types','pkg','pkgs','models','tab','first','flex','nohose','camp','dirty','dog','interval','time','wish','step','reached'];
   const read=k=>{ try{ return JSON.parse(sessionStorage.getItem(k))||null; }catch(e){ return null; } };
   function save(){
     try{
@@ -240,7 +240,7 @@
   }
   const modelsOf=k=>S.models[k].slice(0,S.types[k]).map(x=>(x||'').trim()).filter(Boolean);
   V.pakke=()=>{
-    const us=units(), ids=us.map(u=>u.k+'-'+u.i); if(!ids.includes(S.tab)) S.tab=ids.find(x=>x.startsWith(S.tab+'-'))||ids[0];
+    const us=units(); if(!us.length) return '<p class="bk-hint">Vælg først en bil herover.</p>'; const ids=us.map(u=>u.k+'-'+u.i); if(!ids.includes(S.tab)) S.tab=ids.find(x=>x.startsWith(S.tab+'-'))||ids[0];
     const [k,ci]=S.tab.split('-'), i=+ci, keys=k==='van'?['ind']:PKG_ORDER;
     const tabs=us.length>1?'<p class="bk-hint">Hver bil kan få sin egen vask. Vælg bilen herunder, og vælg så vasken.</p><div class="bk-tabs" role="tablist">'+us.map(u=>{ const id=u.k+'-'+u.i, nm=(S.models[u.k][u.i]||'').trim(); return '<button type="button" role="tab" data-tab="'+id+'" aria-selected="'+(id===S.tab)+'">'+esc(nm||TYPES[u.k].short+(S.types[u.k]>1?' '+(u.i+1):''))+'<small>'+PK[u.p].name+'</small></button>'; }).join('')+'</div>':'';
     return tabs+'<div class="bk-pkgs'+(keys.length===1?' one':'')+'">'+keys.map(p=>{ const P=PK[p], on=pkgOf(k,i)===p, price=PRICES[k][p], off=S.first&&WELCOME;
@@ -316,7 +316,7 @@
       '<label class="bk-field"><span>Dit navn</span><input id="f-name" type="text" autocomplete="name" placeholder="Fx Mette Hansen" value="'+esc(S.name)+'" aria-describedby="bk-err-info"></label>'+errBox('info','Skriv dit navn.')+
       '<label class="bk-field"><span>Besked til mig <i>(valgfri)</i></span><textarea id="f-note" rows="3" placeholder="Fx bilen står i carporten, eller der er sand i bagagerummet">'+esc(S.note)+'</textarea></label>'+
       '<label class="bk-field"><span>Hvor har du hørt om mig? <i>(valgfri)</i></span><select id="f-src"><option value="">Vælg</option>'+SRC.map(x=>'<option'+(S.src===x?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
-      (CAMP?'<label class="bk-accept bk-camp'+(S.camp?' on':'')+'"><input type="checkbox" id="f-camp"'+(S.camp?' checked':'')+'><span>Skriv i beskeden, at jeg fandt siden via '+esc(CAMP.txt)+'. <small>Så kan Viktor se, hvilke opslag der hjælper. Det er kun navnet på linket og ingen oplysninger om dig.</small></span></label>':'')+
+      (CAMP?'<label class="bk-accept bk-camp'+(S.camp?' on':'')+'"><input type="checkbox" id="f-camp"'+(S.camp?' checked':'')+'><span>Skriv i beskeden, at du kom fra '+esc(CAMP.txt)+'. <small>Så kan jeg se, hvilke opslag der hjælper. Det er kun navnet på linket og ingen oplysninger om dig.</small></span></label>':'')+
       '<p class="bk-note">'+svg('<path d="M4 5h16v11H9l-5 4z"/>',18)+'<span>Jeg svarer på det nummer, du sender SMS’en fra.</span></p>'+
       '</div>';
   V.sum=()=>{
@@ -490,7 +490,7 @@
     for(let k=S.step;k<i;k++) if(missing(k)){ if(k!==S.step) go(k); valid(k); showMissing(k); return; }
     if(i!==S.step) go(i);
   }
-  addEventListener('popstate',e=>{ const s=e.state&&e.state.vbStep; if(typeof s==='number') show(s); });
+  addEventListener('popstate',e=>{ const s=e.state&&e.state.vbStep; if(typeof s!=='number') return; let k=0; while(k<s&&!missing(k)) k++; show(k); }); // Frem i browseren springer ikke et trin over, der mangler noget
   next.addEventListener('click',()=>jump(S.step+1));
   back.addEventListener('click',()=>go(S.step-1));
   send.addEventListener('click',e=>{
@@ -526,7 +526,7 @@
     else if(d.add){ S[d.add]=!S[d.add]; render(); }
     else if(d.iv){ S.interval=d.iv; render(); }
     else if(d.mon){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+(+d.mon),1,12); render(); }
-    else if(d.flex){ S.flex=!S.flex; S.date=null; S.time=''; S.udvMsg=''; render(); }
+    else if(d.flex){ S.flex=!S.flex; S.wish=''; S.date=null; S.time=''; S.udvMsg=''; render(); }
     else if(d.near||d.day){ S.date=new Date((d.near||d.day)+'T12:00:00'); calMonth=new Date(S.date.getFullYear(),S.date.getMonth(),1,12); S.udvMsg=''; if(noMorning()&&S.time==='Formiddag') S.time=''; const sp=special(S.date); if(sp) S.time=sp; else if(S.time&&S.time!=='Formiddag'&&S.time!=='Eftermiddag') S.time=''; render(); }
     else if(d.time){ S.time=S.time===d.time&&!(S.date&&special(S.date))?'':d.time; // dage med kun ét tidspunkt kan ikke fravælges ved et ekstra tryk
       render(); }

@@ -68,7 +68,8 @@
     once('town',$('[data-s="town"]'),el=>line(el,cur.town[el.dataset.sted]||cur.town.by));
     once('faq',$('#faq .fq-list'),box=>order(box,cur.faq.map(k=>box.querySelector('[data-faq="'+k+'"]'))));
     once('fast',$('#fast-vask')&&$('#kontakt'),()=>{ if(cur.fast) $('#pakker').after($('#fast-vask')); });
-    once('gallery',$('#g-flere')&&$('#g-all'),()=>{ [$('.g-lead'),$('#g-flere')].forEach(gallery); });
+    once('lead',$('.g-lead'),gallery); // kaldes lige efter hver liste, så billederne ikke bytter plads for øjnene af kunden
+    once('more',$('#g-all')&&$('#g-flere'),gallery);
   }
 
   // Galleriet: billeder, der passer til årstiden, kommer først. Rækkefølgen inden for hver gruppe er stadig de bedste først,
@@ -96,11 +97,12 @@
   function classify(f){
     const h=f.map(x=>({t:x.properties['temperature-2m']-273.15,p:x.properties['total-precipitation'],k:+new Date(x.properties.step).toLocaleString('en-GB',{timeZone:'Europe/Copenhagen',hour:'2-digit',hour12:false})})).filter(x=>isFinite(x.t));
     if(h.length<12) return null;
-    const day=h.filter(x=>x.k>=9&&x.k<=16).map(x=>x.t), min=Math.min(...day), rain=h[h.length-1].p-h[0].p; // nedbør er lagt sammen fra prognosens start, i mm
+    const day=h.filter(x=>x.k>=9&&x.k<=16).map(x=>x.t); if(!day.length) return null;
+    const min=Math.min(...day), nat=Math.min(...h.map(x=>x.t)), rain=h[h.length-1].p-h[0].p; // nedbør er lagt sammen fra prognosens start, i mm
     if(rain>=10||(rain>=3&&min<=1)) return 'wet'; // omkring 10 mm på et døgn, eller nedbør der kan falde som sne
     if(min<=0) return 'frost';
     if(min<=3) return 'cold';
-    return rain<1&&min>=6&&![5,6,7,8,9].includes(cur.month)?'mild':null; // om sommeren er mildt vejr ikke en nyhed
+    return rain<1&&min>=6&&nat>=3&&![5,6,7,8,9].includes(cur.month)?'mild':null; // også plusgrader om natten. Om sommeren er mildt vejr ikke en nyhed
   }
   function showWeather(w,src){
     const el=$('[data-s="note"]'); if(!el||!C.weather[w]) return;
@@ -109,7 +111,7 @@
   }
   function weather(){
     const mode=pick('vejr',WX.concat('off','auto'),C.weatherMode);
-    if(!$('[data-s="note"]')||mode==='off') return; if(WX.includes(mode)){ showWeather(mode,false); return; }
+    if(!$('[data-s="note"]')||mode==='off') return; if(WX.includes(mode)){ showWeather(mode,true); return; }
     const KEY='vb-vejr'; try{ const o=JSON.parse(sessionStorage.getItem(KEY)); if(o&&Date.now()-o.at<108e5){ showWeather(o.w,true); return; } }catch(e){}
     const hour=t=>new Date(t).toISOString().slice(0,13)+':00:00Z', now=Date.now(), P=C.weatherPlace;
     const url='https://opendataapi.dmi.dk/v1/forecastedr/collections/harmonie_dini_sf/position?coords=POINT('+P.lon+'%20'+P.lat+')&crs=crs84&parameter-name=temperature-2m,total-precipitation&datetime='+hour(now)+'/'+hour(now+DAY)+'&f=GeoJSON';

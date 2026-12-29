@@ -379,5 +379,6 @@ html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
 .bk-nextfree b{color:var(--bk-ivory)}
 .bk-camp{font-weight:500; border-width:1px}
 .bk-camp.on{border-color:var(--bk-line2)}
+.bk-camp span{min-width:0; overflow-wrap:anywhere}
 .bk-camp small{display:block; margin-top:.2rem; font-size:.9rem; font-weight:400; color:var(--bk-muted)}
 .bk-klar{margin-bottom:.4rem}

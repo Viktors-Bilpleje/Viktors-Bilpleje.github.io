@@ -1545,7 +1545,8 @@ footer .foot-col ul{gap:0}
 
 /* sæson: små linjer, der skifter med årstiden og vejret */
 .s-note,.s-line{color:var(--muted); font-size:1rem; line-height:1.5}
-.s-note{color:var(--hall-muted); max-width:44ch; min-height:4.6em; margin:.2rem 0 0} /* fast plads, så siden ikke hopper, når vejrlinjen kommer */
+.s-note{color:var(--hall-muted); max-width:44ch; min-height:5.7em; margin:.2rem 0 0} /* fast plads, så siden ikke hopper, når vejrlinjen kommer */
+@media (max-width:400px){.s-note{min-height:7.2em}} @media (max-width:374px){.s-note{min-height:8.7em}}
 .s-note a,.s-line a{color:var(--ink); font-weight:600; text-underline-offset:3px; display:inline-block; padding-block:.35rem}
 .s-note small{font-size:.875rem}
 .s-note small a{font-weight:400; color:inherit}
