@@ -117,10 +117,14 @@
   const singleOk=()=>sel().length>0&&!S.types.van&&cars()===1&&units().every(u=>u.p==='udv'||u.p==='ind'||u.p==='uvoks');
   const singleDay=d=>!!SINGLE[iso(d)];
   const special=d=>SPECIAL[iso(d)]||(singleDay(d)&&singleOk()?SINGLE[iso(d)]:undefined)||(wkday(d)&&multiPrem()?WEEKDAY_TIME:undefined);
-  const isFree=d=>d>=minDay && !BOOKED.includes(iso(d)) && (!!special(d) || ((d.getDay()===6||d.getDay()===0) && (!udvDay(d)||onlyUdv())));
+  // Lukket periode: indstilles kun i prisdata.js (VB.LUKKET)
+  const LUK=VB.lukket&&VB.lukket(), lukket=d=>!!LUK&&iso(d)>=LUK.fra&&iso(d)<=LUK.slut, dm=s=>{ const d=new Date(s+'T12:00:00'); return d.getDate()+'. '+MO[d.getMonth()]; };
+  const lukTxt=()=>LUK?'Der er ingen ledige tider '+(LUK.fra<=iso(today)?'':'fra '+dm(LUK.fra)+' ')+'til og med '+dm(LUK.slut)+'. Du kan booke en dag fra '+dm(LUK.igen)+'.':'';
+  const isFree=d=>d>=minDay && !lukket(d) && !BOOKED.includes(iso(d)) && (!!special(d) || ((d.getDay()===6||d.getDay()===0) && (!udvDay(d)||onlyUdv())));
   // Næste dag, der kan vælges til netop denne bestilling. Kommer kun fra kalenderens egne regler og fuldt bookede dage herover.
   const nextFree=()=>{ for(let i=0;i<120;i++){ const d=new Date(minDay.getFullYear(),minDay.getMonth(),minDay.getDate()+i,12); if(isFree(d)) return d; } return null; };
-  let calMonth=new Date(minDay.getFullYear(),minDay.getMonth(),1,12);
+  const startDay=lukket(minDay)?new Date(LUK.igen+'T12:00:00'):minDay;
+  let calMonth=new Date(startDay.getFullYear(),startDay.getMonth(),1,12);
 
   // ---------- husk valgene i denne fane ----------
   // Så intet går tabt ved tilbage-knappen, genindlæsning eller når SMS-appen har været åbnet. Slettes, når fanen lukkes.
@@ -169,7 +173,7 @@
     const hose=S.nohose?FEES.nohose*hoseCars():0; // aldrig for biler, der kun skal gøres rene indvendigt
     const dirty=S.dirty?FEES.dirty*cars():0;
     // Kørsel: én gang pr. besøg, ikke pr. bil. Ingen kørsel, når bilen vaskes hjemme hos Viktor.
-    const kmN=Number(String(S.km).trim().replace(',','.'));
+    const kmN=kmNum();
     const kmSet=!atViktor()&&String(S.km).trim()!==''&&isFinite(kmN)&&kmN>=0;
     const drive=kmSet?VB.driveFee(kmN):0;
     // Fast vask: rabat på selve vasken fra anden vask (ikke kørsel og tillæg)
@@ -278,15 +282,15 @@
     const prevOk=new Date(y,m,0,12)>=minDay;
     let cells=''; for(let i=0;i<start;i++) cells+='<span></span>';
     for(let d=1;d<=days;d++){ const dt=new Date(y,m,d,12), ok=isFree(dt), on=S.date&&iso(S.date)===iso(dt);
-      const u=udvDay(dt)&&dt>=minDay, bk=BOOKED.includes(iso(dt));
-      cells+='<button type="button" class="'+(on?'on':'')+(u?' udv':'')+(bk?' booked':'')+'" data-day="'+iso(dt)+'" '+(ok?'':'disabled')+' aria-label="'+dayTxt(dt)+(ok?(u?' (kun udvendig vask)':''):(u?' (kun ledig til udvendig vask)':(bk?' (fuldt booket)':' (optaget)')))+'">'+d+'</button>'; }
+      const u=udvDay(dt)&&dt>=minDay, bk=BOOKED.includes(iso(dt))||lukket(dt);
+      cells+='<button type="button" class="'+(on?'on':'')+(u?' udv':'')+(bk?' booked':'')+'" data-day="'+iso(dt)+'" '+(ok?'':'disabled')+' aria-label="'+dayTxt(dt)+(ok?(u?' (kun udvendig vask)':''):(u?' (kun ledig til udvendig vask)':(lukket(dt)?' (ingen ledige tider)':bk?' (fuldt booket)':' (optaget)')))+'">'+d+'</button>'; }
     const flex='<button type="button" class="bk-add bk-flex'+(S.flex?' on':'')+'" data-flex="1" aria-pressed="'+S.flex+'"><span class="bk-plus">'+svg(S.flex?CHECK:'<path d="M12 6v12M6 12h12"/>',16,2.6)+'</span><span class="bk-add-t"><b>Jeg er fleksibel med datoen</b><small>'+FLEX_TXT+'</small></span></button>';
     const vejr='<p class="bk-note bk-narrow">'+svg('<path d="M7 16a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 .5 7"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',18)+'<span><b>Hvis vejret forhindrer vasken, finder vi en ny tid uden ekstra omkostninger.</b> Det kan ske ved frost, sne, kraftig regn eller andre forhold, hvor det ikke er forsvarligt. Du får besked på SMS. Ved 0 °C eller koldere laver jeg kun indvendig vask, hvis det kan gøres forsvarligt, og den udvendige vask flyttes til en anden dag.'+(FAST?' Flytter jeg på grund af vejret, beholder du din rabat.':'')+'</span></p>';
-    if(S.flex) return flex+'<p class="bk-note bk-narrow bk-flexn"><span>Det er en forespørgsel. Din tid er først aftalt, når jeg har skrevet til dig, og vi er enige om dagen.</span></p>'+
+    if(S.flex) return flex+'<p class="bk-note bk-narrow bk-flexn"><span>Det er en forespørgsel. Din tid er først aftalt, når jeg har skrevet til dig, og vi er enige om dagen.'+(LUK?' '+lukTxt():'')+'</span></p>'+
       '<label class="bk-field bk-narrow"><span>Hvad passer dig bedst? <i>(valgfri)</i></span><input id="f-wish" type="text" placeholder="Fx en lørdag eller søndag formiddag" value="'+esc(S.wish)+'"></label>'+vejr+errBox('tid','Vælg en dag og et tidspunkt.');
     const nf=nextFree();
     return (nf?'<p class="bk-nextfree"><span>Næste mulige dag i kalenderen: <b>'+dayTxt(nf)+'</b>'+(wkday(nf)&&cars()===1?' (bekræftes, når en bil mere er booket)':'')+'</span>'+(S.date&&iso(S.date)===iso(nf)?'':'<button type="button" class="bk-edit" data-near="'+iso(nf)+'">Vælg dagen</button>')+'</p>':'')+
-      '<p class="bk-note warn">'+(firstFree>today?'<b>Fuldt booket indtil '+firstFree.getDate()+'. '+MO[firstFree.getMonth()]+'.</b> ':'')+weekdayNote()+'</p>'+flex+
+      '<p class="bk-note warn">'+(firstFree>today?'<b>Fuldt booket indtil '+firstFree.getDate()+'. '+MO[firstFree.getMonth()]+'.</b> ':'')+(LUK?'<b>'+lukTxt()+'</b> ':'')+weekdayNote()+'</p>'+flex+
       '<div class="bk-cal"><div class="bk-cal-h"><button type="button" data-mon="-1" aria-label="Forrige måned" '+(prevOk?'':'disabled')+'>'+svg('<path d="M15 5l-7 7 7 7"/>',18,2.4)+'</button><b>'+MO[m][0].toUpperCase()+MO[m].slice(1)+' '+y+'</b><button type="button" data-mon="1" aria-label="Næste måned">'+svg('<path d="M9 5l7 7-7 7"/>',18,2.4)+'</button></div>'+
       '<div class="bk-cal-w">'+['Ma','Ti','On','To','Fr','Lø','Sø'].map(w=>'<span>'+w+'</span>').join('')+'</div><div class="bk-cal-d">'+cells+'</div></div>'+
       (ONLY_UDV.some(x=>{const d=new Date(x+'T12:00:00'); return d>=minDay&&d.getMonth()===m&&d.getFullYear()===y;})?'<p class="bk-udv-note"><span class="bk-udv-dot"></span>'+ONLY_UDV.map(x=>{const d=new Date(x+'T12:00:00'); return d.getDate()+'. '+MO[d.getMonth()];}).join(', ')+': kun ledig til Standard Udvendig'+(NO_MORNING.includes(ONLY_UDV[0])?' fra kl. 12.30':'')+(onlyUdv()?'.':'. Vælg Standard Udvendig, hvis du vil have den dag.')+'</p>':'')+(S.udvMsg?'<p class="bk-err" style="display:block">'+S.udvMsg+'</p>':'')+
@@ -304,9 +308,11 @@
       '<p class="bk-note">'+svg('<path d="M3 12h7a3 3 0 0 1 3 3v1"/><path d="M13 16h3l3-3"/>',18)+'<span>'+ready()+' Kørsel er gratis op til '+VB.DRIVE.freeKm+' km fra Blistrup, derefter +'+kr(VB.DRIVE.stepFee)+' pr. påbegyndt '+VB.DRIVE.stepKm+' km (regnet i køreafstand, én gang pr. besøg).</span></p>'+
       '</div>';
   // Kørselstekst ud fra den indtastede afstand
+  // "25 km" og "ca. 25" læses som 25
+  function kmNum(){ return Number(String(S.km).trim().replace(/^(ca\.?|cirka)\s*/i,'').replace(/\s*(km\.?|kilometer)$/i,'').replace(',','.')); }
   function kmTxt(){
     const raw=String(S.km).trim(); if(!raw) return 'Kender du ikke afstanden, så lad feltet stå tomt. Jeg finder den og bekræfter kørselsprisen, før din tid er aftalt.';
-    const km=Number(raw.replace(',','.')); if(!isFinite(km)||km<0) return 'Skriv afstanden som et tal, fx 14.';
+    const km=kmNum(); if(!isFinite(km)||km<0) return 'Skriv afstanden som et tal, fx 14.';
     const f=VB.driveFee(km); return f?'Kørsel: +'+kr(f)+' (én gang pr. besøg). Jeg bekræfter afstanden.':'Kørsel: gratis (op til '+VB.DRIVE.freeKm+' km).';
   }
   // Kom kunden fra et af Viktors egne kampagnelinks, kan kilden stå i beskeden. Kunden ser den og kan slå den fra.
@@ -323,7 +329,7 @@
     const T=lines(); const ex=[];
     if(S.first&&T.disc) ex.push(['Første vask (−'+VB.WELCOME.pct+' %)','−'+kr(T.disc)]); if(T.hose) ex.push([(inOnly()?'Udvendig vask':'Vask')+' hjemme hos mig i Blistrup','+'+kr(T.hose)]);
     if(S.dirty) ex.push(['Ekstra beskidt','+'+kr(T.dirty)]); if(S.dog&&hasInside()) ex.push(['Hundehår','op til +'+kr(FEES.dogMax)]);
-    if(!atViktor()) ex.push(T.kmSet?['Kørsel ('+esc(String(S.km).trim())+' km fra Blistrup)',T.drive?'+'+kr(T.drive):'0 kr.']:['Kørsel','Jeg bekræfter prisen']);
+    if(!atViktor()) ex.push(T.kmSet?['Kørsel ('+String(kmNum()).replace('.',',')+' km fra Blistrup)',T.drive?'+'+kr(T.drive):'0 kr.']:['Kørsel','Jeg bekræfter prisen']);
     const box=(h,rows,cls,go)=>'<section class="bk-box'+(cls?' '+cls:'')+'"><h3>'+h+(go===undefined?'':'<button type="button" class="bk-edit" data-go="'+go+'" aria-label="Ret '+h.toLowerCase()+'">Ret</button>')+'</h3>'+rows+'</section>';
     const row=(a,b,sub)=>'<div class="bk-li"><span>'+svg(CHECK,14,3)+'<b>'+a+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="mono">'+b+'</span></div>';
     const fastBox=FAST?box('Fast vaskeaftale',
@@ -386,7 +392,7 @@
     if(S.dog&&hasInside()) L.push('Der er hundehår i bilen, så der kommer et tillæg på op til '+kr(FEES.dogMax));
     if(!T.hose&&!S.dirty&&!(S.dog&&hasInside())) L.push('Tilvalg: ingen');
     if(S.first&&T.disc) L.push('Det er vores første vask hos dig (−'+VB.WELCOME.pct+' %, −'+kr(T.disc)+').');
-    if(!atViktor()) L.push(T.kmSet?'Køreafstand fra Blistrup: ca. '+String(S.km).trim()+' km, kørselstillæg '+(T.drive?'+'+kr(T.drive):'0 kr.'):'Køreafstand: ved ikke (bekræft venligst kørselsprisen)');
+    if(!atViktor()) L.push(T.kmSet?'Køreafstand fra Blistrup: ca. '+String(kmNum()).replace('.',',')+' km, kørselstillæg '+(T.drive?'+'+kr(T.drive):'0 kr.'):'Køreafstand: '+(String(S.km).trim()?'"'+String(S.km).trim()+'"':'ved ikke')+' (bekræft venligst kørselsprisen)');
     if(FAST){
       L.push('','FAST VASKEAFTALE','Interval: '+ivName().toLowerCase(),
         'Første vask til normalpris: '+kr(T.wash),
@@ -510,7 +516,7 @@
   stage.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b) return;
     if(b.id==='bk-edit'){ show(STEPS.length-1); return; }
-    if(b.id==='bk-reset'){ forget(); location.href=location.pathname; return; }
+    if(b.id==='bk-reset'){ forget(); location.href=VB.withCampaign?VB.withCampaign(location.pathname):location.pathname; return; }
     if(b.dataset.go){ go(+b.dataset.go); return; }
     if(b.id==='bk-copy'){ copySms(b); return; }
     const d=b.dataset;

@@ -68,6 +68,15 @@
     try{ const s=d.toLocaleDateString('sv-SE',{timeZone:'Europe/Copenhagen'}); if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; }catch(e){}
     return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   };
+  // ---------- lukket periode ----------
+  // Ét sted for hele siden. Sæt til:true, og skriv første og sidste lukkede dag (år-måned-dag). Så kan dagene ikke vælges i kalenderen,
+  // og forsiden viser i perioden, hvornår der igen er ledige tider. Med til:false eller en ugyldig dato sker der intet.
+  VB.LUKKET={til:false, fra:'', slut:''};
+  VB.lukket=function(){ // giver {fra,slut,igen}, når perioden er slået til og ikke er forbi
+    const L=VB.LUKKET, ok=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
+    if(!L||L.til!==true||!ok(L.fra)||!ok(L.slut)||L.fra>L.slut||VB.today()>L.slut) return null;
+    return {fra:L.fra, slut:L.slut, igen:new Date(Date.parse(L.slut+'T12:00:00Z')+864e5).toISOString().slice(0,10)};
+  };
   const changed={}; // gammel pris → ny pris, til beskrivelserne i sidernes hoved
   if(VB.NEXT_PRICES&&VB.today()>=VB.NEXT_PRICES.from){
     for(const t of ['car','big']) for(const k in VB.PRICES[t]) changed[VB.PRICES[t][k]]=VB.NEXT_PRICES[t][k];
@@ -92,14 +101,20 @@
     const name=/^[a-z0-9-]{1,40}$/.test(g('utm_campaign'))?g('utm_campaign'):'';
     return {source:g('utm_source'), medium:g('utm_medium')||'organic', name, txt:txt+(name?' ('+name+')':'')};
   };
+  // Lægger kampagnens navn på en af vores egne adresser, fx når kunden starter bookingen forfra
+  VB.withCampaign=function(url){
+    const c=VB.campaign(), u=new URL(url,location.href); if(!c) return u.href;
+    [c.source,c.medium,c.name].forEach((v,i)=>{ if(v) u.searchParams.set(UTM[i],v); }); return u.href;
+  };
   // Klikker kunden videre til en anden af vores sider, følger kampagnens navn med i linket
-  document.addEventListener('click',e=>{
+  // (pointerdown tager højreklik, midterklik og langt tryk med, så kilden også følger med i en ny fane)
+  ['pointerdown','click'].forEach(t=>document.addEventListener(t,e=>{
     const a=e.target.closest&&e.target.closest('a[href]'), c=a&&VB.campaign(); if(!c) return;
     const h=a.getAttribute('href'); if(/^(#|[a-z]+:)/i.test(h)) return;
     const u=new URL(h,location.href); if(u.origin!==location.origin||u.pathname===location.pathname&&u.hash) return;
     [c.source,c.medium,c.name].forEach((v,i)=>{ if(v) u.searchParams.set(UTM[i],v); });
     a.href=u.pathname.split('/').pop()+u.search+u.hash;
-  },true);
+  },true));
 
   VB.kr=n=>Number(n).toLocaleString('da-DK')+' kr.';
   VB.num=n=>Number(n).toLocaleString('da-DK');

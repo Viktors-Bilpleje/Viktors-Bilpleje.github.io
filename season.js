@@ -110,6 +110,7 @@
     if(src){ const s=document.createElement('small'); s.innerHTML='Vejrdata: <a href="https://www.dmi.dk/friedata" target="_blank" rel="noopener">DMI</a>'; el.append(' ',s); }
   }
   function weather(){
+    const L=VB.lukket&&VB.lukket(); if(L&&VB.today()>=L.fra){ const n=$('[data-s="note"]'); if(n) line(n,['Jeg tager imod bookinger fra '+new Date(L.igen+'T12:00:00Z').toLocaleDateString('da-DK',{day:'numeric',month:'long',timeZone:'UTC'})+'.','Se ledige tider','book.html']); return; }
     const mode=pick('vejr',WX.concat('off','auto'),C.weatherMode);
     if(!$('[data-s="note"]')||mode==='off') return; if(WX.includes(mode)){ showWeather(mode,true); return; }
     const KEY='vb-vejr'; try{ const o=JSON.parse(sessionStorage.getItem(KEY)); if(o&&Date.now()-o.at<108e5){ showWeather(o.w,true); return; } }catch(e){}
