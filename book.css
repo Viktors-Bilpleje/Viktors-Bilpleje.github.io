@@ -382,3 +382,12 @@ html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
 .bk-camp span{min-width:0; overflow-wrap:anywhere}
 .bk-camp small{display:block; margin-top:.2rem; font-size:.9rem; font-weight:400; color:var(--bk-muted)}
 .bk-klar{margin-bottom:.4rem}
+
+/* Trin 4: lange ord og links brydes, så kortene aldrig bliver bredere end skærmen */
+.bk-sum{grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere}
+.bk-sum>*{min-width:0}
+/* Bundlinjen: teksten over prisen må fylde to linjer på mobil, så send-knappen altid er hel */
+@media (max-width:480px){.bk-total{min-width:0; text-align:right}.bk-total b,.bk-next{white-space:nowrap}}
+/* Bundlinjen må ikke dække vilkår og privatlivspolitik nederst på siden */
+@media (min-width:722px){.bk-page footer{padding-bottom:calc(var(--foot,7rem) + 1rem)}}
+@media (max-width:359px){.bk-sum .bk-li .mono{white-space:normal; text-align:right; min-width:0; flex:0 1 auto}}
