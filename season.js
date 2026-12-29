@@ -25,7 +25,8 @@
     const out=Object.assign({season,month,date,period:null},C.seasons[season]);
     if(season!==auto) return out; // en låst sæson får ikke tekster fra en måned, den ikke hører til
     Object.assign(out,C.months[month]);
-    const p=C.periods.find(p=>inPeriod(p,date)); if(p){ if(p.h1) out.h1=p.h1; if(p.lead) out.lead=p.lead; out.period=p.id; }
+    // Er kalenderen lukket den dag, vises overskriften til en kort periode ikke, for tiderne kan ikke bookes
+    const L=VB.lukket&&VB.lukket(), p=L&&date>=L.fra&&date<=L.slut?null:C.periods.find(p=>inPeriod(p,date)); if(p){ if(p.h1) out.h1=p.h1; if(p.lead) out.lead=p.lead; out.period=p.id; }
     return out;
   }
   const pick=(k,ok,def)=>LOCAL&&ok.includes(Q.get(k))?Q.get(k):def;
