@@ -132,7 +132,7 @@ window.VB_SEASON={
     'citroen-bagende':{h2:'En Citroën ë-C5 Aircross, før og efter', path:'galleri/citroen/citroen-bagende', big:1600, w:[800,1200], t:'Citroën ë-C5 Aircross, bagende', s:'Fra grå af vejsnavs til blank, også ruden', vis:'udvendig'},
     'eqc-side':{h2:'En Mercedes EQC, før og efter', path:'galleri/eqc/eqc-side', big:1600, w:[800,1200], t:'Mercedes EQC, side', s:'Vejsnavs og sand væk, lakken spejler igen', vis:'udvendig'},
     'modely-bagende':{h2:'En Tesla Model Y, før og efter', path:'galleri/web/modely-bagende', big:1200, w:[800], t:'Tesla Model Y, bagende', s:'Fra grå af støv til blank sort', vis:'udvendig'},
-    'peugeot-foererplads':{h2:'Førerpladsen i en Peugeot, før og efter', path:'galleri/peugeot/peugeot-foererplads', big:1600, w:[800,1200], t:'Peugeot, førerplads', s:'Sand og smuld væk fra måtte og pedaler', vis:'indvendig'},
+    'peugeot-foererplads':{h2:'Førerpladsen i en Peugeot 5008, før og efter', path:'galleri/peugeot/peugeot-foererplads', big:1600, w:[800,1200], t:'Peugeot 5008, førerplads', s:'Sand og smuld væk fra måtte og pedaler', vis:'indvendig'},
     'touran-bagsaede':{h2:'Bagsædet i en VW Touran, før og efter', path:'galleri/web/touran-bagsaede', big:1200, w:[800], t:'VW Touran, bagsæde', s:'Krummer, jord og blade fjernet', vis:'indvendig'},
     'eqc-hundehaar':{h2:'Hundehår i en Mercedes EQC, før og efter', path:'galleri/web/eqc-hundehaar', big:1552, w:[800,1200], t:'Mercedes EQC, bagagerum med hundehår', s:'Hundehår støvsuget og børstet op af tæppet', vis:'dyrehaar'},
     'suzuki-bagagerum':{h2:'Bagagerummet i en Suzuki, før og efter', path:'galleri/web/suzuki-bagagerum', big:1200, w:[800], t:'Suzuki, bagagerum', s:'Blade, jord og grus fjernet', vis:'indvendig'}
