@@ -71,7 +71,7 @@
   // ---------- lukket periode ----------
   // Ét sted for hele siden. Sæt til:true, og skriv første og sidste lukkede dag (år-måned-dag). Så kan dagene ikke vælges i kalenderen,
   // og forsiden viser i perioden, hvornår der igen er ledige tider. Med til:false eller en ugyldig dato sker der intet.
-  VB.LUKKET={til:true, fra:'2027-03-15', slut:'2027-04-14'};
+  VB.LUKKET={til:true, fra:'2027-03-14', slut:'2027-04-16'};
   VB.lukket=function(){ // giver {fra,slut,igen}, når perioden er slået til og ikke er forbi
     const L=VB.LUKKET, ok=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
     if(!L||L.til!==true||!ok(L.fra)||!ok(L.slut)||L.fra>L.slut||VB.today()>L.slut) return null;
