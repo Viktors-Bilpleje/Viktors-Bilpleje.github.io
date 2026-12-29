@@ -17,6 +17,17 @@
   // Tillæg i kr.
   VB.FEES={ nohose:50, dirty:150, dogMax:150, lateCancel:200 };
 
+  // ---------- vand og strøm: én fælles regel for hele hjemmesiden ----------
+  // Indvendig rengøring (også varevogne) kræver kun strøm. Udvendig og komplet vask kræver vandslange og strøm.
+  VB.WATER=['udv','uvoks','fuld','voks'];
+  VB.needsHose=pkg=>VB.WATER.includes(pkg);
+  VB.READY={
+    ind:'Du skal kun have adgang til strøm i nærheden af bilen. Jeg medbringer støvsuger, produkter og resten af udstyret.',
+    ud:'Du skal have adgang til en vandslange og strøm. Jeg medbringer resten af udstyret.'
+  };
+  // Teksten til én eller flere vaske: er der bare én udvendig eller komplet vask imellem, skal der være vand
+  VB.ready=pkgs=>VB.READY[[].concat(pkgs).some(VB.needsHose)?'ud':'ind'];
+
   // Kørsel fra Blistrup (regnes i køreafstand, én gang pr. besøg – ikke pr. bil):
   // op til 20 km gratis, derefter 50 kr. pr. påbegyndt 20 km (20–40 km: 50 kr., 40–60 km: 100 kr. osv.)
   VB.DRIVE={ freeKm:20, stepKm:20, stepFee:50 };
@@ -52,7 +63,10 @@
   VB.today=function(){
     const q=new URLSearchParams(location.search).get('dato');
     if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return q;
-    const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const d=new Date();
+    // sv-SE skriver datoen som år-måned-dag. Tidszonen gør, at siden følger den danske dato, også hvis telefonen står på en anden.
+    try{ const s=d.toLocaleDateString('sv-SE',{timeZone:'Europe/Copenhagen'}); if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; }catch(e){}
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   };
   const changed={}; // gammel pris → ny pris, til beskrivelserne i sidernes hoved
   if(VB.NEXT_PRICES&&VB.today()>=VB.NEXT_PRICES.from){
@@ -60,6 +74,32 @@
     VB.PRICES={car:VB.NEXT_PRICES.car, big:VB.NEXT_PRICES.big, van:VB.NEXT_PRICES.van};
   }
   VB.welcomeActive=()=>VB.today()<=VB.WELCOME.lastDay;
+
+  // ---------- kampagnelinks ----------
+  // Fx ?utm_source=facebook&utm_medium=group&utm_campaign=vinter2027. Kun kendte kilder bruges, og intet gemmes på kundens telefon:
+  // navnene følger kun med i adressen fra side til side. Andre oplysninger i adressen (fx fbclid) bliver aldrig læst.
+  const UTM=['utm_source','utm_medium','utm_campaign'];
+  const KILDER={
+    facebook:{organic:'Viktors Facebook-side',group:'en lokal Facebook-gruppe',paid:'en Facebook-annonce',story:'en Facebook-story'},
+    instagram:{organic:'Instagram',story:'en Instagram-story',paid:'en Instagram-annonce'},
+    tiktok:{organic:'TikTok',paid:'en TikTok-annonce'},
+    google:{profile:'Google Virksomhedsprofil',paid:'en Google-annonce',organic:'Google'}
+  };
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:undefined;
+  VB.campaign=function(){
+    const q=new URLSearchParams(location.search), g=k=>(q.get(k)||'').toLowerCase();
+    const src=own(KILDER,g('utm_source')), txt=src&&own(src,g('utm_medium')||'organic'); if(!txt) return null;
+    const name=/^[a-z0-9-]{1,40}$/.test(g('utm_campaign'))?g('utm_campaign'):'';
+    return {source:g('utm_source'), medium:g('utm_medium')||'organic', name, txt:txt+(name?' ('+name+')':'')};
+  };
+  // Klikker kunden videre til en anden af vores sider, følger kampagnens navn med i linket
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a[href]'), c=a&&VB.campaign(); if(!c) return;
+    const h=a.getAttribute('href'); if(/^(#|[a-z]+:)/i.test(h)) return;
+    const u=new URL(h,location.href); if(u.origin!==location.origin||u.pathname===location.pathname&&u.hash) return;
+    [c.source,c.medium,c.name].forEach((v,i)=>{ if(v) u.searchParams.set(UTM[i],v); });
+    a.href=u.pathname.split('/').pop()+u.search+u.hash;
+  },true);
 
   VB.kr=n=>Number(n).toLocaleString('da-DK')+' kr.';
   VB.num=n=>Number(n).toLocaleString('da-DK');
@@ -88,6 +128,8 @@
       }
       if(v!==undefined&&el.textContent!==VB.num(v)) el.textContent=VB.num(v);
     });
+    // Det skal kunden have klar: data-ready="ind" eller "ud"
+    document.querySelectorAll('[data-ready]').forEach(el=>{ const t=VB.READY[el.dataset.ready]; if(t&&el.textContent!==t) el.textContent=t; });
     // Beskrivelser til søgemaskiner: samme prisskift som på siden
     if(Object.keys(changed).length){
       const swap=t=>t.replace(/\b\d{3}(?= kr\.|–\d{3} kr\.)/g,n=>changed[n]||n);

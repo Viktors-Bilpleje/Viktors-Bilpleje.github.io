@@ -40,11 +40,13 @@ const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^
   ok(/Sitemap: https:\/\/viktorsbilpleje.dk\/sitemap.xml/.test(fs.readFileSync(R+'robots.txt','utf8')),'robots.txt peger på sitemap');
   ok(/google-site-verification" content="c2ioREOj2eTr7HeyhuQ7gdRxW4uDvwzYm4MthZ-tGNI"/.test(fs.readFileSync(R+'index.html','utf8')),'Search Console-verifikation bevaret');
   // prisernes reserve-tekst = central prisdata
-  for(const p of ['index.html','priser.html','fast-vask.html','bilvask-gilleleje.html']){
+  await pg.route('**/season.js*',r=>r.abort()); // årstiden bytter rundt på pakkerne, så her måles siden uden
+  for(const p of ['index.html','priser.html','fast-vask.html','bilvask-gilleleje.html','bilvask-om-vinteren.html']){
     const html=fs.readFileSync(R+p,'utf8'); await pg.goto(B+p);
     const diff=await pg.evaluate(h=>{ const d=new DOMParser().parseFromString(h,'text/html'); const st=[...d.querySelectorAll('[data-vb]')].map(e=>e.textContent); const live=[...document.querySelectorAll('[data-vb]')].map(e=>e.textContent); return st.map((s,i)=>s!==live[i]?s+'≠'+live[i]:null).filter(Boolean); },html);
     ok(diff.length===0,p+': statisk pristekst = prisdata.js '+diff.join(','));
   }
+  await pg.unroute('**/season.js*');
   await pg.goto(B+'priser.html'); const pp=await pg.$$eval('.prog [data-key]',a=>a.map(e=>e.textContent)); ok(pp.join()==='600,700,350,400,400','prisside personbil 600,700,350,400,400 ('+pp+')');
   await pg.click('#size-big'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='700,800,450,500,500','prisside stor bil');
   await pg.click('#size-van'); ok((await pg.$$eval('.prog:not([hidden]) [data-key]',a=>a.map(e=>e.textContent))).join()==='350','prisside varevogn 350');

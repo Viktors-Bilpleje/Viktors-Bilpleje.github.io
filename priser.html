@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=934836a1">
+<link rel="stylesheet" href="style.css?v=4e6154ff">
 </head>
 <body>
 <header class="top">
@@ -84,6 +84,7 @@
         <div id="find-box" hidden></div>
       </div>
       <h2 class="pr-h2" id="pakker">Vælg din vask</h2>
+      <p class="s-line" data-s="priceText">Skal kun kabinen være ren? Indvendig rengøring koster fra <span data-vb="car.ind">400</span> kr. og kræver kun strøm. <a href="#indvendig">Se Standard Indvendig</a></p>
       <div class="programs">
         <article class="prog" id="standardvask">
           <div class="prog-top"><h3>Standardvask</h3></div>
@@ -222,7 +223,7 @@
       <div class="km" role="group" aria-label="Tillæg">
         <div class="km-row"><span>Kørsel op til 20 km fra Blistrup</span><span class="mono">0 kr.</span></div>
         <div class="km-row"><span>Kørsel derefter, pr. påbegyndt 20 km<small>Regnes i køreafstand og kun én gang pr. besøg.</small></span><span class="mono">+50 kr.</span></div>
-        <div class="km-row"><span>Vask hjemme hos mig i Blistrup<small>Hvis du ikke har en vandslange. Pr. bil. Varevogne vaskes altid hos dig og kræver kun strøm.</small></span><span class="mono">+<span data-vb="fee.nohose">50</span> kr.</span></div>
+        <div class="km-row"><span>Vask hjemme hos mig i Blistrup<small>Kun ved udvendig og komplet vask, hvis du ikke har en vandslange. Pr. bil. Indvendig rengøring og varevogne kræver kun strøm.</small></span><span class="mono">+<span data-vb="fee.nohose">50</span> kr.</span></div>
         <div class="km-row"><span>Ekstra beskidt bil<small>Meget mudder og jord. Pr. bil.</small></span><span class="mono">+<span data-vb="fee.dirty">150</span> kr.</span></div>
         <div class="km-row"><span>Hundehår ved indvendig vask<small>Afhænger af, hvor mange hår der er.</small></span><span class="mono">op til +<span data-vb="fee.dogMax">150</span> kr.</span></div>
       </div>
@@ -323,7 +324,8 @@
     <div class="wrap">
       <div class="head"><h2 id="kontakt-h">Praktisk</h2></div>
       <div class="good" role="group" aria-label="Godt at vide">
-          <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h7a3 3 0 0 1 3 3v1"/><path d="M13 16h3l3-3"/><circle cx="20.5" cy="11.5" r="1.5"/><path d="M3 9v6"/></svg><div><b>Du skal have vandslange og strøm</b><span>Resten har jeg med. Jeg kan gøre slangen længere, så den når hele vejen rundt om bilen.</span></div></div>
+          <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>Indvendig rengøring</b><span data-ready="ind">Du skal kun have adgang til strøm i nærheden af bilen. Jeg medbringer støvsuger, produkter og resten af udstyret.</span></div></div>
+          <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h7a3 3 0 0 1 3 3v1"/><path d="M13 16h3l3-3"/><circle cx="20.5" cy="11.5" r="1.5"/><path d="M3 9v6"/></svg><div><b>Udvendig og komplet vask</b><span><span data-ready="ud">Du skal have adgang til en vandslange og strøm. Jeg medbringer resten af udstyret.</span> Jeg kan gøre slangen længere, så den når hele vejen rundt om bilen.</span></div></div>
           <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><div><b>Jeg kører ud i Nordsjælland</b><span>Fra Frederiksværk til Hornbæk og ned til Hillerød og Fredensborg. <a href="index.html#kontakt">Se området på kortet</a>.</span></div></div>
           <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg><div><b>Betaling</b><span>Kontant eller MobilePay, når bilen er vasket.</span></div></div>
           <div class="good-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 .5 7"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg><div><b>Dårligt vejr</b><span>Jeg vasker hele året, når vejret tillader det. Ved frost, sne, kraftig regn eller andre forhold, hvor det ikke er forsvarligt, kan vasken flyttes gratis. Du får besked på SMS så tidligt som muligt. Ved 0 °C eller koldere laver jeg kun indvendig vask, hvis det kan gøres forsvarligt, og den udvendige vask flyttes til en anden dag. Faste kunder beholder deres rabat.</span></div></div>
@@ -357,7 +359,7 @@
     </div>
     <div class="foot-col">
       <h3>Behandlinger</h3>
-      <ul><li><a href="indvendig-rengoering.html">Indvendig rengøring</a></li><li><a href="udvendig-haandvask.html">Udvendig håndvask</a></li><li><a href="hundehaar.html">Hundehår i bilen</a></li></ul>
+      <ul><li><a href="indvendig-rengoering.html">Indvendig rengøring</a></li><li><a href="udvendig-haandvask.html">Udvendig håndvask</a></li><li><a href="hundehaar.html">Hundehår i bilen</a></li><li><a href="bilvask-om-vinteren.html">Bilvask om vinteren</a></li></ul>
     </div>
     <div class="foot-col">
       <h3>Kontakt</h3>
@@ -376,8 +378,10 @@
   <a class="mbar-book" href="book.html">Book vask</a>
 </nav>
 
-<script src="prisdata.js?v=f55c7c73"></script>
-<script src="script.js?v=09f1fb5b"></script>
+<script src="prisdata.js?v=11667f38"></script>
+<script src="season-content.js?v=741a1e4a"></script>
+<script src="season.js?v=642388da"></script>
+<script src="script.js?v=3c83dd61"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4ab3f9571054a7d9ce45d4cc796ad48"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

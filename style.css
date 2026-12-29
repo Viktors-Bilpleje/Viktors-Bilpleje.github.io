@@ -1542,3 +1542,16 @@ footer .foot-col ul{gap:0}
 
 /* anmeldelser: sådan kommer de på siden */
 .r-how{margin:0 0 1.2rem; color:var(--muted); font-size:1rem}
+
+/* sæson: små linjer, der skifter med årstiden og vejret */
+.s-note,.s-line{color:var(--muted); font-size:1rem; line-height:1.5}
+.s-note{color:var(--hall-muted); max-width:44ch; min-height:4.6em; margin:.2rem 0 0} /* fast plads, så siden ikke hopper, når vejrlinjen kommer */
+.s-note a,.s-line a{color:var(--ink); font-weight:600; text-underline-offset:3px; display:inline-block; padding-block:.35rem}
+.s-note small{font-size:.875rem}
+.s-note small a{font-weight:400; color:inherit}
+.s-line{margin:.4rem 0 0; max-width:62ch}
+.s-tag{justify-self:start; width:fit-content; padding:.3rem .7rem; border-radius:999px; border:1px solid #E9C46A66; color:#E9C46A; font-size:.88rem; font-weight:600; line-height:1.2}
+.pk-body .s-tag{margin:.1rem 0 .2rem}
+.pr-page .s-line{margin:0 0 1.1rem}
+@media (min-width:761px){.g-filter{flex-wrap:wrap; border-radius:28px}} /* filtrene fylder to linjer på computer, så alle kan ses */
+@media (max-width:359px){.g-cta-b .btn{padding-inline:.5rem; font-size:1rem}} /* lange knaptekster på én linje på de mindste telefoner */
