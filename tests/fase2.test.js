@@ -108,8 +108,8 @@ const N={fuld:'Standardvask',voks:'Premiumvask',udv:'Standard Udvendig',uvoks:'P
     const q=await ny(); await q.goto(B+'galleri.html'); const z=await maal(q,1500); ok(z[0]===50&&z[1]===50,'ingen bevægelse, når telefonen er sat til reduceret bevægelse'); await q.context().close();
   },
   async()=>{ // personoplysninger i det offentlige
-    const js=fs.readFileSync('script.js','utf8'); const names=[...js.match(/const REVIEWS=\[[\s\S]*?\n  \];/)[0].matchAll(/name:'([^']*)'/g)].map(m=>m[1].split(',')[0]); ok(names.length===15&&names.every(n=>/^(\S{1,3}…?)( \S\.)*$/.test(n)),'kun forkortede navne i den offentlige kode');
-    const p=await ny(); await p.goto(B+'anmeldelser.html'); const st=[...js.matchAll(/\{stars:(\d)/g)].slice(-14).map(m=>+m[1]); ok((await p.innerText('.r-avg'))===(st.reduce((a,b)=>a+b)/14).toFixed(1).replace('.',','),'gennemsnittet er regnet af de 14 anmeldelser'); await p.context().close();
+    const js=fs.readFileSync('script.js','utf8'); const names=[...js.match(/const REVIEWS=\[[\s\S]*?\n  \];/)[0].matchAll(/name:'([^']*)'/g)].map(m=>m[1].split(',')[0]); ok(names.length===16&&names.every(n=>/^(\S{1,3}…?)( \S\.)*$/.test(n)),'kun forkortede navne i den offentlige kode');
+    const p=await ny(); await p.goto(B+'anmeldelser.html'); const st=[...js.matchAll(/\{stars:(\d)/g)].slice(-16).map(m=>+m[1]); ok((await p.innerText('.r-avg'))===(st.reduce((a,b)=>a+b)/16).toFixed(1).replace('.',','),'gennemsnittet er regnet af de 16 anmeldelser'); await p.context().close();
   }];
   const only=process.argv[2]; const q=only?[parts[only]]:parts.slice(); await Promise.all([0,1,2,3].map(async()=>{ let f; while(f=q.shift()) await f().catch(e=>ok(false,'stoppede: '+e.message.split('\n')[0]+(e.stack.match(/fase2\.test\.js:\d+/)||''))); }));
   await br.close(); console.log(fails?fails+' FEJL':'ALLE TESTS BESTÅET'); process.exit(fails?1:0);
