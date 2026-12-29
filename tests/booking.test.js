@@ -79,8 +79,8 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
 
   // 12. tillæg: ingen vandslange 2 biler + hundehår
   await fresh(pg,'book.html?pakke=ind'); await pg.click('[data-cnt="car"][data-d="1"]'); await pg.click('[data-pkg="ind"]'); await pg.waitForTimeout(80); await pg.click('[data-pkg="ind"]'); await next(pg);
-  await pg.click('[data-add="nohose"]'); await pg.click('[data-add="dog"]');
-  ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='900 kr.','2× indvendig + vandslange 2×50 = 900 kr. ('+await pg.textContent('#bk-total')+')');
+  ok(!(await pg.$('[data-add="nohose"]')),'2× indvendig: vandslange kan ikke vælges, den kræver kun strøm'); await pg.click('[data-add="dog"]');
+  ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='800 kr.','2× indvendig uden tillæg = 800 kr. ('+await pg.textContent('#bk-total')+')');
   ok((await pg.$$('[data-add="first"]')).length===0,'velkomstrabat kan ikke vælges');
 
   // 19. velkomstrabat udløber

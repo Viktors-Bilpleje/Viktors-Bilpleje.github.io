@@ -371,3 +371,14 @@ html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
   .bk-next{width:100%; justify-content:center}
   .bk-pk-top{flex-wrap:wrap}
 }
+
+/* fleksibel dato, næste mulige dag og kampagnekilde */
+.bk-flex{width:100%; max-width:26rem; margin:0 auto 1rem}
+.bk-flexn{margin-bottom:1rem}
+.bk-nextfree{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.1rem .5rem; max-width:30rem; margin:0 auto .6rem; text-align:center; font-size:1rem; color:var(--bk-muted)}
+.bk-nextfree b{color:var(--bk-ivory)}
+.bk-camp{font-weight:500; border-width:1px}
+.bk-camp.on{border-color:var(--bk-line2)}
+.bk-camp span{min-width:0; overflow-wrap:anywhere}
+.bk-camp small{display:block; margin-top:.2rem; font-size:.9rem; font-weight:400; color:var(--bk-muted)}
+.bk-klar{margin-bottom:.4rem}

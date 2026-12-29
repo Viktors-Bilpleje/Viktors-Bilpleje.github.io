@@ -8,6 +8,7 @@ node tests/booking.test.js   # almindelig booking, fast vask, priser, SMS, kalen
 node tests/scenarier.test.js # 37 kundescenarier fra bilvalg til færdig besked (nummer som argument kører kun ét)
 node tests/mobil.test.js     # layout, knapstørrelser og labels på 13 skærmbredder
 node tests/side.test.js      # links, menuer, SEO, sitemap, priser på alle sider, galleri, anmeldelser
+node tests/saeson.test.js    # årstider, måneder, vejr, vand og strøm, fleksibel dato, kampagnelinks, galleri efter årstid (nummer som argument kører kun én del)
 node tests/fase2.test.js     # pakkevælger, sammenligning, deling, galleri, billedvisning, menu, priser før og efter årsskiftet, priskombinationer (nummer som argument kører kun én del)
 ```
 

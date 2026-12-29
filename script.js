@@ -65,7 +65,7 @@
     document.getElementById('size-desc').innerHTML={
       car:'<strong>Personbil:</strong> 3- og 5-dørs biler og almindelige familiebiler, fx stationcars.',
       big:'<strong>Stor bil:</strong> 7-personers, store SUV’er, pickups og lignende.',
-      van:'<strong>Varevogn:</strong> Kun indvendig vask af førerkabinen. Det kræver ikke en vandslange, kun adgang til strøm.'
+      van:'<strong>Varevogn:</strong> Kun indvendig vask af førerkabinen. '+VB.READY.ind
     }[size];
     // Biltype og første vask følger med til bookingen
     document.querySelectorAll('main a[href^="book.html"]').forEach(a=>{
@@ -112,7 +112,7 @@
     const q=(id,t,opts)=>'<h3 id="find-q" tabindex="-1">'+t+'</h3><div class="find-opts" role="group" aria-labelledby="find-q">'+opts.map(o=>'<button type="button" data-q="'+id+'" data-a="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
     function why(k){
       const P=VB.PRICES[size];
-      if(A.bil==='van') return 'Til varevogne tilbyder jeg indvendig vask af førerkabinen. Det kræver kun strøm.';
+      if(A.bil==='van') return 'Til varevogne tilbyder jeg indvendig vask af førerkabinen.';
       return {ind:'Du vil have kabinen gjort ren, så du behøver ikke betale for en udvendig vask.',
         udv:'Bilen bliver vasket grundigt udenpå, og du betaler ikke for voks, når du ikke har brug for det.',
         uvoks:'Bilen bliver vasket grundigt udenpå og får voks, så vand og snavs lettere preller af.',
@@ -126,7 +126,7 @@
       const till=['<a href="#beskidt">Ekstra beskidt bil +'+kr(VB.FEES.dirty)+'</a>']; if(inde) till.push('<a href="#hund">Hundehår op til +'+kr(VB.FEES.dogMax)+'</a>'); till.push('<a href="#tillaeg">Kørsel over '+VB.DRIVE.freeKm+' km fra Blistrup</a>');
       return '<div class="find-res"><p class="find-s">Jeg anbefaler til din '+BIL[A.bil].toLowerCase()+'</p><h3 id="find-q" tabindex="-1">'+NAVN[k]+'</h3><p>'+why(k)+'</p>'+
         '<p class="find-p mono">'+priceHtml(k)+'</p>'+(firstBox.checked?'<p class="saves">Du sparer '+kr(P-disc(P))+' på første vask</p>':'')+'<p class="find-d">Tager '+durOf(k)+'</p>'+
-        '<ul>'+inc.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="find-t"><b>Mulige tillæg:</b> '+till.join(' ')+'</p>'+
+        '<ul>'+inc.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="find-t find-klar"><b>Det skal du have klar:</b> '+VB.ready(k)+'</p><p class="find-t"><b>Mulige tillæg:</b> '+till.join(' ')+'</p>'+
         '<div class="find-b"><a class="btn btn-signal" id="find-go" href="'+href(k)+'">Vælg denne vask</a><a class="btn btn-ghost" href="#pakker">Se alle pakker</a></div></div>';
     }
     function doubt(){
@@ -179,6 +179,9 @@
   update();
   }
 
+  // Årstallet i sidefoden følger selv med
+  document.querySelectorAll('.foot-bottom span:first-child').forEach(e=>{ if(window.VB) e.textContent=e.textContent.replace(/20\d\d/,VB.today().slice(0,4)); });
+
   // Anmeldelser: tilføj godkendte anmeldelser her, de sødeste først (4 stjerner og under nederst).
   // Filen er offentlig, så skriv kun det forkortede navn her, aldrig hele navnet.
   // Eksempel: {stars:5, name:'Met…, Helsinge', date:'2026-11-01', text:'Bilen har aldrig været så ren.'}
@@ -211,7 +214,10 @@
     const sc=document.getElementById('hr-score');
     if(sc){ sc.innerHTML='<span class="hr-avg mono">'+avg.toLocaleString('da-DK',{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="stars-row" aria-hidden="true">'+starSvg(Math.round(avg),18)+'</span><span class="hr-n">'+REVIEWS.length+' anmeldelser</span>';
       sc.setAttribute('aria-label',avg.toFixed(1)+' ud af 5 stjerner fra '+REVIEWS.length+' anmeldelser'); sc.hidden=false; }
-    box.innerHTML=REVIEWS.slice(0,3).map(r=>'<article class="r-card"><span class="stars-row" role="img" aria-label="'+r.stars+' af 5 stjerner">'+starSvg(r.stars,18)+'</span><p>'+esc(r.text)+'</p><div class="r-meta"><b>'+esc(maskName(r.name))+'</b><span>'+(r.date?new Date(r.date+'T12:00').toLocaleDateString('da-DK',{day:'numeric',month:'long'}):'')+'</span></div></article>').join('');
+    // Om vinteren vises de anmeldelser først, der nævner kabinen, og om sommeren dem om ydersiden. Ellers er rækkefølgen den samme.
+    const ORD={inde:[/indvendig|bagagerum|\binde\b/i],ude:[/skinnende|udvendig|\bude\b|håndpoleret/i],hel:[/både (ude|inde|ind|ud|indvendig|udvendig)/i]}[window.SEASON&&SEASON.current.reviews]||[];
+    const hit=r=>ORD.some(x=>x.test(r.text)), first=REVIEWS.filter(r=>r.stars===5&&hit(r)), pickR=first.concat(REVIEWS.filter(r=>!first.includes(r))).slice(0,3);
+    box.innerHTML=pickR.map(r=>'<article class="r-card"><span class="stars-row" role="img" aria-label="'+r.stars+' af 5 stjerner">'+starSvg(r.stars,18)+'</span><p>'+esc(r.text)+'</p><div class="r-meta"><b>'+esc(maskName(r.name))+'</b><span>'+(r.date?new Date(r.date+'T12:00').toLocaleDateString('da-DK',{day:'numeric',month:'long'}):'')+'</span></div></article>').join('');
   })();
 
   // Lokale sider: anmeldelser fra kunder i området (kun rigtige anmeldelser fra REVIEWS)
@@ -461,7 +467,7 @@
     function apply(f,scroll){
       bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
       if(more) limit(f==='alle'&&!expanded);
-      items.forEach(el=>{ const on=f==='alle'||el.dataset.cat.split(' ').includes(f); el.hidden=!on;
+      items.forEach(el=>{ const on=f==='alle'||(el.dataset.cat+' '+(el.dataset.tags||'')).split(' ').includes(f); el.hidden=!on;
         if(on&&!reduce){ el.classList.remove('g-fade'); void el.offsetWidth; el.classList.add('g-fade'); } });
       let any=false;
       blocks.forEach(b=>{ const vis=[...b.querySelectorAll('[data-cat]')].some(el=>!el.hidden); b.hidden=!vis; any=any||vis; });
