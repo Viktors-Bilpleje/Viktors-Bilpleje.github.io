@@ -1556,3 +1556,7 @@ footer .foot-col ul{gap:0}
 .pr-page .s-line{margin:0 0 1.1rem}
 @media (min-width:761px){.g-filter{flex-wrap:wrap; border-radius:28px}} /* filtrene fylder to linjer på computer, så alle kan ses */
 @media (max-width:359px){.g-cta-b .btn{padding-inline:.4rem; font-size:.94rem}} /* lange knaptekster på én linje på de mindste telefoner */
+/* Vintersidens topbillede */
+.hero-v h1{max-width:15ch}
+.hero-v .lead{max-width:40ch}
+@media (max-width:760px){.hero-v .hero-img{object-position:50% 40%}}
