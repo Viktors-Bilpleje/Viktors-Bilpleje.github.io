@@ -1575,6 +1575,17 @@ footer .foot-col ul{gap:0}
 .selv figcaption{margin-top:.6rem; color:var(--muted)}
 .selv-l{margin:0 0 1rem; padding-left:1.4rem; display:grid; gap:.7rem}
 .selv-l li::marker{color:var(--signal); font-weight:600}
+.aar h3{font-size:1.35rem; margin:1.8rem 0 .8rem}
+.aar-v{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; max-width:32rem; margin-bottom:2rem; padding:4px; border-radius:999px; background:var(--water-soft)}
+.aar-v button{min-height:48px; padding:0 .3rem; border:0; border-radius:999px; background:transparent; color:var(--muted); font:600 1rem/1 var(--font-body); cursor:pointer}
+.aar-v button[aria-pressed="true"]{background:var(--ink); color:#0C1820}
+@media (max-width:360px){.aar-v button{font-size:.92rem}}
+.aar{scroll-margin-top:6rem}
+.aar-v[hidden],.aar[hidden]{display:none}
+.aar .selv{margin-top:2rem}
+.aar+.aar{margin-top:3rem}
+.aar-l{margin:1.4rem 0; color:var(--muted)}
+.aar-l a{color:var(--ink); text-underline-offset:4px}
 .kilder{margin-top:1.4rem}
 .kilder a{color:var(--ink); text-underline-offset:4px}
 @media (max-width:640px){.fv-cta.hop{display:flex; flex-wrap:nowrap; gap:.5rem}.fv-cta.hop .btn{flex:1 1 auto; width:auto; padding-inline:.5rem; white-space:nowrap; font-size:.96rem}.naar>div{grid-template-columns:minmax(0,1fr)}}

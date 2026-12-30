@@ -41,6 +41,16 @@
   // Flytter elementer i en ny rækkefølge uden at røre dem, der ikke er nævnt
   const order=(box,els)=>els.slice().reverse().forEach(e=>e&&box.prepend(e));
 
+  // Skifter billedparret i ét kort. Bruges på forsiden og på hold-bilen-ren.html.
+  function setCard(card,s){
+    card.dataset.cat='foer-efter '+(s.vis==='udvendig'?'udvendig':'indvendig');
+    card.querySelectorAll('img').forEach(im=>{ const n=s.path+(im.classList.contains('ba-before')?'-foer':'-efter');
+      const set=s.w.map(w=>n+'-'+w+'.webp '+w+'w').concat(n+'.webp '+s.big+'w').join(', '); if(im.getAttribute('srcset')===set) return;
+      im.width=s.big; im.height=s.big*3/4; im.srcset=set; im.src=n+'.webp'; im.alt=s.t+(im.classList.contains('ba-before')?' før vask':' efter vask'); });
+    card.querySelector('input').setAttribute('aria-label','Før og efter: '+s.t);
+    card.querySelector('.ba-cap b').textContent=s.t; card.querySelector('.ba-cap span').textContent=s.s;
+  }
+
   function paint(){
     once('hero',$('[data-s="hero"]'),el=>{
       el.querySelector('h1').textContent=cur.h1; el.querySelector('.lead').textContent=cur.lead;
@@ -53,12 +63,7 @@
     once('slider',$('[data-s="slider"] .ba-cap'),()=>{
       const box=$('[data-s="slider"]'), s=C.sliders[cur.slider], card=box.querySelector('.ba-card'); if(!s) return;
       box.querySelector('h2').textContent=s.h2; box.querySelector('.fe-link').href='galleri.html?vis='+s.vis;
-      card.dataset.cat='foer-efter '+(s.vis==='udvendig'?'udvendig':'indvendig');
-      card.querySelectorAll('img').forEach(im=>{ const n=s.path+(im.classList.contains('ba-before')?'-foer':'-efter');
-        const set=s.w.map(w=>n+'-'+w+'.webp '+w+'w').concat(n+'.webp '+s.big+'w').join(', '); if(im.getAttribute('srcset')===set) return;
-        im.width=s.big; im.height=s.big*3/4; im.srcset=set; im.src=n+'.webp'; im.alt=s.t+(im.classList.contains('ba-before')?' før vask':' efter vask'); });
-      card.querySelector('input').setAttribute('aria-label','Før og efter: '+s.t);
-      card.querySelector('.ba-cap b').textContent=s.t; card.querySelector('.ba-cap span').textContent=s.s;
+      setCard(card,s);
     });
     once('packs',$('[data-s="packs"]'),box=>{
       const by=k=>box.querySelector('[data-pk="'+k+'"]'); order(box,cur.packs.map(by));
@@ -122,6 +127,6 @@
   }
   addEventListener('load',()=>setTimeout(weather,200));
 
-  window.SEASON={paint,resolve,easter,classify,current:cur};
+  window.SEASON={paint,card:setCard,resolve,easter,classify,current:cur};
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
 })();
