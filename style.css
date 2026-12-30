@@ -1565,3 +1565,16 @@ footer .foot-col ul{gap:0}
 .prog-top{flex-wrap:wrap}
 /* Tastatur på en smal skærm: det valgte element gemmer sig ikke bag bundlinjen */
 @media (max-width:760px){html{scroll-padding-bottom:6rem}}
+/* hold bilen ren */
+.naar{margin:0; border-top:1px solid var(--line)}
+.naar>div{display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:.2rem 2rem; padding:1rem 0; border-bottom:1px solid var(--line)}
+.naar dt{font-weight:600; font-size:1.12rem}
+.naar dd{margin:0; color:var(--muted); max-width:60ch}
+.selv figure{margin:0}
+.selv img{display:block; width:100%; height:auto; border-radius:var(--r)}
+.selv figcaption{margin-top:.6rem; color:var(--muted)}
+.selv-l{margin:0 0 1rem; padding-left:1.4rem; display:grid; gap:.7rem}
+.selv-l li::marker{color:var(--signal); font-weight:600}
+.kilder{margin-top:1.4rem}
+.kilder a{color:var(--ink); text-underline-offset:4px}
+@media (max-width:640px){.fv-cta.hop{display:flex; flex-wrap:nowrap; gap:.5rem}.fv-cta.hop .btn{flex:1 1 auto; width:auto; padding-inline:.5rem; white-space:nowrap; font-size:.96rem}.naar>div{grid-template-columns:minmax(0,1fr)}}
