@@ -186,6 +186,7 @@
   // Filen er offentlig, så skriv kun det forkortede navn her, aldrig hele navnet.
   // Eksempel: {stars:5, name:'Met…, Helsinge', date:'2026-11-01', text:'Bilen har aldrig været så ren.'}
   const REVIEWS=[
+    {stars:5, name:'Pet…', date:'2026-12-31', text:'Meget fin og hurtig service, bilen blev flot ren'},
     {stars:5, name:'Sai… A. M.', date:'2026-12-29', text:'Jeg har efterhånden prøvet et par forskellige firmaer til at vaske mine biler.... men når man oplever god service, og en bil der faktisk er SUPER ren så fortjener det også opmærksomhed. For Viktorsbilpleje har virkelig sat en ny standard, kan kun anbefales!!!'},
     {stars:5, name:'Lei… S.', date:'2026-12-27', text:'Skinnende ren - både ude og inde. Ser helt ny ud. Virkelig godt, omhyggeligt og grundigt arbejde. Jeg er meget, meget tilfreds. Jeg er fan. Kan kun give Viktors bilpleje min allerbedste anbefaling.'},
     {stars:5, name:'And… H. M.', date:'2026-12-25', text:'Kæmpe anbefaling af Viktor – de var utroligt grundige, tog sig god tid, og både min og min kones bil har aldrig været så rene før. Det var alle pengene værd, og vi vil helt sikkert fortsætte med at bruge dem fremover!'},
