@@ -1,7 +1,7 @@
 const {chromium,devices}=require('playwright');
 const fs=require('fs'); const R=process.cwd()+'/'; const B='http://localhost:8765/';
 let fails=0; const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) fails++; };
-const pages=fs.readdirSync(R).filter(f=>f.endsWith('.html'));
+const pages=fs.readdirSync(R).filter(f=>f.endsWith('.html')&&f!=='fast-book.html'); // fast-book.html sender kun gamle links videre
 (async()=>{
   const br=await chromium.launch();
   const ctx=await br.newContext({viewport:{width:1440,height:900}}); await ctx.route(/^(?!http:\/\/localhost)/,r=>r.abort());
@@ -16,8 +16,8 @@ const pages=fs.readdirSync(R).filter(f=>f.endsWith('.html'));
     ok(!/noindex/i.test(html),p+': ingen noindex');
     for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){ try{ JSON.parse(m[1]); }catch(e){ ok(false,p+': JSON-LD parser ikke'); } }
     // menu
-const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^>]*>([^<]*)</g)].map(m=>m[1]); ok(tn.join('|')==='Forside|Priser og pakker|Før og efter|Anmeldelser|Hvorfor håndvask?',p+': hovedmenuen har de fem punkter');
-    const dn=[...html.match(/<ul class="drawer-list">[\s\S]*?<\/ul>/)[0].matchAll(/<b>([^<]*)</g)].map(m=>m[1]); ok(dn.length===8&&dn[4]==='Fast vask'&&dn[6]==='Ofte stillede spørgsmål'&&dn[7]==='Kontakt',p+': mobilmenuen har otte punkter og Book en tid');
+const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^>]*>([^<]*)</g)].map(m=>m[1]); ok(tn.join('|')==='Forside|Priser|Før og efter|Anmeldelser',p+': hovedmenuen har de fire punkter og Book en tid');
+    const dn=[...html.match(/<ul class="drawer-list">[\s\S]*?<\/ul>/)[0].matchAll(/<b>([^<]*)</g)].map(m=>m[1]); const mn=[...html.match(/<ul class="drawer-more"[\s\S]*?<\/ul>/)[0].matchAll(/<a [^>]*>([^<]*)</g)].map(m=>m[1]); ok(dn.join('|')==='Forside|Priser|Før og efter|Anmeldelser|Fast vask|Platinkort'&&mn.length===7&&mn[6]==='Kontakt',p+': mobilmenuen har seks hovedpunkter og syv korte links');
     ok(/drawer-list[\s\S]*fast-vask\.html[\s\S]*<\/ul>/.test(html),p+': Fast vask i mobilmenu');
     ok(/<footer[\s\S]*fast-vask\.html[\s\S]*<\/footer>/.test(html),p+': Fast vask i sidefod');
     ok(!/admin|login|kunderegister|regnskabsapp|gavekort|omsætning|statistik/i.test(html.replace(/<script[\s\S]*?<\/script>/g,'')),p+': ingen admin/regnskab/gavekort');
@@ -34,6 +34,8 @@ const tn=[...html.match(/<nav class="topnav"[\s\S]*?<\/nav>/)[0].matchAll(/<a [^
     const [file,hash]=l.split('#'); const f=(file||from).split('?')[0];
     if(!fs.existsSync(R+f)) bad.push(from+' -> '+l); else if(hash&&ids[f]&&!ids[f].includes(hash)) bad.push(from+' -> '+l+' (anker mangler)'); }
   ok(bad.length===0,'ingen ødelagte interne links '+bad.join('; '));
+  // gammel adresse til fast vask
+  await pg.goto(B+'fast-book.html?pakke=voks&bil=big&interval=2&utm_source=facebook'); await pg.waitForURL('**/book.html?*'); const fu=new URL(pg.url()).searchParams; ok(fu.get('fast')==='1'&&fu.get('pakke')==='voks'&&fu.get('bil')==='big'&&fu.get('interval')==='2'&&fu.get('utm_source')==='facebook','fast-book.html sender videre med alle valg');
   // sitemap
   const sm=fs.readFileSync(R+'sitemap.xml','utf8'); const locs=[...sm.matchAll(/<loc>https:\/\/viktorsbilpleje\.dk\/([^<]*)<\/loc>/g)].map(m=>m[1]||'index.html');
   ok(locs.every(l=>fs.existsSync(R+l))&&pages.every(p=>locs.includes(p)),'sitemap: alle sider med, ingen døde ('+locs.length+')');

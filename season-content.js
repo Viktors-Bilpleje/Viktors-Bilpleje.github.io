@@ -20,7 +20,7 @@ window.VB_SEASON={
       months:[12,1,2],
       h1:'Få vinterens snavs ud af bilen',
       lead:'Sand i måtterne, mudder på gulvet og beskidte sæder? Jeg kommer hjem til dig i Nordsjælland og gør kabinen grundigt ren.',
-      price:[['Indvendig rengøring fra','car.ind'],['Indvendig og udvendig vask fra','car.fuld']],
+      price:[['Indvendig rengøring fra','car.ind'],['Komplet bilvask fra','car.fuld'],['Udvendig vask fra','car.udv']],
       cta:['Book indvendig rengøring','book.html?pakke=ind'], cta2:['Se alle vaskepakker','priser.html'],
       ok:['Indvendig rengøring kræver kun strøm, ingen vandslange.','Gratis kørsel de første 20 km fra Blistrup.','Betal efter rengøringen.'],
       note:['Er vandet lukket udenfor? Det gør ikke noget, når kun kabinen skal være ren.','Bilvask om vinteren','bilvask-om-vinteren.html'],
@@ -36,7 +36,7 @@ window.VB_SEASON={
       months:[3,4,5],
       h1:'Giv bilen en grundig forårsrengøring',
       lead:'Få vinterens snavs væk fra både kabinen og lakken. Jeg kommer hjem til dig i Nordsjælland og klarer det hele i din indkørsel.',
-      price:[['Komplet bilvask fra','car.fuld'],['Med voks og glasforsegling fra','car.voks']],
+      price:[['Komplet bilvask fra','car.fuld'],['Udvendig vask fra','car.udv'],['Indvendig rengøring fra','car.ind']],
       cta:['Book en komplet vask','book.html?pakke=fuld'], cta2:['Se før og efter','#foer-efter'],
       ok:['Fælge, dørkarme og kabine i ét besøg.','Gratis kørsel de første 20 km fra Blistrup.','Betal efter vasken.'],
       note:['Hvis vejret forhindrer vasken, finder vi en ny tid uden ekstra omkostninger.','Se, hvad en udvendig vask omfatter','udvendig-haandvask.html'],
@@ -52,7 +52,7 @@ window.VB_SEASON={
       months:[6,7,8],
       h1:'Brug sommeren på noget andet end bilvask',
       lead:'Jeg kommer til dig i Nordsjælland og vasker bilen i hånden, mens du nyder sommeren derhjemme eller i sommerhuset.',
-      price:[['Udvendig vask fra','car.udv'],['Indvendig og udvendig vask fra','car.fuld']],
+      price:[['Udvendig vask fra','car.udv'],['Komplet bilvask fra','car.fuld'],['Indvendig rengøring fra','car.ind']],
       cta:['Se priser og book','priser.html'], cta2:['Se mine resultater','galleri.html'],
       ok:['Insekter, pollen og vejsnavs vaskes af i hånden.','Gratis kørsel de første 20 km fra Blistrup.','Betal efter vasken.'],
       note:['Står bilen ved sommerhuset? Så skriv den adresse i bookingen.','Se hele området','#kontakt'],
@@ -68,7 +68,7 @@ window.VB_SEASON={
       months:[9,10,11],
       h1:'Få bilen klar til efterårets regn og snavs',
       lead:'Mudder på gulvet og blade i bagagerummet? Jeg kommer hjem til dig i Nordsjælland og gør bilen ren og behagelig igen.',
-      price:[['Indvendig og udvendig vask fra','car.fuld'],['Indvendig rengøring fra','car.ind']],
+      price:[['Komplet bilvask fra','car.fuld'],['Indvendig rengøring fra','car.ind'],['Udvendig vask fra','car.udv']],
       cta:['Find den rigtige vask','priser.html#find'], cta2:['Se priser og pakker','priser.html'],
       ok:['Måtter, sæder og bagagerum støvsuges grundigt.','Gratis kørsel de første 20 km fra Blistrup.','Betal efter vasken.'],
       note:['Regner det for meget på dagen, finder vi en ny tid uden ekstra omkostninger.','Har du hund? Læs om hundehår','hundehaar.html'],
@@ -85,8 +85,8 @@ window.VB_SEASON={
   // ---------- MÅNEDER ----------
   // Skriv kun det, der er anderledes end sæsonen. Bruges kun, når måneden hører til den viste sæson.
   months:{
-    1:{slider:'enyaq-foererplads'},
-    2:{lead:'Grus fra vejen, våde støvler og sand i måtterne? Jeg kommer hjem til dig i Nordsjælland og gør kabinen grundigt ren.', slider:'kona-maatte'},
+    1:{h1:'Få en ren bil indvendigt, også om vinteren', cta:['Se indvendig rengøring fra {car.ind} kr.','priser.html#indvendig'], slider:'enyaq-foererplads'},
+    2:{h1:'Få en ren bil indvendigt, også om vinteren', cta:['Se indvendig rengøring fra {car.ind} kr.','priser.html#indvendig'], lead:'Grus fra vejen, våde støvler og sand i måtterne? Jeg kommer hjem til dig i Nordsjælland og gør kabinen grundigt ren.', slider:'kona-maatte'},
     3:{lead:'Vejsnavs på lakken og grus i måtterne? Jeg kommer hjem til dig i Nordsjælland og vasker vinteren af bilen, både ude og inde.'},
     4:{slider:'eqc-side'},
     5:{h1:'Få pollen og insekter vasket af bilen', lead:'Jeg kommer hjem til dig i Nordsjælland og vasker bilen i hånden. Med Premiumvask får lakken også voks, så snavs lettere preller af.', slider:'enyaq-bagklap'},
@@ -97,7 +97,7 @@ window.VB_SEASON={
     9:{h1:'Få en ren bil i en travl hverdag', lead:'Jeg kommer hjem til dig i Nordsjælland og vasker bilen, mens du laver noget andet. Én gang eller som fast vask.', slider:'touran-bagsaede', fast:true, faq:['fast','tid','klar','betaling']},
     10:{lead:'Mudrede sko, våde blade og hundehår? Jeg kommer hjem til dig i Nordsjælland og gør bilen ren og behagelig igen.', slider:'eqc-hundehaar', packs:['ind','hel','ud']},
     11:{h1:'Få bilen klar til vinteren', lead:'Jeg kommer hjem til dig i Nordsjælland og vasker bilen ude og inde. Med Premiumvask får lakken også voks inden vinterens vejsnavs.',
-      price:[['Indvendig og udvendig vask fra','car.fuld'],['Med voks og glasforsegling fra','car.voks']]}
+      price:[['Komplet bilvask fra','car.fuld'],['Med voks og glasforsegling fra','car.voks'],['Indvendig rengøring fra','car.ind']]}
   },
 
   // ---------- KORTE PERIODER ----------

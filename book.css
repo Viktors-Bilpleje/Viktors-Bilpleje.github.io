@@ -242,16 +242,10 @@
 /* valgte elementer: lille flueben-markør også for farveblinde */
 .bk-times button.on b::before,.bk-pay button.on b::before{content:"✓ "}
 /* fast vask: kun to pakker */
-.bk-fastmode .bk-pkgs{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:48rem; margin-inline:auto}
-.bk-fastmode .bk-pkgs>*{grid-column:auto!important}
-@media (max-width:600px){.bk-fastmode .bk-pkgs{grid-template-columns:minmax(0,1fr)}}
 .bk-fastp{font-size:.86rem; color:var(--bk-ink)}
 .bk-fastp b{color:var(--signal)}
-.bk-iv{border:0; padding:0; margin:0 auto 1.6rem; max-width:40rem}
-.bk-iv legend{display:block; width:100%; text-align:center; font-weight:700; font-size:1.05rem; margin-bottom:.2rem}
-.bk-iv legend i,.bk-sub-h i{font-style:normal; color:var(--bk-muted); font-weight:500}
-.bk-iv .bk-times{grid-template-columns:repeat(3,minmax(0,1fr)); max-width:none}
-@media (max-width:560px){.bk-iv .bk-times{grid-template-columns:minmax(0,1fr)}}
+.bk-iv.bk-times{grid-template-columns:repeat(4,minmax(0,1fr)); max-width:none; margin-top:.4rem}
+@media (max-width:760px){.bk-iv.bk-times{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bk-sub-h{text-align:center; font:700 1.05rem/1.2 var(--font-display); margin:0 0 .8rem}
 .bk-fast{border-color:#FFD23F66; background:linear-gradient(180deg,#FFD23F0D,var(--bk-card))}
 .bk-terms{margin:.7rem 0 0; padding-left:1.1rem; display:grid; gap:.35rem; color:var(--bk-muted); font-size:.9rem; line-height:1.45}
@@ -391,3 +385,5 @@ html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
 /* Bundlinjen må ikke dække vilkår og privatlivspolitik nederst på siden */
 @media (min-width:722px){.bk-page footer{padding-bottom:calc(var(--foot,7rem) + 1rem)}}
 @media (max-width:359px){.bk-sum .bk-li .mono{white-space:normal; text-align:right; flex:none; max-width:60%; overflow-wrap:normal}}
+
+.bk-tid .bk-note.bk-narrow{margin-inline:auto}
