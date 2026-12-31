@@ -1458,7 +1458,7 @@ footer .foot-col ul{gap:0}
 .pk-rows small{display:block; color:var(--muted); font-size:.93rem; line-height:1.35}
 .pk-rows .mono{flex:none; color:var(--signal); font-weight:700; font-size:1.1rem; white-space:nowrap}
 .pk-end{display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.6rem; margin-top:1.3rem}
-@media (max-width:900px){.pk-3{grid-template-columns:minmax(0,1fr)}.pk-3 .pk-img{display:none}}
+@media (max-width:900px){.pk-3{grid-template-columns:minmax(0,1fr)}.pk-3>.pk .pk-img{display:block;aspect-ratio:16/8}.pk-3>.pk .pk-split{display:grid}}
 @media (max-width:560px){.pk-end .btn{width:100%; justify-content:center}}
 /* galleri og stor visning */
 .ba-go{display:inline-flex; align-items:center; min-height:44px; color:var(--signal); font-weight:600; text-underline-offset:4px}
