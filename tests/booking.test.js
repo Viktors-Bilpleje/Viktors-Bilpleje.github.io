@@ -40,6 +40,7 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
   await toCalendarPickJanSunday(pg);
   ok(await pg.$eval('[data-day="2027-01-02"]',e=>e.disabled),'2. jan 2027 (fuldt booket) er spærret');
   ok(await pg.$eval('[data-day="2027-01-03"]',e=>e.disabled),'3. jan 2027 (fuldt booket) er spærret');
+  ok(await pg.$eval('[data-day="2027-01-30"]',e=>e.disabled),'30. jan 2027 (fuldt booket) er spærret');
   ok(!(await pg.$eval('[data-day="2027-01-10"]',e=>e.disabled)),'søndag 10. jan 2027 kan vælges');
   ok(!(await pg.$eval('[data-day="2027-01-17"]',e=>e.disabled)),'søndag 17. jan 2027 kan vælges');
   ok(!(await pg.$('text=Ingen søndage')),'ingen tekst om lukkede søndage');
