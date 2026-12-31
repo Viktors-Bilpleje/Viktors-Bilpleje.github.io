@@ -1,6 +1,6 @@
 // Layout på 13 skærmbredder: ingen vandret rulning, afklippet tekst, for små knapper eller for lille tekst.
 const {chromium}=require('playwright'); const fs=require('fs'); const B='http://localhost:8765/';
-const W=[320,360,375,390,393,414,430,768,1024,1110,1200,1350,1440];
+const W=[320,360,375,390,393,402,414,430,768,1024,1110,1200,1350,1440];
 const pages=[...fs.readdirSync('.').filter(f=>f.endsWith('.html')),'book.html?pakke=voks&bil=big'];
 (async()=>{
   const br=await chromium.launch(); const q=[...pages]; let fails=0; const out=[];

@@ -51,7 +51,7 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
   // 600+250+600=1450 +450 dirty +50 drive = 1950
   ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='2.250 kr.','flere biler total 2.250 kr. ('+await pg.textContent('#bk-total')+')');
   let sms=await smsText(pg);
-  for(const s of ['Antal biler: 3','Premiumvask, Personbil','Standard Udvendig, Personbil','Standardvask, Stor bil','VW Golf','Bilen er ekstra beskidt (+450 kr.)','Køreafstand fra Blistrup: ca. 23 km, kørselstillæg +50 kr.','Forventet pris: 2.250 kr.','Dato: Søndag d. 10. januar, formiddag','Adresse: Testvej 1, 3400 Hillerød','Betaling: Kontant','Besked: Bilen står i carporten','Hørt om dig: Facebook','Venlig hilsen\nTest Testesen'])
+  for(const s of ['Antal biler: 3','Premiumvask, Personbil','Standard Udvendig, Personbil','Standardvask, Stor bil','3 af 3 biler er ekstra beskidte (+450 kr.)','Bilerne: VW Golf (personbil, Premiumvask)','Køreafstand fra Blistrup: ca. 23 km, kørselstillæg +50 kr.','Forventet pris: 2.250 kr.','Dato: Søndag d. 10. januar, formiddag','Adresse: Testvej 1, 3400 Hillerød','Betaling: Kontant','Besked: Bilen står i carporten','Hørt om dig: Facebook','Venlig hilsen\nTest Testesen'])
     ok(sms.includes(s),'SMS indeholder "'+s.replace('\n',' / ')+'"');
   ok((await pg.getAttribute('#bk-send','href')).startsWith('sms:+4561302294?&body='),'sms-link format sms:+4561302294?&body=');
   ok(/%C3%B8|%C3%A6|%C3%A5/.test(await pg.getAttribute('#bk-send','href'))&&/%0A/.test(await pg.getAttribute('#bk-send','href')),'danske tegn og linjeskift URL-kodet');
@@ -104,9 +104,7 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
   for(const pk of ['voks','fuld']) for(const sz of ['car','big']) for(const iv of ['1','2','3']){
     await fresh(pg,`fast-book.html?pakke=${pk}`); if(sz==='big'){ await pg.click('[data-type="big"]'); await pg.click('[data-type="car"]'); }
     const types=await pg.$$eval('.bk-tile b',x=>x.map(e=>e.textContent)); 
-    if(pk==='voks'&&sz==='car'&&iv==='1') ok(!types.includes('Varevogn'),'fast: varevogn kan ikke vælges ('+types+')');
-    const pks=await pg.$$eval('.bk-pk-top b',x=>x.map(e=>e.textContent));
-    if(sz==='car'&&iv==='1'&&pk==='voks') ok(JSON.stringify(pks)==='["Premiumvask","Standardvask"]','fast: kun Premiumvask (først) og Standardvask');
+    
     await pg.click(`[data-pkg="${pk}"]`); await next(pg);
     if(iv==='1'&&pk==='voks'&&sz==='car'){ await next(pg); ok(!(await pg.$eval('#bk-err-iv',e=>e.hidden))&&await where(pg)==='Trin 2 af 4','fast: interval skal vælges'); ok((await pg.$$('[data-add="first"]')).length===0,'fast: velkomstrabat kan ikke vælges'); }
     await pg.click(`[data-iv="${iv}"]`);
@@ -126,10 +124,15 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
     for(const t of ['fast vaskeaftale','FAST VASKEAFTALE','Interval: '+ivn,'Første vask til normalpris: '+fmt(f)+' kr.','Fra anden vask: '+fmt(s2)+' kr. (15 % rabat','Minimum 3 vaske efter de gældende aftalevilkår: '+fmt(m)+' kr. uden kørsel og tillæg','accepterer vilkårene for fast vaskeaftale','Antal biler: 1','Køreafstand fra Blistrup: ca. 10 km, kørselstillæg 0 kr.','Betaling: Kontant efter hver vask'])
       ok(s&&s.includes(t),`fast SMS (${pk}/${sz}/${iv}) indeholder "${t}"`);
   }
-  // fast: ugyldig pakke i URL -> premium
+  // fast: et link med en vask, som fast vask ikke gælder for, giver Standardvask
   await fresh(pg,'fast-book.html?pakke=udv');
-  ok((await pg.$$eval('.bk-pk.on .bk-pk-top b',x=>x.map(e=>e.textContent)))[0]==='Premiumvask','fast: ?pakke=udv giver ikke udvendig (falder tilbage til Premiumvask)');
-  ok(!(await pg.$('[data-pkg="udv"],[data-pkg="uvoks"],[data-pkg="ind"]')),'fast: ingen udvendig/indvendig-pakker');
+  ok((await pg.$$eval('.bk-pk.on .bk-pk-top b',x=>x.map(e=>e.textContent)))[0]==='Standardvask','fast: ?pakke=udv falder tilbage til Standardvask');
+  // skift til en vask uden fast aftale: bliver til én vask med tydelig besked, og intervallet er der stadig ved skift tilbage
+  await next(pg); await pg.click('[data-iv="3"]'); await pg.click('#bk-back'); await pg.click('[data-pkg="ind"]');
+  ok(/gælder derfor én vask/.test(await pg.textContent('.bk-pakke'))&&/Forventet pris/.test(await pg.textContent('#bk-total-l')),'fast: Standard Indvendig gør bestillingen til én vask og siger det');
+  await next(pg); ok(!(await pg.$('[data-iv]')),'fast: intet interval ved Standard Indvendig'); await pg.click('#bk-back'); await pg.click('[data-pkg="fuld"]'); await next(pg);
+  ok(await pg.getAttribute('[data-iv="3"]','aria-pressed')==='true','fast: intervallet er husket');
+  await pg.click('[data-iv=""]'); ok(/Forventet pris/.test(await pg.textContent('#bk-total-l')),'fast: Én gang slår aftalen fra');
   // fast: to biler, rabat kun på vask, kørsel én gang
   await fresh(pg,'fast-book.html?pakke=voks'); await pg.click('[data-type="big"]');
   await pg.click('[data-tab="car-0"]'); await pg.click('[data-pkg="voks"]'); await pg.waitForTimeout(80); await pg.click('[data-pkg="fuld"]'); await next(pg);

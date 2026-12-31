@@ -20,7 +20,7 @@ img{max-width:100%; height:auto}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{background:var(--bg); color:var(--ink); font-family:var(--font-body);
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body);
   font-size:1.0625rem; line-height:1.6; -webkit-font-smoothing:antialiased}
 .wrap{max-width:var(--max); margin:0 auto;
   padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -1565,3 +1565,22 @@ footer .foot-col ul{gap:0}
 .prog-top{flex-wrap:wrap}
 /* Tastatur på en smal skærm: det valgte element gemmer sig ikke bag bundlinjen */
 @media (max-width:760px){html{scroll-padding-bottom:6rem}}
+
+/* Mobilmenu: de vigtigste sider med ikon, resten som en kort liste */
+.drawer-more{list-style:none; margin:0; padding:.7rem 0 0; border-top:1px solid #FFFFFF1F; display:grid; grid-template-columns:1fr 1fr; gap:0 .6rem}
+.drawer-more a{display:flex; align-items:center; min-height:44px; padding:0 .6rem; border-radius:10px; color:var(--hall-muted); font-size:.95rem; line-height:1.2; text-decoration:none}
+.drawer-more a:hover,.drawer-more a[aria-current="page"]{color:var(--hall-ink); background:#FFFFFF0F}
+/* Platinkortet kort fortalt på prissiden */
+.plk-smal{display:grid; grid-template-columns:minmax(0,200px) minmax(0,1fr); gap:clamp(1rem,3vw,2rem); align-items:center; padding:clamp(1.1rem,3vw,1.8rem); border:1px solid var(--line); border-radius:var(--r); background:var(--surface)}
+.plk-smal img{width:100%; height:auto; display:block}
+.plk-smal h2{font-size:clamp(1.35rem,3vw,1.8rem); margin:0 0 .5rem}
+.plk-smal p{margin:0 0 .6rem; color:var(--muted); max-width:62ch}
+@media (max-width:560px){.plk-smal{grid-template-columns:minmax(0,1fr)}.plk-smal img{max-width:170px}}
+.plk-smal img{border-radius:10px}
+/* Forsiden viser de seks vigtigste spørgsmål først (årstiden bestemmer rækkefølgen) */
+.fq-kort .fq:nth-child(n+7){display:none}
+.fq-alle{justify-self:start; margin-top:1rem}
+.fq-alle[hidden]{display:none}
+@media (min-width:900px){.fq-alle{grid-column:2}}
+/* Knappen nederst i menuen er altid synlig, også på små telefoner */
+.drawer-foot{position:sticky; bottom:-1.25rem; background:var(--hall); padding-bottom:.4rem}

@@ -46,7 +46,7 @@
       el.querySelector('h1').textContent=cur.h1; el.querySelector('.lead').textContent=cur.lead;
       el.querySelector('.hero-price').replaceChildren(...cur.price.map(([t,k])=>{ const li=document.createElement('li'), b=document.createElement('b'), n=document.createElement('span');
         n.dataset.vb=k; n.textContent=price(k); b.append(n,' kr.'); li.append(t+' ',b); return li; }));
-      [cur.cta,cur.cta2].forEach(([t,h],i)=>{ const a=el.querySelectorAll('.cta a')[i]; a.textContent=t; a.href=h; });
+      [cur.cta,cur.cta2].forEach(([t,h],i)=>{ const a=el.querySelectorAll('.cta a')[i]; a.textContent=fill(t); a.href=h; });
       [...el.querySelectorAll('.hero-ok li')].forEach((li,i)=>{ li.lastChild.textContent=cur.ok[i]; });
       line(el.querySelector('[data-s="note"]'),cur.note);
     });

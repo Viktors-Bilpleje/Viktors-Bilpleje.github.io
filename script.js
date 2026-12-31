@@ -628,10 +628,16 @@ if(!window.maplibregl){ mapFail(); return; }
     btn.addEventListener('click',()=>set(!open));
     close.addEventListener('click',()=>set(false));
     scrim.addEventListener('click',()=>set(false));
-    drawer.querySelectorAll('.drawer-list a').forEach(a=>a.addEventListener('click',()=>set(false)));
+    drawer.querySelectorAll('.drawer-list a,.drawer-more a').forEach(a=>a.addEventListener('click',()=>set(false)));
     document.addEventListener('keydown',e=>{ if(open&&e.key==='Escape') set(false) });
   })();
 
+  // Forsidens spørgsmål: de seks første vises, resten med knappen. Uden JavaScript vises alle.
+  (function(){
+    const list=document.getElementById('fq-list'), b=document.getElementById('fq-alle'); if(!list||!b) return;
+    list.classList.add('fq-kort'); b.hidden=false;
+    b.addEventListener('click',()=>{ list.classList.remove('fq-kort'); b.hidden=true; const s=list.querySelector('.fq:nth-child(7) summary'); if(s) s.focus({preventScroll:true}); });
+  })();
   // Kopiér nummer
   const copy=document.getElementById('copy');
   if(copy) copy.addEventListener('click',()=>{
