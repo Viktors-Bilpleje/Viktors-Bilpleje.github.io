@@ -54,7 +54,7 @@ const forventet=j=>{ const w=j.biler.reduce((a,[t,p])=>a+PRIS[t][p],0), hose=j.n
       ok(s.includes('Antal biler: '+j.biler.length+' ('),'antal biler'); ok(s.includes('FAST VASKEAFTALE')===!!j.fast,'fast vask i beskeden');
       if(j.fast) ok(s.includes('Interval: '+IV[j.fast]+' ')&&s.includes('Fra anden vask: '+kr(F.fast)+' (15 %')&&clean(await pg.textContent('.bk-sum')).includes(kr(F.fast)),'pris fra anden vask');
       ok(s.includes('Platinkort: Jeg vil gerne bruge min gratis vask.')===!!j.platin,'Platinkort i beskeden'); if(j.platin) ok(/ikke trukket fra endnu/.test(await pg.textContent('.bk-sum')),'Platinkort forklares ikke');
-      ok(s.includes('vandslange')===!!j.nohose,'vandslange i beskeden'); ok(/ekstra beskidt \(/.test(s)===!!j.dirty,'ekstra beskidt'); ok(/Der er hundehår/.test(s)===!!j.dog,'hundehår');
+      ok(s.includes('vandslange')===!!j.nohose,'vandslange i beskeden'); ok(/ekstra beskidte? \(/.test(s)===!!j.dirty,'ekstra beskidt'); ok(/Der er hundehår/.test(s)===!!j.dog,'hundehår');
       ok(j.flex?/Jeg er fleksibel med datoen/.test(s):/(Dato|Første vask): (Man|Tirs|Ons|Tors|Fre|Lør|Søn)dag d\./.test(s),'dato'); ok(/Venlig hilsen\nTest Kunde \d+$/.test(sms),'navn til sidst');
       eks.push({nr,beskrivelse:navn,forventet:{pris:F.total,antalBiler:j.biler.length,fast:j.fast||0,platin:!!j.platin,fleksibel:!!j.flex,navn:'Test Kunde '+nr},besked:sms});
     }catch(e){ fejl.push(e.message.split('\n')[0]); }

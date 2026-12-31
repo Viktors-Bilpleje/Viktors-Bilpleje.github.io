@@ -78,7 +78,7 @@
   const startIv=IV.some(x=>x.k===q.get('interval'))?q.get('interval'):'';
   const S={
     types:{car:0,big:0,van:0}, pkg:{car:startPkg,big:startPkg,van:'ind'}, pkgs:{car:[],big:[],van:[]}, models:{car:[],big:[],van:[]}, newField:{car:-1,big:-1,van:-1}, tab:startType,
-    first:false, flex:q.get('fleksibel')==='1', nohose:false, dirty:false, dog:false, platin:false, fast:startFast, interval:startIv, km:'', accept:false,
+    first:false, flex:q.get('fleksibel')==='1', nohose:false, dirty:false, dirtyN:0, last:startPkg, msg:'', dog:false, platin:false, fast:startFast, interval:startIv, km:'', accept:false,
     date:null, time:'', wish:'', street:'', zip:'', city:'', name:'', note:'', src:'', camp:true, pay:'Kontant',
     step:0, reached:0, done:false
   };
@@ -100,6 +100,9 @@
   const FAST=()=>S.fast&&fastOk();
   // Platinkort: en gratis vask er en Standardvask (eller Premiumvask mod tillæg) og kan ikke bruges sammen med fast vask
   const platinOk=()=>!FAST()&&units().some(u=>u.k!=='van'&&VB.FAST.pkgs.includes(u.p));
+  const platin=()=>S.platin&&platinOk();
+  // Så mange af bilerne er ekstra beskidte (alle, indtil kunden vælger et andet antal)
+  const dirtyN=()=>S.dirty?Math.min(S.dirtyN||cars(),cars()):0;
   // Vand og strøm følger den fælles regel i prisdata.js: kun biler med udvendig eller komplet vask skal bruge vandslange
   const hoseCars=()=>units().filter(u=>VB.needsHose(u.p)).length;
   const inOnly=()=>cars()-hoseCars();
@@ -137,7 +140,7 @@
   // ---------- husk valgene i denne fane ----------
   // Så intet går tabt ved tilbage-knappen, genindlæsning eller når SMS-appen har været åbnet. Slettes, når fanen lukkes.
   const KEY='vb-booking', KEY_ME='vb-kontakt', ME=['street','zip','city','km','name','note','src','pay'];
-  const KEEP=['types','pkg','pkgs','models','tab','first','flex','nohose','camp','dirty','dog','platin','fast','interval','time','wish','step','reached'];
+  const KEEP=['types','pkg','pkgs','models','tab','first','flex','nohose','camp','dirty','dirtyN','last','dog','platin','fast','interval','time','wish','step','reached'];
   const read=k=>{ try{ return JSON.parse(sessionStorage.getItem(k))||null; }catch(e){ return null; } };
   function save(){
     try{
@@ -163,11 +166,13 @@
       if(!back&&q.has('foerste')) S.first=q.get('foerste')==='1';
       if(!WELCOME) S.first=false;
       // Et link siger selv, om det er fast vask. Uden et valg i linket gælder det, kunden valgte sidst
+      const antal=x=>x?Object.values(x).reduce((a,n)=>a+n,0):0;
+      if(fresh&&antal(o.types)>1&&cars()===1) S.msg='Bestillingen gælder nu 1 bil. Skal flere biler vaskes, så tryk Ret og tilføj dem.';
       if(!back&&(fresh||startFast)){ S.fast=startFast; if(startIv) S.interval=startIv; }
       const d=o.date?new Date(o.date+'T12:00:00'):null;
       if(!back&&q.get('fleksibel')==='1') S.flex=true;
       if(S.flex){ S.date=null; S.time=''; }
-      else if(d&&isFree(d)){ S.date=d; calMonth=new Date(d.getFullYear(),d.getMonth(),1,12); } else { S.time=''; S.step=Math.min(S.step,1); S.reached=Math.min(S.reached,1); }
+      else if(d&&isFree(d)){ S.date=d; calMonth=new Date(d.getFullYear(),d.getMonth(),1,12); } else { if(d) S.udvMsg=dayTxt(d)+' kan ikke vælges til den vask, så datoen er fjernet. Vælg en anden dag.'; S.time=''; S.step=Math.min(S.step,1); S.reached=Math.min(S.reached,1); }
       if(!fresh) return;
     }
     // Bil og vask er valgt på prissiden: gå direkte til tilvalg og tidspunkt
@@ -175,13 +180,13 @@
   })();
 
   function lines(){
-    const G={}; units().forEach(u=>{ const id=u.k+'|'+u.p; (G[id]=G[id]||{k:u.k,p:u.p,n:0}).n++; });
-    const L=Object.values(G).map(({k,p,n})=>{ const price=PRICES[k][p]*n;
-      return {k,p,n,price,label:(n>1?n+' × ':'')+TYPES[k].short, pkg:PK[p].name, dur:k==='van'?VAN_DUR:PK[p].dur}; });
+    const G={}; units().forEach(u=>{ const id=u.k+'|'+u.p; const g=G[id]=G[id]||{k:u.k,p:u.p,n:0,ms:[]}, m=(S.models[u.k][u.i]||'').trim(); g.n++; if(m) g.ms.push(m); });
+    const L=Object.values(G).map(({k,p,n,ms})=>{ const price=PRICES[k][p]*n;
+      return {k,p,n,ms,price,label:(n>1?n+' × ':'')+TYPES[k].short, pkg:PK[p].name, dur:k==='van'?VAN_DUR:PK[p].dur}; });
     const wash=L.reduce((a,l)=>a+l.price,0);
     const disc=S.first&&WELCOME&&!FAST()?Math.round(wash*VB.WELCOME.pct/100):0;
     const hose=S.nohose?FEES.nohose*hoseCars():0; // aldrig for biler, der kun skal gøres rene indvendigt
-    const dirty=S.dirty?FEES.dirty*cars():0;
+    const dirty=FEES.dirty*dirtyN();
     // Kørsel: én gang pr. besøg, ikke pr. bil. Ingen kørsel, når bilen vaskes hjemme hos Viktor.
     const kmN=kmNum();
     const kmSet=!atViktor()&&String(S.km).trim()!==''&&isFinite(kmN)&&kmN>=0;
@@ -235,8 +240,9 @@
   const whenTxt=()=>S.flex?FLEX+(S.wish.trim()?', '+esc(S.wish.trim()):''):(S.date?dayTxt(S.date):'')+(S.time?', '+S.time.toLowerCase():(S.wish.trim()?', '+esc(S.wish.trim()):''));
   function chosenBox(){
     if(S.step===0||S.step===3) return '';
+    const msg=S.msg?'<p class="bk-hint bk-klar" role="status">'+S.msg+'</p>':'';
     const row=(t,v,i)=>'<div class="bk-ch"><span><small>'+t+'</small><b>'+v+'</b></span><button type="button" class="bk-edit" data-go="'+i+'" aria-label="Ret '+t.toLowerCase()+'">Ret</button></div>';
-    return '<div class="bk-chosen">'+row('Din vask',washTxt(),0)+(S.step>1?row('Tidspunkt',whenTxt(),1):'')+'</div>';
+    return '<div class="bk-chosen">'+row('Din vask',washTxt(),0)+(S.step>1?row('Tidspunkt',whenTxt(),1):'')+'</div>'+msg;
   }
   const V={};
   const errBox=(id,t)=>'<p class="bk-err" id="bk-err-'+id+'" role="alert" hidden>'+t+'</p>';
@@ -286,6 +292,7 @@
       (S.fast?'<p class="bk-hint">Første vask '+kr(T.wash)+' Fra anden vask <b>'+kr(T.fastWash)+'</b> Tillæg og kørsel er ikke med i rabatten. <a href="fast-vask.html">Sådan fungerer fast vask</a></p>':'');
   };
   V.tilvalg=()=>    '<div class="bk-adds">'+ADD.filter(a=>!(a.hide&&a.hide())).map(a=>'<button type="button" class="bk-add'+(S[a.k]?' on':'')+'" data-add="'+a.k+'" aria-pressed="'+S[a.k]+'"><span class="bk-plus">'+svg(S[a.k]?CHECK:'<path d="M12 6v12M6 12h12"/>',16,2.6)+'</span><span class="bk-add-t"><b>'+a.t+'</b><small>'+(typeof a.d==='function'?a.d():a.d)+'</small></span><span class="bk-add-p mono">'+a.p()+'</span></button>').join('')+'</div>'+
+    (S.dirty&&cars()>1?'<div class="bk-count bk-dirtyn"><span>Hvor mange biler er ekstra beskidte?</span><div class="bk-step"><button type="button" data-dirtyn="-1" aria-label="Én færre beskidt bil">−</button><b aria-live="polite">'+dirtyN()+'</b><button type="button" data-dirtyn="1" aria-label="Én mere beskidt bil">+</button></div></div>':'')+
     askBox;
   // Reglerne for hverdage vises, før datoen vælges
   function weekdayNote(){
@@ -326,10 +333,11 @@
       '</div>';
   // Kørselstekst ud fra den indtastede afstand
   // "25 km" og "ca. 25" læses som 25
-  function kmNum(){ return Number(String(S.km).trim().replace(/^(ca\.?|cirka)\s*/i,'').replace(/\s*(km\.?|kilometer)$/i,'').replace(',','.')); }
+  const KM_MAX=100; // længere væk end det regner siden ikke selv kørslen ud
+  function kmNum(){ const n=Number(String(S.km).trim().replace(/^(ca\.?|cirka)\s*/i,'').replace(/\s*(km\.?|kilometer)?\s*(ca\.?)?$/i,'').replace(/^(\d{1,3})\.(\d{3})$/,'$1$2').replace(',','.')); return n>KM_MAX?NaN:n; }
   function kmTxt(){
     const raw=String(S.km).trim(); if(!raw) return 'Kender du ikke afstanden, så lad feltet stå tomt. Jeg finder den og bekræfter kørselsprisen, før din tid er aftalt.';
-    const km=kmNum(); if(!isFinite(km)||km<0) return 'Skriv afstanden som et tal, fx 14.';
+    const km=kmNum(); if(!isFinite(km)||km<0) return /\d{3}/.test(raw)?'Det er langt fra Blistrup. Jeg bekræfter, om jeg kan komme, og hvad kørslen koster.':'Skriv helst afstanden som ét tal, fx 14. Ellers finder jeg den og bekræfter kørselsprisen.';
     const f=VB.driveFee(km); return f?'Kørsel: +'+kr(f)+' (én gang pr. besøg). Jeg bekræfter afstanden.':'Kørsel: gratis (op til '+VB.DRIVE.freeKm+' km).';
   }
   // Kom kunden fra et af Viktors egne kampagnelinks, kan kilden stå i beskeden. Kunden ser den og kan slå den fra.
@@ -346,7 +354,7 @@
   V.sum=()=>{
     const T=lines(); const ex=[];
     if(S.first&&T.disc) ex.push(['Første vask (−'+VB.WELCOME.pct+' %)','−'+kr(T.disc)]); if(T.hose) ex.push([(inOnly()?'Udvendig vask':'Vask')+' hjemme hos mig i Blistrup','+'+kr(T.hose)]);
-    if(S.dirty) ex.push(['Ekstra beskidt','+'+kr(T.dirty)]); if(S.dog&&hasInside()) ex.push(['Hundehår','op til +'+kr(FEES.dogMax)]); if(S.platin) ex.push(['Gratis vask med Platinkort','Jeg tjekker kortet']);
+    if(S.dirty) ex.push(['Ekstra beskidt'+(cars()>1?' ('+dirtyN()+' af '+cars()+' biler)':''),'+'+kr(T.dirty)]); if(S.dog&&hasInside()) ex.push(['Hundehår','op til +'+kr(FEES.dogMax)]); if(platin()) ex.push(['Gratis vask med Platinkort','Jeg tjekker kortet']);
     if(!atViktor()) ex.push(T.kmSet?['Kørsel ('+String(kmNum()).replace('.',',')+' km fra Blistrup)',T.drive?'+'+kr(T.drive):'0 kr.']:['Kørsel','Jeg bekræfter prisen']);
     const box=(h,rows,cls,go)=>'<section class="bk-box'+(cls?' '+cls:'')+'"><h3>'+h+(go===undefined?'':'<button type="button" class="bk-edit" data-go="'+go+'" aria-label="Ret '+h.toLowerCase()+'">Ret</button>')+'</h3>'+rows+'</section>';
     const row=(a,b,sub)=>'<div class="bk-li"><span>'+svg(CHECK,14,3)+'<b>'+a+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="mono">'+b+'</span></div>';
@@ -359,14 +367,14 @@
         '<label class="bk-accept'+(S.accept?' on':'')+'"><input type="checkbox" id="f-accept"'+(S.accept?' checked':'')+' aria-describedby="bk-acc-err"><span>Jeg har læst og accepterer <a href="vilkaar.html#fast" target="_blank" rel="noopener">vilkårene for fast vaskeaftale</a>.</span></label>'+
         '<p class="bk-err" id="bk-acc-err"'+(S.accErr?'':' hidden')+'>Sæt flueben for at acceptere vilkårene, før du kan åbne SMS’en.</p>','bk-fast'):'';
     return '<div class="bk-sum">'+
-      box(FAST()?'Vask (hver gang)':'Vask',T.L.map(l=>row(l.pkg,kr(l.price),l.label+(modelsOf(l.k).length?' · '+esc(modelsOf(l.k).join(', ')):'')+' · '+l.dur)).join(''),'',0)+
+      box(FAST()?'Vask (hver gang)':'Vask',T.L.map(l=>row(l.pkg,kr(l.price),l.label+(l.ms.length?' · '+esc(l.ms.join(', ')):'')+' · '+l.dur)).join(''),'',0)+
       (ex.length?box(FAST()?'Tilvalg og kørsel (ingen rabat)':'Tilvalg og kørsel',ex.map(e=>row(e[0],e[1])).join(''),'',1):'')+
       box(FAST()?'Første vask':'Tidspunkt','<p class="bk-big">'+(S.flex?FLEX:(S.date?dayTxt(S.date):'Ikke valgt')+(S.time?', '+S.time.toLowerCase():''))+'</p>'+(S.flex?'<p class="bk-sm">'+FLEX_TXT+' Det er en forespørgsel og ikke en aftalt tid.</p>':'')+(S.wish?'<p class="bk-sm">'+esc(S.wish)+'</p>':'')+(atViktor()?'<p class="bk-sm">Hjemme hos mig i Blistrup. Jeg skriver adressen til dig på SMS, når vi kommer tættere på datoen.</p>':'<p class="bk-sm">'+esc([S.street,[S.zip,S.city].filter(Boolean).join(' ')].filter(Boolean).join(', '))+'</p>')+'<p class="bk-sm">Hvis vejret forhindrer vasken, finder vi en ny tid uden ekstra omkostninger. Du får besked på SMS. Ved 0 °C eller koldere laver jeg kun indvendig vask, hvis det kan gøres forsvarligt.</p>','',1)+
       box('Dine oplysninger','<p class="bk-big">'+esc(S.name)+'</p>'+(S.note.trim()?'<p class="bk-sm">'+esc(S.note.trim())+'</p>':''),'',2)+
       '<section class="bk-box bk-tot"><div class="bk-li"><span>'+svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',16)+'<b>Forventet tid</b></span><span class="mono">'+durTxt()+'</span></div>'+
         '<div class="bk-li bk-grand"><b>'+(FAST()?'Første vask, forventet pris':'Forventet pris')+'</b><b class="mono">'+kr(T.total)+'</b></div>'+
         (FAST()?'<div class="bk-li"><span><b>Fra anden vask</b></span><span class="mono">'+kr(T.fastWash+T.hose+T.dirty+T.drive)+'</span></div><p class="bk-sm">Fra anden vask med samme tillæg og kørsel. Rabatten gælder kun selve vasken.</p>':'')+
-        (atViktor()||T.kmSet?'':'<p class="bk-sm">Kørsel er ikke med i prisen endnu: gratis op til '+VB.DRIVE.freeKm+' km fra Blistrup, derefter +'+kr(VB.DRIVE.stepFee)+' pr. påbegyndt '+VB.DRIVE.stepKm+' km. Jeg bekræfter kørselsprisen.</p>')+(S.dog&&hasInside()?'<p class="bk-sm">Tillægget for hundehår, op til '+kr(FEES.dogMax)+', er ikke med i prisen endnu. Det afhænger af mængden.</p>':'')+(S.platin?'<p class="bk-sm">'+PLATIN_TXT+'</p>':'')+'</section>'+
+        (atViktor()||T.kmSet?'':'<p class="bk-sm">Kørsel er ikke med i prisen endnu: gratis op til '+VB.DRIVE.freeKm+' km fra Blistrup, derefter +'+kr(VB.DRIVE.stepFee)+' pr. påbegyndt '+VB.DRIVE.stepKm+' km. Jeg bekræfter kørselsprisen.</p>')+(S.dog&&hasInside()?'<p class="bk-sm">Tillægget for hundehår, op til '+kr(FEES.dogMax)+', er ikke med i prisen endnu. Det afhænger af mængden.</p>':'')+(platin()?'<p class="bk-sm">'+PLATIN_TXT+'</p>':'')+'</section>'+
       fastBox+
       '<section class="bk-box"><h3>Betaling</h3><div class="bk-pay">'+[['Kontant','Betal når bilen er vasket','<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'],['MobilePay','Betal når bilen er vasket','<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/>']].map(p=>'<button type="button" data-pay="'+p[0]+'" aria-pressed="'+(S.pay===p[0])+'" class="'+(S.pay===p[0]?'on':'')+'">'+svg(p[2],18)+'<span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></button>').join('')+'</div><p class="bk-sm">'+(FAST()?'Du betaler efter hver udført vask. ':'')+'Der trækkes ingen penge på hjemmesiden. Du kan skifte betalingsform på dagen.</p></section>'+
       '<section class="bk-box"><h3>Afbud</h3><p class="bk-sm">Gratis afbud senest dagen før kl. 18. Senere afbud koster '+kr(FEES.lateCancel)+' Læs <a href="vilkaar.html" target="_blank" rel="noopener">vilkårene</a> og <a href="privatliv.html" target="_blank" rel="noopener">privatlivspolitikken</a>.</p></section>'+
@@ -392,7 +400,7 @@
       '<p class="bk-big">'+(FAST()?'Fast vaskeaftale, '+ivName().toLowerCase()+'. Første vask: ':'Ønsket tid: ')+(S.flex?FLEX.toLowerCase():(S.date?dayTxt(S.date):'')+(S.time?', '+S.time.toLowerCase():''))+'</p>'+
       (atViktor()?'<p class="bk-sm">Bilen vaskes hjemme hos mig i Blistrup. Jeg skriver adressen til dig på SMS, når vi kommer tættere på datoen.</p>':'')+'<p class="bk-sm">Du betaler først, når bilen er vasket. Ved frost, sne, kraftig regn eller andre uforsvarlige forhold kan jeg flytte tiden gratis, og så skriver jeg til dig.</p>'+
       '<p class="bk-sm">Skal du aflyse, så skriv senest dagen før kl. 18, så er det gratis. Derefter koster det '+kr(FEES.lateCancel)+' <a href="vilkaar.html">Læs vilkårene</a>.</p>'+
-      (FAST()||S.platin?'':'<p class="bk-sm">Når vasken er betalt, kan du få <a href="platinkort.html">Platinkortet</a> gratis og samle stempler til en gratis vask.</p>')+
+      (FAST()||platin()?'':'<p class="bk-sm">Når vasken er betalt, kan du få <a href="platinkort.html">Platinkortet</a> gratis og samle stempler til en gratis vask.</p>')+
       '<div class="bk-done-btns"><a class="bk-next" id="bk-resend" href="'+esc(smsHref())+'">'+svg('<path d="M4 5h16v11H9l-5 4z"/>',18)+'Åbn SMS igen</a><button type="button" class="bk-ghost" id="bk-copy">Kopiér beskeden</button><a class="bk-ghost" href="'+esc(mailHref())+'">Send via mail</a></div>'+
       '<div class="bk-done-btns"><button type="button" class="bk-ghost" id="bk-edit">Ret bestillingen</button><a class="bk-ghost" href="index.html">Til forsiden</a></div>'+
       '<p class="bk-sm">Kom SMS-appen ikke frem? Kopiér beskeden, og send den til <span class="mono" style="user-select:all">61 30 22 94</span>, eller ring til mig.</p></div>';
@@ -404,15 +412,16 @@
     const order=T.L.map((l,i)=>(T.L.length>1?(i+1)+'. ':'')+l.pkg+', '+TYPES[l.k].name+(l.n>1?' ('+l.n+' stk.)':'')+' ('+kr(l.price)+')');
     const L=['Hej Viktor!','',FAST()?'Jeg vil gerne bestille en fast vaskeaftale:':'Jeg vil gerne bestille:',...order];
     L.push('Antal biler: '+cars()+' ('+sel().map(k=>S.types[k]+' '+TYPES[k].short.toLowerCase()).join(', ')+')');
-    const ms=sel().filter(k=>modelsOf(k).length).map(k=>modelsOf(k).join(', ')+(sel().length>1?' ('+TYPES[k].short.toLowerCase()+')':''));
+    // Får bilerne forskellig vask, står vasken ved hver bil
+    const ms=T.L.length>sel().length?T.L.filter(l=>l.ms.length).map(l=>l.ms.join(', ')+' ('+TYPES[l.k].short.toLowerCase()+', '+l.pkg+')'):sel().filter(k=>modelsOf(k).length).map(k=>modelsOf(k).join(', ')+(sel().length>1?' ('+TYPES[k].short.toLowerCase()+')':''));
     if(ms.length) L.push((cars()>1?'Bilerne: ':'Bilen: ')+ms.join('; '));
     if(T.hose) L.push('Vi har ingen vandslange, så '+(hoseCars()>1?'bilerne':'bilen')+(inOnly()?' med udvendig vask':'')+' skal vaskes hjemme hos dig (+'+kr(T.hose)+').'+(inOnly()?' Den indvendige rengøring kræver kun strøm og kan laves hos os.':'')+' Skriv gerne adressen til mig, når vi kommer tættere på datoen.');
-    if(S.dirty) L.push('Bilen er ekstra beskidt (+'+kr(T.dirty)+').');
+    if(S.dirty) L.push((cars()>1?dirtyN()+' af '+cars()+' biler er ekstra beskidte':'Bilen er ekstra beskidt')+' (+'+kr(T.dirty)+').');
     if(S.dog&&hasInside()) L.push('Der er hundehår i bilen, så der kommer et tillæg på op til '+kr(FEES.dogMax));
     if(!T.hose&&!S.dirty&&!(S.dog&&hasInside())) L.push('Tilvalg: ingen');
     if(S.first&&T.disc) L.push('Det er vores første vask hos dig (−'+VB.WELCOME.pct+' %, −'+kr(T.disc)+').');
     if(!atViktor()) L.push(T.kmSet?'Køreafstand fra Blistrup: ca. '+String(kmNum()).replace('.',',')+' km, kørselstillæg '+(T.drive?'+'+kr(T.drive):'0 kr.'):'Køreafstand: '+(String(S.km).trim()?'"'+String(S.km).trim()+'"':'ved ikke')+' (bekræft venligst kørselsprisen)');
-    if(S.platin) L.push('Platinkort: Jeg vil gerne bruge min gratis vask.');
+    if(platin()) L.push('Platinkort: Jeg vil gerne bruge min gratis vask.');
     if(FAST()){
       L.push('','FAST VASKEAFTALE','Interval: '+ivName().toLowerCase(),
         'Første vask til normalpris: '+kr(T.wash),
@@ -447,12 +456,12 @@
     const T=lines(); $('bk-total').textContent=kr(T.total); $('bk-total-l').textContent=FAST()?'Første vask, forventet':'Forventet pris';
     // Sådan er prisen sat sammen: rabat og tillæg er altid synlige
     const c=[]; if(T.disc) c.push('Vask '+kr(T.wash),'første vask −'+kr(T.disc)); if(T.dirty) c.push('ekstra beskidt +'+kr(T.dirty)); if(T.hose) c.push('hjemme hos mig +'+kr(T.hose)); if(T.drive) c.push('kørsel +'+kr(T.drive));
-    if(S.dog&&hasInside()) c.push('hundehår kan koste op til '+kr(FEES.dogMax)+' ekstra'); if(S.platin) c.push('gratis vask er ikke trukket fra endnu'); if(!atViktor()&&!T.kmSet) c.push('evt. kørsel over '+VB.DRIVE.freeKm+' km er ikke med');
+    if(S.dog&&hasInside()) c.push('hundehår kan koste op til '+kr(FEES.dogMax)+' ekstra'); if(platin()) c.push('gratis vask er ikke trukket fra endnu'); if(!atViktor()&&!T.kmSet) c.push('evt. kørsel over '+VB.DRIVE.freeKm+' km er ikke med');
     const cs=c.join(' · '); $('bk-calc').textContent=cs?cs[0].toUpperCase()+cs.slice(1):'';
     save();
     const body=smsBody();
     // Fast vask: SMS'en kan først åbnes, når vilkårene er accepteret
-    const locked=FAST()&&!S.accept;
+    const locked=FAST()&&(!S.accept||!S.interval);
     if(locked){ send.removeAttribute('href'); send.setAttribute('aria-disabled','true'); }
     else { send.href=smsHref(); send.removeAttribute('aria-disabled'); }
     send.classList.toggle('is-off',locked);
@@ -461,8 +470,7 @@
     const cp=$('bk-copy'); if(cp&&!S.done) cp.disabled=locked;
   }
   function render(focus){
-    if(!platinOk()) S.platin=false;
-    if(!hoseCars()) S.nohose=false; // skifter kunden til kun indvendig, forsvinder et tidligere valgt vandtillæg
+    if(!hoseCars()) S.nohose=false; // skifter kunden til kun indvendig, forsvinder et tidligere valgt vandtillæg helt
     if(S.date&&wkday(S.date)&&!multiPrem()){ S.udvMsg=dayTxt(S.date)+' kan kun bookes med '+WEEKDAY_TXT()+' til 1 eller 2 biler, så datoen er fjernet. Vælg en lørdag eller søndag.'; S.date=null; S.time=''; }
     if(S.date&&singleDay(S.date)&&!singleOk()){ S.udvMsg=dayTxt(S.date)+' kan kun bookes til Standard Indvendig, Standard Udvendig eller Premium Udvendig til 1 bil, så datoen er fjernet. Vælg en anden dag.'; S.date=null; S.time=''; }
     if(S.date&&udvDay(S.date)&&!onlyUdv()){ S.udvMsg=dayTxt(S.date)+' kan kun bookes til Standard Udvendig, så datoen er fjernet. Vælg en anden dag.'; S.date=null; }
@@ -542,14 +550,16 @@
     if(b.id==='bk-copy'){ copySms(b); return; }
     const d=b.dataset;
     const open=[...stage.querySelectorAll('.bk-err[id]:not([hidden])')].map(e=>e.id); // fejl, der allerede vises
-    if(d.type){ const k=d.type; S.types[k]=S.types[k]?0:1; if(S.types[k]) S.tab=k; render(); }
+    if(d.type||d.cnt||d.pkg){ S.accept=false; S.msg=''; } // vilkårene for fast vask accepteres for netop den bestilling, der sendes
+    if(d.type){ const k=d.type; S.types[k]=S.types[k]?0:1; if(S.types[k]){ S.tab=k; if(k!=='van'&&!S.pkgs[k].length) S.pkg[k]=S.last; } render(); }
     else if(d.cnt){ const k=d.cnt, before=S.types[k]; S.types[k]=Math.min(10,Math.max(1,S.types[k]+(+d.d))); S.newField[k]=S.types[k]>before?S.types[k]-1:-1; render(); S.newField[k]=-1;
       if(S.types[k]>before){ const inp=stage.querySelector('[data-model="'+k+'-'+(S.types[k]-1)+'"]'); if(inp){ inp.scrollIntoView({block:'nearest',behavior:REDUCE?'auto':'smooth'}); } } }
     else if(d.tab){ S.tab=d.tab; render(); }
-    else if(d.pkg){ const [k,i]=S.tab.split('-'); if(k!=='van'){ units().forEach(u=>{ if(u.k!=='van') S.pkgs[u.k][u.i]=u.p; }); S.pkgs[k][+i]=d.pkg; S.pkg[k]=d.pkg; }
+    else if(d.pkg){ const [k,i]=S.tab.split('-'); if(k!=='van'){ units().forEach(u=>{ if(u.k!=='van') S.pkgs[u.k][u.i]=u.p; }); S.pkgs[k][+i]=d.pkg; S.pkg[k]=S.last=d.pkg; }
       // gå automatisk videre til næste bil, så man kan vælge dens vask
-      const ids=units().map(u=>u.k+'-'+u.i), nx=ids.indexOf(S.tab)+1; if(nx>0&&nx<ids.length){ S.tab=ids[nx]; render(); const tb=document.querySelector('.bk-tabs'); if(tb) tb.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'}); return; }
+      const ids=units().map(u=>u.k+'-'+u.i), nx=ids.indexOf(S.tab)+1; if(nx>0&&nx<ids.length){ S.tab=ids[nx]; render(); const tb=document.querySelector('.bk-tabs'); if(tb) { tb.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'}); const nt=tb.querySelector('[aria-selected="true"]'); if(nt) nt.focus({preventScroll:true}); } return; }
       render(); }
+    else if(d.dirtyn){ S.dirtyN=Math.min(cars(),Math.max(1,dirtyN()+(+d.dirtyn))); render(); }
     else if(d.add){ S[d.add]=!S[d.add]; render(); }
     else if(d.iv!==undefined){ S.fast=!!d.iv; S.interval=d.iv; S.accept=false; render(); } // vilkårene accepteres for det interval, der er valgt
     else if(d.mon){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+(+d.mon),1,12); render(); }
@@ -565,6 +575,9 @@
     if(open.length){ valid(S.step); [...stage.querySelectorAll('.bk-err[id]')].forEach(e=>{ if(!open.includes(e.id)) e.hidden=true; }); }
   });
 
+  // Start aldrig efter et trin, der mangler noget, fx når et link til fast vask åbnes midt i en bestilling uden interval
+  if(startFast&&S.fast&&!fastOk()) S.step=0;
+  for(let k=0;k<S.step;k++) if(missing(k)){ S.step=k; break; }
   history.replaceState(Object.assign({},history.state,{vbStep:S.step}),'');
   render(false);
 })();

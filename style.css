@@ -20,7 +20,7 @@ img{max-width:100%; height:auto}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{background:var(--bg); color:var(--ink); font-family:var(--font-body);
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body);
   font-size:1.0625rem; line-height:1.6; -webkit-font-smoothing:antialiased}
 .wrap{max-width:var(--max); margin:0 auto;
   padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -1582,3 +1582,5 @@ footer .foot-col ul{gap:0}
 .fq-alle{justify-self:start; margin-top:1rem}
 .fq-alle[hidden]{display:none}
 @media (min-width:900px){.fq-alle{grid-column:2}}
+/* Knappen nederst i menuen er altid synlig, også på små telefoner */
+.drawer-foot{position:sticky; bottom:-1.25rem; background:var(--hall); padding-bottom:.4rem}

@@ -628,7 +628,7 @@ if(!window.maplibregl){ mapFail(); return; }
     btn.addEventListener('click',()=>set(!open));
     close.addEventListener('click',()=>set(false));
     scrim.addEventListener('click',()=>set(false));
-    drawer.querySelectorAll('.drawer-list a').forEach(a=>a.addEventListener('click',()=>set(false)));
+    drawer.querySelectorAll('.drawer-list a,.drawer-more a').forEach(a=>a.addEventListener('click',()=>set(false)));
     document.addEventListener('keydown',e=>{ if(open&&e.key==='Escape') set(false) });
   })();
 

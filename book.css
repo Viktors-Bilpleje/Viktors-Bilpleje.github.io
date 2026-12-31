@@ -387,3 +387,4 @@ html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
 @media (max-width:359px){.bk-sum .bk-li .mono{white-space:normal; text-align:right; flex:none; max-width:60%; overflow-wrap:normal}}
 
 .bk-tid .bk-note.bk-narrow{margin-inline:auto}
+.bk-dirtyn{max-width:34rem; margin:.8rem auto 0}

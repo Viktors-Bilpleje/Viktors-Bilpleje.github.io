@@ -51,7 +51,7 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
   // 600+250+600=1450 +450 dirty +50 drive = 1950
   ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='2.250 kr.','flere biler total 2.250 kr. ('+await pg.textContent('#bk-total')+')');
   let sms=await smsText(pg);
-  for(const s of ['Antal biler: 3','Premiumvask, Personbil','Standard Udvendig, Personbil','Standardvask, Stor bil','VW Golf','Bilen er ekstra beskidt (+450 kr.)','Køreafstand fra Blistrup: ca. 23 km, kørselstillæg +50 kr.','Forventet pris: 2.250 kr.','Dato: Søndag d. 10. januar, formiddag','Adresse: Testvej 1, 3400 Hillerød','Betaling: Kontant','Besked: Bilen står i carporten','Hørt om dig: Facebook','Venlig hilsen\nTest Testesen'])
+  for(const s of ['Antal biler: 3','Premiumvask, Personbil','Standard Udvendig, Personbil','Standardvask, Stor bil','3 af 3 biler er ekstra beskidte (+450 kr.)','Bilerne: VW Golf (personbil, Premiumvask)','Køreafstand fra Blistrup: ca. 23 km, kørselstillæg +50 kr.','Forventet pris: 2.250 kr.','Dato: Søndag d. 10. januar, formiddag','Adresse: Testvej 1, 3400 Hillerød','Betaling: Kontant','Besked: Bilen står i carporten','Hørt om dig: Facebook','Venlig hilsen\nTest Testesen'])
     ok(sms.includes(s),'SMS indeholder "'+s.replace('\n',' / ')+'"');
   ok((await pg.getAttribute('#bk-send','href')).startsWith('sms:+4561302294?&body='),'sms-link format sms:+4561302294?&body=');
   ok(/%C3%B8|%C3%A6|%C3%A5/.test(await pg.getAttribute('#bk-send','href'))&&/%0A/.test(await pg.getAttribute('#bk-send','href')),'danske tegn og linjeskift URL-kodet');
