@@ -193,8 +193,7 @@
     const drive=kmSet?VB.driveFee(kmN):0;
     // Fast vask: rabat på selve vasken fra anden vask (ikke kørsel og tillæg)
     const fastWash=L.reduce((a,l)=>a+VB.fastPrice(PRICES[l.k][l.p])*l.n,0);
-    const fastMin=wash+(VB.FAST.minWashes-1)*fastWash;
-    return {L,wash,disc,hose,dirty,drive,kmSet,fastWash,fastMin,fastSave:VB.FAST.minWashes*wash-fastMin,total:wash-disc+hose+dirty+drive};
+    return {L,wash,disc,hose,dirty,drive,kmSet,fastWash,total:wash-disc+hose+dirty+drive};
   }
   function durTxt(){
     const m=units().reduce((a,u)=>a+(u.k==='van'?75:PK[u.p].min),0);
@@ -362,7 +361,7 @@
         row('Interval',ivName()||'Ikke valgt')+
         row('Første vask',kr(T.wash),'Normalpris')+
         row('Fra anden vask',kr(T.fastWash),VB.FAST.pct+' % rabat på selve vasken')+
-        row('Minimum '+VB.FAST.minWashes+' vaske',kr(T.fastMin),'Uden kørsel og tillæg. Du sparer '+kr(T.fastSave))+
+        row('Du sparer pr. vask',kr(T.wash-T.fastWash),'Fra anden vask')+
         '<ul class="bk-terms">'+fastTerms().map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
         '<label class="bk-accept'+(S.accept?' on':'')+'"><input type="checkbox" id="f-accept"'+(S.accept?' checked':'')+' aria-describedby="bk-acc-err"><span>Jeg har læst og accepterer <a href="vilkaar.html#fast" target="_blank" rel="noopener">vilkårene for fast vaskeaftale</a>.</span></label>'+
         '<p class="bk-err" id="bk-acc-err"'+(S.accErr?'':' hidden')+'>Sæt flueben for at acceptere vilkårene, før du kan åbne SMS’en.</p>','bk-fast'):'';
@@ -388,10 +387,11 @@
   function fastTerms(){
     return ['Første vask er til normalpris. Fra anden gennemførte vask får du '+VB.FAST.pct+' % rabat på selve vasken, uanset interval.',
       'Du betaler efter hver udført vask, kontant eller med MobilePay.',
-      'Aftalen er som udgangspunkt på minimum tre vaske. Stopper du før, koster det ikke et gebyr, og du betaler kun for de vaske, der er udført.',
+      'Der er ingen binding. Du kan stoppe, når du vil, uden gebyr, og du betaler kun for de vaske, der er udført.',
+      'Du kan springe en vask over og beholde din rabat.',
       'Rabatten gælder ikke kørsel og tillæg.',
       'Aflyste og flyttede vaske tæller ikke som gennemførte. Flytter jeg på grund af vejret, beholder du rabatten.',
-      'Du har 14 dages fortrydelsesret, og du kan altid opsige aftalen efter reglerne i <a href="vilkaar.html#fast" target="_blank" rel="noopener">vilkårene</a>.',
+      'Du har 14 dages fortrydelsesret.',
       'Tiden er først bekræftet, når jeg har svaret på din besked.'];
   }
   function doneView(){
@@ -426,7 +426,6 @@
       L.push('','FAST VASKEAFTALE','Interval: '+ivName().toLowerCase(),
         'Første vask til normalpris: '+kr(T.wash),
         'Fra anden vask: '+kr(T.fastWash)+' ('+VB.FAST.pct+' % rabat på selve vasken)',
-        'Minimum '+VB.FAST.minWashes+' vaske efter de gældende aftalevilkår: '+kr(T.fastMin)+' uden kørsel og tillæg',
         'Jeg har læst og accepterer vilkårene for fast vaskeaftale.');
       L.push('','Forventet pris for første vask: '+kr(T.total)+(T.kmSet||atViktor()?'':' + evt. kørsel'));
     } else L.push('','Forventet pris: '+kr(T.total)+(T.kmSet||atViktor()?'':' + evt. kørsel'));
