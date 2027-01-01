@@ -24,6 +24,28 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=1942a0bb">
+<style>
+.fv-r{position:absolute;opacity:0;pointer-events:none}
+.fv-vaelg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.fv-vaelg label{display:grid;place-items:center;min-height:44px;padding:0 1.3rem;border-radius:999px;font-weight:600;color:var(--muted);cursor:pointer}
+#fv-car:checked~.fv-vaelg [for=fv-car],#fv-big:checked~.fv-vaelg [for=fv-big]{background:var(--ink);color:#060D12}
+#fv-car:focus-visible~.fv-vaelg [for=fv-car],#fv-big:focus-visible~.fv-vaelg [for=fv-big]{outline:3px solid var(--signal);outline-offset:2px}
+#fv-car:checked~.fv-cards .is-big,#fv-big:checked~.fv-cards .is-car{display:none}
+.fv-body>div{display:grid;gap:.6rem}
+.fv-pris{margin:0;color:var(--muted)}
+.fv-pris b{font-size:2rem;line-height:1.1;color:var(--signal);margin-right:.2rem}
+.fv-body .btn{margin-top:.4rem}
+.head .fv-points{margin-top:1rem}
+@media (min-width:600px){.head .fv-points{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}}
+@media (min-width:901px){.fv-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fv-ford{list-style:none;margin:0;padding:.4rem 1.2rem;display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.fv-ford li{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.fv-ford li:last-child{border-bottom:0}
+.fv-ford svg{flex:none;margin-top:.25rem;color:var(--signal)}
+.fv-ford div{display:grid;gap:.15rem;align-content:start}
+.fv-ford div>span{color:var(--muted)}
+@media (min-width:760px){.fv-ford{grid-template-columns:1fr 1fr;column-gap:2.5rem}.fv-ford li:nth-last-child(2){border-bottom:0}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -71,71 +93,83 @@
   <div class="wrap">
     <div class="head">
       <h1 id="fvp-h">Fast vask uden binding</h1>
-      <p>Jeg kommer hjem til dig og vasker bilen hver måned, hver anden måned eller hver tredje måned. Første vask er til normalpris. Fra anden vask sparer du <span data-vb="pct">15</span> % på selve vasken.</p>
-      <p>Du betaler efter hvert besøg og kan stoppe, når du vil.</p>
+      <p>Jeg vasker bilen hjemme hos dig hver måned, hver anden eller hver tredje måned. Fra anden vask sparer du <span data-vb="pct">15</span> %.</p>
+      <ul class="fv-points"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ingen binding</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Betal efter hver vask</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Spring en vask over, når du vil</span></li></ul>
     </div>
-    <h2 class="pr-h2">Vælg din faste vask</h2>
+    <h2 class="pr-h2" id="priseksempler">Vælg din faste vask</h2>
+    <input class="fv-r" type="radio" name="fv-bil" id="fv-car" checked><input class="fv-r" type="radio" name="fv-bil" id="fv-big">
+    <div class="fv-vaelg"><label for="fv-car">Personbil</label><label for="fv-big">Stor bil</label></div>
     <div class="fv-cards">
       <article class="fv-card">
         <div class="pk-img pk-split"><figure><img src="galleri/kona/kona-kabine-efter-800.webp" srcset="galleri/kona/kona-kabine-efter-480.webp 480w, galleri/kona/kona-kabine-efter-800.webp 800w" sizes="(max-width:560px) 50vw, 280px" alt="Ren forkabine i en Hyundai Kona efter indvendig vask" width="800" height="600" loading="lazy" decoding="async" style="object-position:42% 60%"><figcaption>Indvendig</figcaption></figure><figure><img src="galleri/eqc/eqc-side-efter-800.webp" srcset="galleri/eqc/eqc-side-efter-800.webp 800w, galleri/eqc/eqc-side-efter-1200.webp 1200w" sizes="(max-width:560px) 50vw, 280px" alt="Blank sort lak og ren fælg på en Mercedes EQC efter udvendig vask" width="800" height="600" loading="lazy" decoding="async" style="object-position:92% 60%"><figcaption>Udvendig</figcaption></figure></div>
         <div class="fv-body">
           <h3>Standardvask</h3>
-          <dl class="fv-rows">
-            <div><dt>Første vask</dt><dd class="mono"><span data-vb="car.fuld">600</span> kr.</dd></div>
-            <div class="fv-hl"><dt>Fra anden vask</dt><dd class="mono"><span data-vb="fast.car.fuld">510</span> kr.</dd></div>
-          </dl>
-          <p class="fv-save">Du sparer <b class="mono"><span data-vb="diff.car.fuld">90</span> kr.</b> pr. vask fra anden vask</p>
-          <a class="btn btn-signal" href="book.html?fast=1&amp;pakke=fuld">Vælg fast Standardvask</a>
+          <div class="is-car">
+            <p class="fv-pris"><b class="mono"><span data-vb="fast.car.fuld">510</span> kr.</b> fra anden vask</p>
+            <p class="fv-save">Første vask <span data-vb="car.fuld">600</span> kr. Du sparer <span data-vb="diff.car.fuld">90</span> kr. hver gang derefter.</p>
+            <a class="btn btn-signal" href="book.html?fast=1&amp;pakke=fuld">Vælg Standardvask</a>
+          </div>
+          <div class="is-big">
+            <p class="fv-pris"><b class="mono"><span data-vb="fast.big.fuld">595</span> kr.</b> fra anden vask</p>
+            <p class="fv-save">Første vask <span data-vb="big.fuld">700</span> kr. Du sparer <span data-vb="diff.big.fuld">105</span> kr. hver gang derefter.</p>
+            <a class="btn btn-signal" href="book.html?fast=1&amp;pakke=fuld&amp;bil=big">Vælg Standardvask</a>
+          </div>
         </div>
       </article>
       <article class="fv-card">
         <div class="pk-img pk-split"><figure><img src="galleri/web/fuld-indvendig-800.webp" srcset="galleri/web/fuld-indvendig-480.webp 480w, galleri/web/fuld-indvendig-800.webp 800w" sizes="(max-width:560px) 50vw, 280px" alt="Ren kabine i en VW Passat efter indvendig vask" width="800" height="600" loading="lazy" decoding="async" style="object-position:40% 60%"><figcaption>Indvendig</figcaption></figure><figure><img src="galleri/web/peugeot-208-premium-800.webp" srcset="galleri/web/peugeot-208-premium-480.webp 480w, galleri/web/peugeot-208-premium-800.webp 800w" sizes="(max-width:560px) 50vw, 280px" alt="Sort Peugeot 208 med blank lak efter udvendig håndvask" width="800" height="500" loading="lazy" decoding="async" style="object-position:28% 60%"><figcaption>Udvendig</figcaption></figure></div>
         <div class="fv-body">
           <h3>Premiumvask</h3>
-          <dl class="fv-rows">
-            <div><dt>Første vask</dt><dd class="mono"><span data-vb="car.voks">700</span> kr.</dd></div>
-            <div class="fv-hl"><dt>Fra anden vask</dt><dd class="mono"><span data-vb="fast.car.voks">595</span> kr.</dd></div>
-          </dl>
-          <p class="fv-save">Du sparer <b class="mono"><span data-vb="diff.car.voks">105</span> kr.</b> pr. vask fra anden vask</p>
-          <a class="btn btn-signal" href="book.html?fast=1&amp;pakke=voks">Vælg fast Premiumvask</a>
+          <div class="is-car">
+            <p class="fv-pris"><b class="mono"><span data-vb="fast.car.voks">595</span> kr.</b> fra anden vask</p>
+            <p class="fv-save">Første vask <span data-vb="car.voks">700</span> kr. Du sparer <span data-vb="diff.car.voks">105</span> kr. hver gang derefter.</p>
+            <a class="btn btn-signal" href="book.html?fast=1&amp;pakke=voks">Vælg Premiumvask</a>
+          </div>
+          <div class="is-big">
+            <p class="fv-pris"><b class="mono"><span data-vb="fast.big.voks">680</span> kr.</b> fra anden vask</p>
+            <p class="fv-save">Første vask <span data-vb="big.voks">800</span> kr. Du sparer <span data-vb="diff.big.voks">120</span> kr. hver gang derefter.</p>
+            <a class="btn btn-signal" href="book.html?fast=1&amp;pakke=voks&amp;bil=big">Vælg Premiumvask</a>
+          </div>
         </div>
       </article>
     </div>
-    <p class="fv-small" style="margin-top:1rem">Priser for personbil uden kørsel og tillæg. Pakkerne indeholder det samme som ved en almindelig vask, <a href="priser.html#forskel">se forskellen her</a>. Varevogne kan ikke vælges til fast vask.</p>
+    <p class="fv-small" style="margin-top:1rem">Kørsel over 20 km fra Blistrup og tillæg er ikke med i prisen. <a href="priser.html#forskel">Se forskellen på de to vaske</a>.</p>
   </div>
 </section>
-<section class="page-sec" id="priseksempler" aria-labelledby="fv-pr-h">
+<section class="page-sec" aria-labelledby="fv-f-h">
   <div class="wrap">
-    <div class="head"><h2 id="fv-pr-h">Hvad koster fast vask?</h2><p>Priserne er uden eventuelle tillæg og kørsel. Kørsel er gratis op til 20 km fra Blistrup og koster derefter 50 kr. pr. påbegyndt 20 km, én gang pr. besøg.</p></div>
-    <div class="fv-table-wrap"><table class="fv-table fv-stack">
-      <thead><tr><th scope="col">Pakke</th><th scope="col">Første vask</th><th scope="col">Fra anden vask</th><th scope="col">Du sparer pr. vask</th></tr></thead>
-      <tbody><tr><th scope="row">Standardvask, personbil</th><td data-l="Første vask"><span data-vb="car.fuld">600</span> kr.</td><td class="hl" data-l="Fra anden vask"><span data-vb="fast.car.fuld">510</span> kr.</td><td data-l="Du sparer pr. vask"><span data-vb="diff.car.fuld">90</span> kr.</td></tr><tr><th scope="row">Standardvask, stor bil</th><td data-l="Første vask"><span data-vb="big.fuld">700</span> kr.</td><td class="hl" data-l="Fra anden vask"><span data-vb="fast.big.fuld">595</span> kr.</td><td data-l="Du sparer pr. vask"><span data-vb="diff.big.fuld">105</span> kr.</td></tr><tr><th scope="row">Premiumvask, personbil</th><td data-l="Første vask"><span data-vb="car.voks">700</span> kr.</td><td class="hl" data-l="Fra anden vask"><span data-vb="fast.car.voks">595</span> kr.</td><td data-l="Du sparer pr. vask"><span data-vb="diff.car.voks">105</span> kr.</td></tr><tr><th scope="row">Premiumvask, stor bil</th><td data-l="Første vask"><span data-vb="big.voks">800</span> kr.</td><td class="hl" data-l="Fra anden vask"><span data-vb="fast.big.voks">680</span> kr.</td><td data-l="Du sparer pr. vask"><span data-vb="diff.big.voks">120</span> kr.</td></tr></tbody>
-    </table></div>
+    <div class="head"><h2 id="fv-f-h">Fordele ved fast vask</h2></div>
+    <ul class="fv-ford">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Du skal ikke huske at booke</b><span>Vi aftaler næste tid, inden jeg kører.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Du sparer, hver gang jeg kommer igen</b><span><span data-vb="diff.car.fuld">90</span>–<span data-vb="diff.big.voks">120</span> kr. pr. vask fra anden vask.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Du slipper for vaskehallen</b><span>Jeg kommer hjem til dig, og du kan lave noget andet imens.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Bilen er pæn hele året</b><span>Snavs, sand og krummer når ikke at hobe sig op.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Du passer på lakken</b><span>Fugleklatter kan ætse lakken, hvis de bliver siddende.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Det er mig hver gang</b><span>Jeg kender din bil og ved, hvad den trænger til.</span></div></li>
+    </ul>
   </div>
 </section>
 <section class="page-sec" aria-labelledby="fv-how-h">
   <div class="wrap">
     <div class="head"><h2 id="fv-how-h">Sådan fungerer det</h2></div>
     <ol class="fv-steps">
-      <li><b>Vælg vask og interval</b><span>Du sender en færdigskrevet besked, og jeg bekræfter tiden.</span></li>
-      <li><b>Vi aftaler næste vask, inden jeg kører</b><span>Så har du altid en tid i kalenderen.</span></li>
-      <li><b>Jeg sender en SMS et par dage før</b><span>Passer dagen ikke alligevel, finder vi en ny.</span></li>
-      <li><b>Du betaler, når bilen er ren</b><span>Kontant eller MobilePay. Intet trækkes automatisk.</span></li>
+      <li><b>Book første vask</b><span>Jeg bekræfter tiden på SMS.</span></li>
+      <li><b>Vi aftaler den næste på stedet</b><span>Jeg sender en SMS et par dage før.</span></li>
+      <li><b>Betal, når bilen er ren</b><span>Kontant eller MobilePay.</span></li>
     </ol>
   </div>
 </section>
 <section class="page-sec" id="betingelser" aria-labelledby="fv-t-h">
   <div class="wrap">
-    <div class="head"><h2 id="fv-t-h">Det skal du vide, før du bestiller</h2></div>
-    <ul class="fv-terms"><li><b>Interval:</b> du vælger vask hver måned, hver anden måned eller hver tredje måned.</li><li><b>Første vask er til normalpris.</b> Fra anden gennemførte vask får du <span data-vb="pct">15</span> % rabat på selve vasken, uanset interval.</li><li><b>Betaling efter hver vask</b>, kontant eller med MobilePay. Der trækkes aldrig betaling på forhånd.</li><li><b>Ingen binding.</b> Du kan stoppe, når du vil, uden gebyr, og du betaler kun for de vaske, der er udført. Du har også 14 dages fortrydelsesret.</li><li><b>Pause:</b> skriv til mig, så springer vi en vask over. Du beholder din rabat.</li><li><b>Afbud:</b> en aftalt tid skal aflyses efter de almindelige <a href="vilkaar.html#afbud">afbudsregler</a>.</li><li><b>Rabatten gælder ikke kørsel og tillæg</b> (fx ingen vandslange, ekstra beskidt bil og hundehår).</li><li><b>Aflyste og flyttede vaske tæller ikke</b> som gennemførte vaske.</li><li><b>Vejret:</b> flytter jeg vasken på grund af vejret, er det gratis, og du beholder din rabat.</li><li><b>Det skal du have klar:</b> <span data-ready="ud">Du skal have adgang til en vandslange og strøm. Jeg medbringer resten af udstyret.</span></li><li><b>Bekræftelse:</b> du bestiller ved at sende en færdigskrevet SMS eller mail. Tiden er først bekræftet, når jeg har svaret.</li></ul>
-    <p class="fv-small" style="margin-top:1rem">De fulde vilkår står i <a href="vilkaar.html#fast">vilkår for fast vaskeaftale</a>.</p>
-  </div>
-</section>
-<section class="page-sec" aria-labelledby="fv-w-h">
-  <div class="wrap">
-    <div class="head"><h2 id="fv-w-h">Jeg vasker hele året, når vejret tillader det</h2>
-    <p>Ved frost, sne, kraftig regn eller andre forhold, hvor det ikke er forsvarligt, kan vasken flyttes, og det er gratis. Ved 0 °C eller koldere laver jeg kun indvendig vask, hvis det kan gøres forsvarligt, og den udvendige vask flyttes til en anden dag. Som fast kunde beholder du din rabat.</p></div>
-    <div class="fv-cta"><a class="btn btn-signal" href="book.html?fast=1">Book fast vask</a><a class="fe-link" href="priser.html">Se priser på en enkelt vask<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="head"><h2 id="fv-t-h">Godt at vide</h2></div>
+    <div class="fq-list">
+      <details class="fq"><summary>Hvordan stopper jeg eller holder pause?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Skriv til mig. Det koster ikke et gebyr, og du beholder din rabat, hvis du springer en vask over. En tid, vi allerede har aftalt, aflyses efter de almindelige <a href="vilkaar.html#afbud">afbudsregler</a>.</p></details>
+      <details class="fq"><summary>Hvad får jeg rabat på?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Du får <span data-vb="pct">15</span> % på selve vasken fra anden gennemførte vask, uanset hvor tit jeg kommer. Rabatten gælder ikke kørsel og tillæg, fx ingen vandslange, ekstra beskidt bil og hundehår. Aflyste og flyttede vaske tæller ikke som gennemførte. Fast vask kan ikke vælges til varevogne.</p></details>
+      <details class="fq"><summary>Hvad sker der i dårligt vejr?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Ved frost, sne eller kraftig regn flytter jeg vasken gratis, og du beholder din rabat. Ved 0 °C eller koldere laver jeg kun indvendig vask, hvis det kan gøres forsvarligt.</p></details>
+      <details class="fq"><summary>Hvad skal jeg have klar?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><span data-ready="ud">Du skal have adgang til en vandslange og strøm. Jeg medbringer resten af udstyret.</span></p></details>
+    </div>
+    <p class="fv-small" style="margin:1rem 0 1.5rem">Du har 14 dages fortrydelsesret. Alt står i <a href="vilkaar.html#fast">vilkårene for fast vask</a>.</p>
+    <div class="fv-cta"><a class="btn btn-signal" href="book.html?fast=1">Book fast vask</a></div>
   </div>
 </section>
 </main>
