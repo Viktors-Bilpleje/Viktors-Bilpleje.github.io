@@ -287,8 +287,8 @@
   V.aftale=()=>{
     const T=lines(), on=k=>k?S.fast&&S.interval===k:!S.fast;
     const btn=(k,b,s)=>'<button type="button" data-iv="'+k+'" aria-pressed="'+on(k)+'"'+(on(k)?' class="on"':'')+'><b>'+b+'</b><small>'+s+'</small></button>';
-    return '<div class="bk-times bk-iv" role="group" aria-label="Hvor ofte skal bilen vaskes?">'+btn('','Én gang','Normal pris')+IV.map(x=>btn(x.k,x.name,'−'+VB.FAST.pct+' % fra anden vask')).join('')+'</div>'+errBox('iv','Vælg, hvor ofte bilen skal vaskes.')+
-      (S.fast?'<p class="bk-hint">Første vask '+kr(T.wash)+' Fra anden vask <b>'+kr(T.fastWash)+'</b> Tillæg og kørsel er ikke med i rabatten. <a href="fast-vask.html">Sådan fungerer fast vask</a></p>':'');
+    return '<div class="bk-times bk-iv" role="group" aria-label="Hvor ofte skal bilen vaskes?">'+btn('','Én gang',kr(T.wash))+IV.map(x=>btn(x.k,x.name,kr(T.fastWash)+' fra anden vask')).join('')+'</div>'+errBox('iv','Vælg, hvor ofte bilen skal vaskes.')+
+      '<p class="bk-hint">'+(S.fast?'Første vask koster '+kr(T.wash)+' Rabatten gælder ikke tillæg og kørsel. ':'')+'Fast vask er uden binding. <a href="fast-vask.html">Sådan fungerer det</a></p>';
   };
   V.tilvalg=()=>    '<div class="bk-adds">'+ADD.filter(a=>!(a.hide&&a.hide())).map(a=>'<button type="button" class="bk-add'+(S[a.k]?' on':'')+'" data-add="'+a.k+'" aria-pressed="'+S[a.k]+'"><span class="bk-plus">'+svg(S[a.k]?CHECK:'<path d="M12 6v12M6 12h12"/>',16,2.6)+'</span><span class="bk-add-t"><b>'+a.t+'</b><small>'+(typeof a.d==='function'?a.d():a.d)+'</small></span><span class="bk-add-p mono">'+a.p()+'</span></button>').join('')+'</div>'+
     (S.dirty&&cars()>1?'<div class="bk-count bk-dirtyn"><span>Hvor mange biler er ekstra beskidte?</span><div class="bk-step"><button type="button" data-dirtyn="-1" aria-label="Én færre beskidt bil">−</button><b aria-live="polite">'+dirtyN()+'</b><button type="button" data-dirtyn="1" aria-label="Én mere beskidt bil">+</button></div></div>':'')+
