@@ -422,6 +422,8 @@ html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
 @media (max-width:760px){
   .bk-intro{margin-bottom:.2rem}
   .bk-head p{display:none}
+  /* Trinnet står allerede i linjen øverst; teksten er stadig der for skærmlæsere */
+  .bk-where,.bk-wrap:not(.bk-later) .bk-head{position:absolute; margin:0; opacity:0; pointer-events:none}
   .bk-stage{padding-top:.9rem}
   .bk-head{margin-bottom:1rem}
   .bk-part+.bk-part{margin-top:1.6rem; padding-top:1.4rem}
