@@ -100,7 +100,7 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
   await pg.goto(B+'index.html?dato=2026-12-20'); ok(!/Nye priser fra|Booker du inden|Book før 1\. januar/.test(await pg.evaluate(()=>document.body.innerText)),'før 1. jan: intet løfte om de gamle priser');
 
   // ===== FAST VASK =====
-  const FP={voks:{car:[700,595,1890,210],big:[800,680,2160,240]},fuld:{car:[600,510,1620,180],big:[700,595,1890,210]}};
+  const FP={voks:{car:[700,595],big:[800,680]},fuld:{car:[600,510],big:[700,595]}};
   for(const pk of ['voks','fuld']) for(const sz of ['car','big']) for(const iv of ['1','2','3']){
     await fresh(pg,`fast-book.html?pakke=${pk}`); if(sz==='big'){ await pg.click('[data-type="big"]'); await pg.click('[data-type="car"]'); }
     const types=await pg.$$eval('.bk-tile b',x=>x.map(e=>e.textContent)); 
@@ -110,9 +110,9 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
     await pg.click(`[data-iv="${iv}"]`);
     await toCalendarPickJanSunday(pg); await next(pg);
     await pg.fill('#f-street','Vej 2'); await pg.fill('#f-km','10'); await pg.fill('#f-name','Fast Kunde'); await next(pg);
-    const [f,s2,m,sv]=FP[pk][sz]; const fmt=n=>n.toLocaleString('da-DK');
+    const [f,s2]=FP[pk][sz]; const fmt=n=>n.toLocaleString('da-DK');
     const sum=await pg.textContent('.bk-fast');
-    ok(sum.includes(fmt(f)+' kr.')&&sum.includes(fmt(s2)+' kr.')&&sum.includes(fmt(m)+' kr.')&&sum.includes('sparer '+fmt(sv)+' kr.'),`fast ${pk}/${sz}/interval ${iv}: ${fmt(f)} → ${fmt(s2)}, min ${fmt(m)}, spar ${fmt(sv)}`);
+    ok(sum.includes(fmt(f)+' kr.')&&sum.includes(fmt(s2)+' kr.')&&/Du sparer pr\. vask/.test(sum)&&sum.includes(fmt(f-s2)+' kr.')&&/ingen binding/.test(sum)&&!/inimum/.test(sum),`fast ${pk}/${sz}/interval ${iv}: ${fmt(f)} → ${fmt(s2)}, spar ${fmt(f-s2)}, ingen binding`);
     if(sz==='car'&&iv!=='1') continue;
     // accept påkrævet
     ok(await pg.getAttribute('#bk-send','href')===null&&await pg.getAttribute('#bk-send','aria-disabled')==='true','fast: SMS-knap låst før accept');
@@ -121,7 +121,7 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
     await pg.check('#f-accept'); await pg.waitForTimeout(50);
     const s=await smsText(pg);
     const ivn={'1':'hver måned','2':'hver anden måned','3':'hver tredje måned'}[iv];
-    for(const t of ['fast vaskeaftale','FAST VASKEAFTALE','Interval: '+ivn,'Første vask til normalpris: '+fmt(f)+' kr.','Fra anden vask: '+fmt(s2)+' kr. (15 % rabat','Minimum 3 vaske efter de gældende aftalevilkår: '+fmt(m)+' kr. uden kørsel og tillæg','accepterer vilkårene for fast vaskeaftale','Antal biler: 1','Køreafstand fra Blistrup: ca. 10 km, kørselstillæg 0 kr.','Betaling: Kontant efter hver vask'])
+    for(const t of ['fast vaskeaftale','FAST VASKEAFTALE','Interval: '+ivn,'Første vask til normalpris: '+fmt(f)+' kr.','Fra anden vask: '+fmt(s2)+' kr. (15 % rabat','accepterer vilkårene for fast vaskeaftale','Antal biler: 1','Køreafstand fra Blistrup: ca. 10 km, kørselstillæg 0 kr.','Betaling: Kontant efter hver vask'])
       ok(s&&s.includes(t),`fast SMS (${pk}/${sz}/${iv}) indeholder "${t}"`);
   }
   // fast: et link med en vask, som fast vask ikke gælder for, giver Standardvask
@@ -140,7 +140,7 @@ async function smsText(pg){ const h=await pg.getAttribute('#bk-send','href'); re
   await pg.fill('#f-street','V 3'); await pg.fill('#f-km','45'); await pg.fill('#f-name','To Biler'); await next(pg);
   // vask 700+700=1400; fra anden 595+595=1190; dirty 300; kørsel 100 (én gang)
   ok((await pg.textContent('#bk-total')).replace(/\s/g,' ')==='1.800 kr.','fast 2 biler første vask 1.800 kr. (1400+300+100)');
-  const sum2=await pg.textContent('.bk-sum'); ok(sum2.includes('1.190 kr.')&&sum2.includes('3.780 kr.')&&sum2.includes('1.590 kr.'),'fast 2 biler: fra anden 1.190, min 3.780, fra anden inkl. tillæg 1.590');
+  const sum2=await pg.textContent('.bk-sum'); ok(sum2.includes('1.190 kr.')&&sum2.includes('210 kr.')&&sum2.includes('1.590 kr.'),'fast 2 biler: fra anden 1.190, spar 210, fra anden inkl. tillæg 1.590');
 
   ok(errs.length===0,'ingen JavaScript-fejl ('+errs.join(' | ')+')');
   await br.close(); console.log(fails?fails+' FEJL':'ALLE TESTS BESTÅET'); process.exit(fails?1:0);
