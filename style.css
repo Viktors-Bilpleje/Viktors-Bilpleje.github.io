@@ -1584,3 +1584,35 @@ footer .foot-col ul{gap:0}
 @media (min-width:900px){.fq-alle{grid-column:2}}
 /* Knappen nederst i menuen er altid synlig, også på små telefoner */
 .drawer-foot{position:sticky; bottom:-1.25rem; background:var(--hall); padding-bottom:.4rem}
+
+/* ===== Januar 2027: kortere forside, roligere top på telefonen og færre billeder fra start ===== */
+.hjem>section:not(.hero){padding-block:clamp(3.2rem,6vw,5rem)}
+@media (max-width:760px){
+  .hjem>section:not(.hero){padding-block:2.1rem}
+  .hjem .hero-img{aspect-ratio:4/3; object-position:62% 60%}
+  .hjem .hero-price li:not(.hp-kort),.hjem .hero .cta .btn-ghost{display:none}
+  /* Nummeret står lige over og i linjen nederst på skærmen */
+  .hjem .o-phone{display:none}
+  .hjem .pk-img{aspect-ratio:16/7}
+  .hjem .head{margin-bottom:1.1rem}
+}
+@media (max-width:760px) and (max-height:700px){.hjem .hero-img{aspect-ratio:16/9}}
+.igen-to{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem}
+.igen-kort{display:flex; flex-direction:column; gap:.8rem; min-width:0; padding:clamp(1.2rem,3vw,2rem); border:1px solid var(--line); border-radius:var(--r); background:var(--surface)}
+.igen-fast{border-color:#FFD23F55; background:linear-gradient(160deg,#FFD23F14,var(--surface) 45%)}
+.igen-kort h3{margin:0; font:700 clamp(1.35rem,3vw,1.7rem)/1.15 var(--font-display); letter-spacing:-.02em}
+.igen-kort p{margin:0; color:var(--muted)}
+.igen-kort .igen-sm{font-size:.95rem}
+.igen-top{display:flex; align-items:flex-start; justify-content:space-between; gap:1rem}
+.igen-kort img{width:clamp(130px,15vw,200px); height:auto; border-radius:12px; display:block; flex:none}
+.igen-pris{margin:0; display:grid}
+.igen-pris div{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.55rem 0; border-bottom:1px solid var(--line)}
+.igen-pris dt{font-weight:600}
+.igen-pris dd{margin:0; white-space:nowrap; font-variant-numeric:tabular-nums}
+.igen-pris s{color:var(--muted); margin-right:.5rem}
+.igen-pris b{color:var(--signal); font-size:1.15rem}
+.igen-knap{margin-top:auto; padding-top:.3rem; display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.1rem}
+@media (max-width:760px){.igen-to{grid-template-columns:minmax(0,1fr)}}
+/* Arbejdsbilleder og videoer to og to på telefonen */
+@media (max-width:520px){.g-photos{grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem .7rem}}
+@media (max-width:340px){.hjem .hero .cta .btn{font-size:.94rem; padding-inline:.6rem}}

@@ -388,3 +388,45 @@ html:has(.bk-page){scroll-padding-bottom:calc(var(--foot,7rem) + 1rem)}
 
 .bk-tid .bk-note.bk-narrow{margin-inline:auto}
 .bk-dirtyn{max-width:34rem; margin:.8rem auto 0}
+
+/* ===== Januar 2027: samme stil som resten af siden (blålige kort, tekst til venstre) og kortere første trin ===== */
+.bk-page{--bk-bg:var(--bg); --bk-card:var(--surface); --bk-card2:#13212B; --bk-line:var(--line); --bk-line2:#2E414D; --bk-ink:var(--ink);
+  background:radial-gradient(1200px 600px at 80% -10%,#122531 0%,transparent 60%),var(--bg); background-attachment:fixed}
+.bk-app,.bk-wrap{--bk-muted:var(--muted)}
+.bk-foot{background:#060D12EB}
+.bk-intro,.bk-head,.bk-part-h,.bk-sub-h,.bk-hint,.bk-where,.bk-nextfree,.bk-udv-note{text-align:left; margin-inline:0}
+.bk-links,.bk-nextfree,.bk-udv-note,.bk-tabs{justify-content:flex-start}
+.bk-prog,.bk-bar,.bk-types,.bk-valgte,.bk-adds,.bk-form,.bk-narrow,.bk-cal,.bk-times,.bk-chosen,.bk-sum,.bk-flex,.bk-km,.bk-dirtyn,.bk-err,.bk-note.warn,.bk-tid .bk-note.bk-narrow{margin-inline:0}
+.bk-note.warn,.bk-err{text-align:left}
+.bk-hint{max-width:46rem}
+.bk-intro p{margin-inline:0}
+.bk-nextfree .bk-edit{margin-left:0; padding-left:0}
+.bk-pkgs.one{justify-content:start}
+.bk-pk.hot{background:var(--bk-card)}
+/* biltyper som tre knapper */
+.bk-types,.bk-types:has(*){grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; max-width:46rem}
+.bk-tile{justify-items:center; align-content:center; gap:.15rem; padding:.7rem .3rem; min-height:84px; text-align:center; border:1px solid var(--bk-line2); border-radius:16px; background:var(--bk-card)}
+.bk-tile.on{border-color:var(--bk-ivory); box-shadow:0 0 0 1px var(--bk-ivory)}
+.bk-tic{width:34px; height:30px; margin:0; background:none; border:0}
+.bk-tile b{font-size:1rem}
+.bk-tile .bk-tick{top:.4rem; right:.4rem; width:20px; height:20px; visibility:hidden}
+.bk-tile.on .bk-tick{visibility:visible; background:var(--bk-ivory); border-color:var(--bk-ivory); color:#16130C}
+.bk-bilinfo{margin:.7rem 0 0}
+.bk-valgte{display:grid; gap:.6rem; max-width:46rem; margin-top:.8rem}
+.bk-valgte .bk-count{border-top:0; gap:.8rem; padding:.8rem 1rem .6rem}
+.bk-count>span{display:grid; gap:.1rem; min-width:0}
+.bk-count>span b{color:var(--bk-ink); font-size:1.05rem}
+.bk-count>span small{font-size:.92rem; line-height:1.35}
+.bk-valgte .bk-models{padding:0 1rem .9rem}
+@media (max-width:360px){.bk-tile b{font-size:.92rem}}
+@media (max-width:760px){
+  .bk-intro{margin-bottom:.2rem}
+  .bk-head p{display:none}
+  /* Trinnet står allerede i linjen øverst; teksten er stadig der for skærmlæsere */
+  .bk-where,.bk-wrap:not(.bk-later) .bk-head{position:absolute; margin:0; opacity:0; pointer-events:none}
+  .bk-stage{padding-top:.9rem}
+  .bk-head{margin-bottom:1rem}
+  .bk-part+.bk-part{margin-top:1.6rem; padding-top:1.4rem}
+  .bk-part-h{margin-bottom:.7rem}
+  .bk-pkgs{gap:.7rem; padding-top:0}
+}

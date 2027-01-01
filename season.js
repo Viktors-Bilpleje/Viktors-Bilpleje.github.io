@@ -46,6 +46,8 @@
       el.querySelector('h1').textContent=cur.h1; el.querySelector('.lead').textContent=cur.lead;
       el.querySelector('.hero-price').replaceChildren(...cur.price.map(([t,k])=>{ const li=document.createElement('li'), b=document.createElement('b'), n=document.createElement('span');
         n.dataset.vb=k; n.textContent=price(k); b.append(n,' kr.'); li.append(t+' ',b); return li; }));
+      // På telefonen vises kun én prislinje. Står den første pris allerede på knappen, vises den næste.
+      el.querySelector('.hero-price').children[/\{/.test(cur.cta[0])?1:0].className='hp-kort';
       [cur.cta,cur.cta2].forEach(([t,h],i)=>{ const a=el.querySelectorAll('.cta a')[i]; a.textContent=fill(t); a.href=h; });
       [...el.querySelectorAll('.hero-ok li')].forEach((li,i)=>{ li.lastChild.textContent=cur.ok[i]; });
       line(el.querySelector('[data-s="note"]'),cur.note);
