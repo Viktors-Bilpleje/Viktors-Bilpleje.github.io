@@ -1590,9 +1590,9 @@ footer .foot-col ul{gap:0}
 @media (max-width:760px){
   .hjem>section:not(.hero){padding-block:2.1rem}
   .hjem .hero-img{aspect-ratio:4/3; object-position:62% 60%}
-  .hjem .hero-price li:not(.hp-kort),.hjem .hero .cta .btn-ghost,.hjem .hero-ok li:nth-child(n+3){display:none}
-  /* Står også i de første spørgsmål og i linjen nederst på skærmen, så på telefonen vises det kun ét sted */
-  .hjem #kontakt .good,.hjem .o-phone{display:none}
+  .hjem .hero-price li:not(.hp-kort),.hjem .hero .cta .btn-ghost{display:none}
+  /* Nummeret står lige over og i linjen nederst på skærmen */
+  .hjem .o-phone{display:none}
   .hjem .pk-img{aspect-ratio:16/7}
   .hjem .head{margin-bottom:1.1rem}
 }

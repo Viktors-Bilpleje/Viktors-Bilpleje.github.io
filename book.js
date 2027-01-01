@@ -248,7 +248,7 @@
   // Biltyperne står som tre knapper ved siden af hinanden. Antal og model for de valgte biler kommer nedenunder.
   V.bil=()=>'<div class="bk-types">'+Object.entries(TYPES).map(([k,t])=>{ const n=S.types[k];
       return '<button type="button" class="bk-tile'+(n?' on':'')+'" data-type="'+k+'" aria-pressed="'+(n>0)+'"><span class="bk-tic">'+svg(t.ic,26,1.8)+'</span><b>'+t.name+'</b><span class="bk-tick">'+svg(CHECK,12,3.4)+'</span></button>'; }).join('')+'</div>'+
-    (S.types.big?'':'<p class="bk-hint bk-bilinfo">Vælg Stor bil til 7-personers biler, store SUV’er og pickups.</p>')+
+    (S.types.big&&S.types.van?'':'<p class="bk-hint bk-bilinfo">'+[S.types.big?'':'Vælg Stor bil til 7-personers biler, store SUV’er og pickups.',S.types.van?'':'I varevogne vasker jeg kun førerkabinen indvendigt.'].filter(Boolean).join(' ')+'</p>')+
     '<div class="bk-valgte">'+Object.entries(TYPES).filter(([k])=>S.types[k]).map(([k,t])=>{ const n=S.types[k];
       return '<div class="bk-type"><div class="bk-count"><span><b>'+t.name+'</b><small>'+t.desc+'</small></span><div class="bk-step"><button type="button" data-cnt="'+k+'" data-d="-1" aria-label="Én færre">−</button><b>'+n+'</b><button type="button" data-cnt="'+k+'" data-d="1" aria-label="Én mere">+</button></div></div>'+modelFields(k)+'</div>'; }).join('')+'</div>'+
     errBox('bil','Vælg mindst én bil.');
