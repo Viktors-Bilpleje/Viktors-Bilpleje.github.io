@@ -38,6 +38,13 @@
 .head .fv-points{margin-top:1rem}
 @media (min-width:600px){.head .fv-points{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}}
 @media (min-width:901px){.fv-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fv-ford{list-style:none;margin:0;padding:.4rem 1.2rem;display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.fv-ford li{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.fv-ford li:last-child{border-bottom:0}
+.fv-ford svg{flex:none;margin-top:.25rem;color:var(--signal)}
+.fv-ford div{display:grid;gap:.15rem;align-content:start}
+.fv-ford div>span{color:var(--muted)}
+@media (min-width:760px){.fv-ford{grid-template-columns:1fr 1fr;column-gap:2.5rem}.fv-ford li:nth-last-child(2){border-bottom:0}}
 </style>
 </head>
 <body>
@@ -127,6 +134,19 @@
       </article>
     </div>
     <p class="fv-small" style="margin-top:1rem">Kørsel over 20 km fra Blistrup og tillæg er ikke med i prisen. <a href="priser.html#forskel">Se forskellen på de to vaske</a>.</p>
+  </div>
+</section>
+<section class="page-sec" aria-labelledby="fv-f-h">
+  <div class="wrap">
+    <div class="head"><h2 id="fv-f-h">Fordele ved fast vask</h2></div>
+    <ul class="fv-ford">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Du skal ikke huske at booke</b><span>Vi aftaler næste tid, inden jeg kører.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Du sparer, hver gang jeg kommer igen</b><span><span data-vb="diff.car.fuld">90</span>–<span data-vb="diff.big.voks">120</span> kr. pr. vask fra anden vask.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Du slipper for vaskehallen</b><span>Jeg kommer hjem til dig, og du kan lave noget andet imens.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Bilen er pæn hele året</b><span>Snavs, sand og krummer når ikke at hobe sig op.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Du passer på lakken</b><span>Fugleklatter kan ætse lakken, hvis de bliver siddende.</span></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Det er mig hver gang</b><span>Jeg kender din bil og ved, hvad den trænger til.</span></div></li>
+    </ul>
   </div>
 </section>
 <section class="page-sec" aria-labelledby="fv-how-h">
