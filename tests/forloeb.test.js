@@ -65,6 +65,10 @@ const forventet=j=>{ const w=j.biler.reduce((a,[t,p])=>a+PRIS[t][p],0), hose=j.n
   for(let i=0;i<3;i++){ Object.assign(luk,await pg.$$eval('[data-day]',a=>Object.fromEntries(a.map(e=>[e.dataset.day,!e.disabled])))); await pg.click('[data-mon="1"]'); }
   const d=(m,x)=>'2027-'+m+'-'+String(x).padStart(2,'0'); let kal=luk['2027-03-13']&&luk['2027-04-17']; for(let x=14;x<=31;x++) kal=kal&&!luk[d('03',x)]; for(let x=1;x<=16;x++) kal=kal&&!luk[d('04',x)];
   ud.push((kal?'PASS ':'FAIL ')+'lukkeperioden: 13. marts åben, 14. marts til 16. april lukket, 17. april åben'); if(!kal) fails++;
+  // fuldt bookede dage 14. til 18. februar 2027, for en vask der ellers kan vælges på hverdage, både enkelt og fast vask
+  for(const f of ['','&fast=1&interval=2']){ await pg.goto('about:blank'); await pg.goto(B+'book.html?pakke=fuld&bil=car&dato=2027-02-01'+f); const feb=await pg.$$eval('[data-day]',a=>Object.fromEntries(a.map(e=>[e.dataset.day,!e.disabled])));
+    const ok2=feb['2027-02-13']&&feb['2027-02-19']&&[14,15,16,17,18].every(x=>feb[d('02',x)]===false);
+    ud.push((ok2?'PASS ':'FAIL ')+'fuldt booket 14. til 18. februar, 13. og 19. februar åbne'+(f?' (fast vask)':'')); if(!ok2) fails++; }
   console.log(ud.filter(Boolean).join('\n')); if(process.env.EKSEMPLER) fs.writeFileSync(process.env.EKSEMPLER,JSON.stringify(eks.sort((a,b)=>a.nr-b.nr),null,1));
   await br.close(); console.log(fails?fails+' FEJL af '+J.length:'ALLE '+J.length+' FORLØB BESTÅET'); process.exit(fails?1:0);
 })();
