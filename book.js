@@ -245,9 +245,12 @@
   }
   const V={};
   const errBox=(id,t)=>'<p class="bk-err" id="bk-err-'+id+'" role="alert" hidden>'+t+'</p>';
+  // Biltyperne står som tre knapper ved siden af hinanden. Antal og model for de valgte biler kommer nedenunder.
   V.bil=()=>'<div class="bk-types">'+Object.entries(TYPES).map(([k,t])=>{ const n=S.types[k];
-      return '<div class="bk-type'+(n?' on':'')+'"><button type="button" class="bk-tile" data-type="'+k+'" aria-pressed="'+(n>0)+'"><span class="bk-tick">'+svg(CHECK,14,3)+'</span><span class="bk-tic">'+svg(t.ic,26,1.8)+'</span><b>'+t.name+'</b><small>'+t.desc+'</small></button>'+
-        (n?'<div class="bk-count"><span>Antal</span><div class="bk-step"><button type="button" data-cnt="'+k+'" data-d="-1" aria-label="Én færre">−</button><b>'+n+'</b><button type="button" data-cnt="'+k+'" data-d="1" aria-label="Én mere">+</button></div></div>'+modelFields(k):'')+'</div>'; }).join('')+'</div>'+
+      return '<button type="button" class="bk-tile'+(n?' on':'')+'" data-type="'+k+'" aria-pressed="'+(n>0)+'"><span class="bk-tic">'+svg(t.ic,26,1.8)+'</span><b>'+t.name+'</b><span class="bk-tick">'+svg(CHECK,12,3.4)+'</span></button>'; }).join('')+'</div>'+
+    (S.types.big?'':'<p class="bk-hint bk-bilinfo">Vælg Stor bil til 7-personers biler, store SUV’er og pickups.</p>')+
+    '<div class="bk-valgte">'+Object.entries(TYPES).filter(([k])=>S.types[k]).map(([k,t])=>{ const n=S.types[k];
+      return '<div class="bk-type"><div class="bk-count"><span><b>'+t.name+'</b><small>'+t.desc+'</small></span><div class="bk-step"><button type="button" data-cnt="'+k+'" data-d="-1" aria-label="Én færre">−</button><b>'+n+'</b><button type="button" data-cnt="'+k+'" data-d="1" aria-label="Én mere">+</button></div></div>'+modelFields(k)+'</div>'; }).join('')+'</div>'+
     errBox('bil','Vælg mindst én bil.');
   // Ét felt til mærke og model pr. bil
   // Eksempler i feltet pr. biltype (Kia EV9 er en stor bil, så personbiler får fx VW ID.4)
