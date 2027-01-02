@@ -15,7 +15,7 @@
   // Hele hjemmesiden skifter selv på datoen. Sæt til null, hvis der ingen er.
   VB.NEXT_PRICES=null;
   // Tillæg i kr.
-  // platinPremium: det, en Premiumvask koster oveni, når den gratis vask på Platinkortet bruges
+  // platinPremium: det, en Premiumvask koster oveni, når den gratis vask på medlemskortet bruges
   VB.FEES={ nohose:50, dirty:150, dogMax:150, lateCancel:200, platinPremium:50 };
 
   // ---------- vand og strøm: én fælles regel for hele hjemmesiden ----------
