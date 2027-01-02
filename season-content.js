@@ -13,7 +13,7 @@ window.VB_SEASON={
   // ---------- SÆSONER ----------
   // h1/lead: overskrift og undertekst. price: prislinjer. cta/cta2: gul og grå knap. ok: tre fordele. note: linjen under fordelene.
   // packs: rækkefølgen af vaskene (ind = indvendig, hel = hele bilen, ud = udvendig). tag: mærkat på den fremhævede vask.
-  // slider: billedpar fra "sliders" nederst. reviews: 'inde', 'ude' eller 'hel'. faq: de spørgsmål, der vises først.
+  // slider: det billedpar, der står stort på forsiden: 'kona', 'tesla' eller 'kia'. reviews: 'inde', 'ude' eller 'hel'. faq: de spørgsmål, der vises først.
   // fast: true viser fast vask højere oppe. town: linjen på bysiderne. tags: hvad galleriet viser først.
   seasons:{
     winter:{
@@ -27,7 +27,7 @@ window.VB_SEASON={
       packs:['ind','hel','ud'], tag:'God til vinteren',
       packText:['Skal kabinen være ren, kræver det kun strøm. Udvendig vask laver jeg også om vinteren, når vejret tillader det.','Læs om bilvask om vinteren','bilvask-om-vinteren.html'],
       priceText:['Skal kun kabinen være ren? Indvendig rengøring koster fra {car.ind} kr. og kræver kun strøm.','Se Standard Indvendig','#indvendig'],
-      slider:'kona-bagsaede', reviews:'inde', faq:['vinter','klar','slange','vejr'], fast:false,
+      slider:'kona', reviews:'inde', faq:['vinter','klar','slange','vejr'], fast:false,
       town:{kyst:['Er vandet lukket ved sommerhuset om vinteren? Indvendig rengøring kræver kun strøm.','Læs om bilvask om vinteren','bilvask-om-vinteren.html'],
         by:['Om vinteren samler der sig sand og grus i måtterne. Indvendig rengøring kræver kun strøm.','Læs om bilvask om vinteren','bilvask-om-vinteren.html']},
       tags:['maatter','sand','mudder','bagsaede','bagagerum','hundehaar','indvendig']
@@ -43,7 +43,7 @@ window.VB_SEASON={
       packs:['hel','ud','ind'], tag:'God til foråret',
       packText:['Efter vinteren sidder der ofte snavs både i måtterne og i dørkarmene. Standardvask og Premiumvask tager det hele.','Se forskellen på Standard og Premium','priser.html#forskel'],
       priceText:['Skal vinteren væk både ude og inde? En komplet vask koster fra {car.fuld} kr.','Se Standardvask','#standardvask'],
-      slider:'citroen-bagende', reviews:'hel', faq:['tid','klar','fast','vejr'], fast:true,
+      slider:'tesla', reviews:'hel', faq:['tid','klar','fast','vejr'], fast:true,
       town:{kyst:['Om foråret vasker jeg salt og sand af lakken og støvsuger vinteren ud af kabinen.','Se Standardvask og Premiumvask','priser.html#pakker'],
         by:['Om foråret er en komplet vask en god måde at få vinterens vejsnavs væk på, både ude og inde.','Se Standardvask og Premiumvask','priser.html#pakker']},
       tags:['voks','faelge','udvendig']
@@ -59,7 +59,7 @@ window.VB_SEASON={
       packs:['ud','hel','ind'], tag:'God til sommeren',
       packText:['Vælg Premium, hvis du også vil have voks på lakken og glasforsegling af ruderne.','Læs om udvendig håndvask','udvendig-haandvask.html'],
       priceText:['Insekter på fronten og pollen på lakken? Udvendig håndvask koster fra {car.udv} kr.','Se Standard Udvendig','#udvendig'],
-      slider:'modely-bagende', reviews:'ude', faq:['hvor','klar','slange','tid'], fast:false,
+      slider:'tesla', reviews:'ude', faq:['hvor','klar','slange','tid'], fast:false,
       town:{kyst:['Er du i sommerhus, kommer jeg gerne derud. Sand på gulvet er med i en almindelig indvendig vask.','Se priser og pakker','priser.html'],
         by:['Om sommeren vasker jeg insekter og pollen af lakken og støvsuger strandsandet ud af kabinen.','Se priser og pakker','priser.html']},
       tags:['udvendig','voks','faelge','sand']
@@ -75,7 +75,7 @@ window.VB_SEASON={
       packs:['hel','ind','ud'], tag:'God til efteråret',
       packText:['Våde sko og hunde sætter spor i kabinen. Hundehår kan give et tillæg, som afhænger af mængden.','Læs om hundehår i bilen','hundehaar.html'],
       priceText:['Vil du have voks på lakken før vinteren? Premiumvask koster fra {car.voks} kr.','Se Premiumvask','#premiumvask'],
-      slider:'suzuki-bagagerum', reviews:'inde', faq:['tillaeg','vejr','klar','fast'], fast:false,
+      slider:'kona', reviews:'inde', faq:['tillaeg','vejr','klar','fast'], fast:false,
       town:{kyst:['Om efteråret er det tit mudder, blade og vådt sand, der skal ud af kabinen.','Læs om indvendig rengøring','indvendig-rengoering.html'],
         by:['Om efteråret er det tit mudder, blade og hundehår, der skal ud af kabinen.','Læs om indvendig rengøring','indvendig-rengoering.html']},
       tags:['mudder','bagagerum','hundehaar','maatter','bagsaede']
@@ -85,17 +85,16 @@ window.VB_SEASON={
   // ---------- MÅNEDER ----------
   // Skriv kun det, der er anderledes end sæsonen. Bruges kun, når måneden hører til den viste sæson.
   months:{
-    1:{h1:'Få en ren bil indvendigt, også om vinteren', cta:['Se indvendig rengøring fra {car.ind} kr.','priser.html#indvendig'], slider:'enyaq-foererplads'},
-    2:{h1:'Få en ren bil indvendigt, også om vinteren', cta:['Se indvendig rengøring fra {car.ind} kr.','priser.html#indvendig'], lead:'Grus fra vejen, våde støvler og sand i måtterne? Jeg kommer hjem til dig i Nordsjælland og gør kabinen grundigt ren.', slider:'kona-maatte'},
+    1:{h1:'Få en ren bil indvendigt, også om vinteren', cta:['Se indvendig rengøring fra {car.ind} kr.','priser.html#indvendig']},
+    2:{h1:'Få en ren bil indvendigt, også om vinteren', cta:['Se indvendig rengøring fra {car.ind} kr.','priser.html#indvendig'], lead:'Grus fra vejen, våde støvler og sand i måtterne? Jeg kommer hjem til dig i Nordsjælland og gør kabinen grundigt ren.'},
     3:{lead:'Vejsnavs på lakken og grus i måtterne? Jeg kommer hjem til dig i Nordsjælland og vasker vinteren af bilen, både ude og inde.'},
-    4:{slider:'eqc-side'},
-    5:{h1:'Få pollen og insekter vasket af bilen', lead:'Jeg kommer hjem til dig i Nordsjælland og vasker bilen i hånden. Med Premiumvask får lakken også voks, så snavs lettere preller af.', slider:'enyaq-bagklap'},
+    5:{h1:'Få pollen og insekter vasket af bilen', lead:'Jeg kommer hjem til dig i Nordsjælland og vasker bilen i hånden. Med Premiumvask får lakken også voks, så snavs lettere preller af.'},
     6:{lead:'Skal I på bilferie? Jeg kommer hjem til dig i Nordsjælland og gør bilen klar, ude og inde, inden I kører.'},
-    7:{lead:'Sand på gulvet og insekter på fronten? Jeg kommer til dig i Nordsjælland, også i sommerhuset, og vasker bilen i hånden.', slider:'peugeot-foererplads'},
+    7:{lead:'Sand på gulvet og insekter på fronten? Jeg kommer til dig i Nordsjælland, også i sommerhuset, og vasker bilen i hånden.'},
     8:{h1:'Få sommerferien ud af bilen', lead:'Sand fra stranden, krummer på bagsædet og insekter på fronten. Jeg kommer hjem til dig i Nordsjælland og gør bilen ren igen.',
-      packs:['hel','ud','ind'], slider:'kona-bagsaede', reviews:'hel'},
-    9:{h1:'Få en ren bil i en travl hverdag', lead:'Jeg kommer hjem til dig i Nordsjælland og vasker bilen, mens du laver noget andet. Én gang eller som fast vask.', slider:'touran-bagsaede', fast:true, faq:['fast','tid','klar','betaling']},
-    10:{lead:'Mudrede sko, våde blade og hundehår? Jeg kommer hjem til dig i Nordsjælland og gør bilen ren og behagelig igen.', slider:'eqc-hundehaar', packs:['ind','hel','ud']},
+      packs:['hel','ud','ind'], reviews:'hel'},
+    9:{h1:'Få en ren bil i en travl hverdag', lead:'Jeg kommer hjem til dig i Nordsjælland og vasker bilen, mens du laver noget andet. Én gang eller som fast vask.', fast:true, faq:['fast','tid','klar','betaling']},
+    10:{lead:'Mudrede sko, våde blade og hundehår? Jeg kommer hjem til dig i Nordsjælland og gør bilen ren og behagelig igen.', packs:['ind','hel','ud']},
     11:{h1:'Få bilen klar til vinteren', lead:'Jeg kommer hjem til dig i Nordsjælland og vasker bilen ude og inde. Med Premiumvask får lakken også voks inden vinterens vejsnavs.',
       price:[['Komplet bilvask fra','car.fuld'],['Med voks og glasforsegling fra','car.voks'],['Indvendig rengøring fra','car.ind']]}
   },
@@ -120,21 +119,5 @@ window.VB_SEASON={
     cold:['Det er koldt, men kabinen kan stadig gøres grundigt ren, når forholdene tillader det.','Book indvendig rengøring','book.html?pakke=ind'],
     mild:['Det ser mildt og tørt ud det næste døgn. Jeg vurderer altid vejret igen på selve dagen.','Book en komplet vask','book.html?pakke=fuld'],
     wet:['Der er meget nedbør på vej. Du kan booke en senere dag eller lade mig finde den.','Vælg fleksibel dato','book.html?fleksibel=1']
-  },
-
-  // ---------- BILLEDPAR TIL FORSIDEN ----------
-  // Kun rigtige kundebiler, som også findes i galleriet. big = største bredde, w = de mindre udgaver, der findes.
-  sliders:{
-    'kona-bagsaede':{h2:'Bagsædet i en Hyundai Kona, før og efter', path:'galleri/kona/kona-bagsaede', big:1600, w:[800,1200], t:'Hyundai Kona, bagsæde', s:'Sand og indgroet støv ude af stoffet', vis:'indvendig'},
-    'kona-maatte':{h2:'Måtten i en Hyundai Kona, før og efter', path:'galleri/kona/kona-maatte', big:1600, w:[800,1200], t:'Hyundai Kona, gulvmåtte', s:'Grus og sand støvsuget ud af måtten', vis:'indvendig'},
-    'enyaq-foererplads':{h2:'Førerpladsen i en Skoda Enyaq, før og efter', path:'galleri/enyaq/enyaq-foererplads', big:1600, w:[800,1200], t:'Skoda Enyaq, førerplads', s:'Måtten er gået fra brun til sort igen', vis:'indvendig'},
-    'enyaq-bagklap':{h2:'Bagklappen på en Skoda Enyaq, før og efter', path:'galleri/enyaq/enyaq-bagklap', big:1600, w:[800,1200], t:'Skoda Enyaq, bagklap', s:'Vejsnavs væk, lakken spejler igen', vis:'udvendig'},
-    'citroen-bagende':{h2:'En Citroën ë-C5 Aircross, før og efter', path:'galleri/citroen/citroen-bagende', big:1600, w:[800,1200], t:'Citroën ë-C5 Aircross, bagende', s:'Fra grå af vejsnavs til blank, også ruden', vis:'udvendig'},
-    'eqc-side':{h2:'En Mercedes EQC, før og efter', path:'galleri/eqc/eqc-side', big:1600, w:[800,1200], t:'Mercedes EQC, side', s:'Vejsnavs og sand væk, lakken spejler igen', vis:'udvendig'},
-    'modely-bagende':{h2:'En Tesla Model Y, før og efter', path:'galleri/web/modely-bagende', big:1200, w:[800], t:'Tesla Model Y, bagende', s:'Fra grå af støv til blank sort', vis:'udvendig'},
-    'peugeot-foererplads':{h2:'Førerpladsen i en Peugeot 5008, før og efter', path:'galleri/peugeot/peugeot-foererplads', big:1600, w:[800,1200], t:'Peugeot 5008, førerplads', s:'Sand og smuld væk fra måtte og pedaler', vis:'indvendig'},
-    'touran-bagsaede':{h2:'Bagsædet i en VW Touran, før og efter', path:'galleri/web/touran-bagsaede', big:1200, w:[800], t:'VW Touran, bagsæde', s:'Krummer, jord og blade fjernet', vis:'indvendig'},
-    'eqc-hundehaar':{h2:'Hundehår i en Mercedes EQC, før og efter', path:'galleri/web/eqc-hundehaar', big:1552, w:[800,1200], t:'Mercedes EQC, bagagerum med hundehår', s:'Hundehår støvsuget og børstet op af tæppet', vis:'dyrehaar'},
-    'suzuki-bagagerum':{h2:'Bagagerummet i en Suzuki, før og efter', path:'galleri/web/suzuki-bagagerum', big:1200, w:[800], t:'Suzuki, bagagerum', s:'Blade, jord og grus fjernet', vis:'indvendig'}
   }
 };

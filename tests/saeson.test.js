@@ -29,7 +29,8 @@ const kr=t=>t.replace(/\s/g,' ').trim();
     // indhold: alle links, billeder og prisnøgler findes, og der står ingen priser som tal
     const src=fs.readFileSync('season-content.js','utf8'); ok(!/\d+ kr\./.test(src),'ingen priser skrevet direkte i season-content.js');
     const C=await p.evaluate(()=>VB_SEASON); const hrefs=[...new Set([...src.matchAll(/'([a-z-]+\.html[^']*)'/g)].map(m=>m[1]))]; for(const h of hrefs){ const [f,id]=h.split('?')[0].split('#'); ok(fs.existsSync(f),h); const a=h.split('#')[1]; if(a) ok(fs.readFileSync(f,'utf8').includes('id="'+a+'"'),h+' anker'); }
-    for(const [k,s] of Object.entries(C.sliders)) for(const t of ['foer','efter']) for(const w of ['',...s.w.map(w=>'-'+w)]) ok(fs.existsSync(`${s.path}-${t}${w}.webp`),`${k} ${t}${w}`);
+    const hj=fs.readFileSync('index.html','utf8'), par=[...hj.matchAll(/data-par="(\w+)"/g)].map(m=>m[1]); ok(par.join()==='kona,tesla,kia','tre billedpar på forsiden'); for(const s of Object.values(C.seasons)) ok(par.includes(s.slider),'sæsonens billedpar findes: '+s.slider);
+    for(const m of hj.matchAll(/galleri\/[\w/-]+\.webp/g)) ok(fs.existsSync(m[0]),m[0]);
     await p.context().close();
     // dansk tid: telefonen står i en anden tidszone lige omkring et sæsonskifte
     for(const [tz,t,want] of [['America/Los_Angeles','2027-02-28T23:30:00Z','spring'],['Asia/Tokyo','2027-02-28T22:30:00Z','winter'],['Pacific/Auckland','2027-05-31T21:30:00Z','spring'],['Europe/Copenhagen','2027-05-31T22:30:00Z','summer'],['UTC','2026-12-31T23:30:00Z','winter']]){ const q=await ny({timezoneId:tz}); await q.clock.setFixedTime(new Date(t)); await q.goto(B+'index.html'); ok(await q.evaluate(()=>SEASON.current.season)===want,tz+' '+t+' '+want); await q.context().close(); }
@@ -43,6 +44,7 @@ const kr=t=>t.replace(/\s/g,' ').trim();
       ok(v.title==='Bilpleje og bilvask i Nordsjælland – Viktors Bilpleje'&&v.can==='https://viktorsbilpleje.dk/'&&/^Bilpleje og bilvask/.test(v.desc),t+'titel og adresse til Google er uændret');
       ok(!/jul\b|julen|påske/i.test(v.h+v.l)||v.c.period==='paaske',t+'ingen gammel kampagne den 22.: '+v.h+' '+v.l); seen.add(v.l);
       ok(await p.evaluate(async()=>{ const a=[...document.querySelectorAll('#foer-efter .ba img')]; a.forEach(i=>i.loading='eager'); await Promise.all(a.map(i=>i.decode())); return a.every(i=>i.naturalWidth>0); }),t+'billeder vises');
+      const ps=await p.$$eval('#foer-efter .ba-card',a=>a.map(e=>e.dataset.par)); ok(ps.length===3&&ps[0]===v.c.slider,t+'sæsonens par står først: '+ps);
       await p.click('#foer-efter .ba-open'); ok((await p.innerText('#lb-title'))===v.cap,t+'stor visning'); await p.click('#lb-close'); }
     ok(seen.size>=11,'månederne har hver deres tekst ('+seen.size+')');
     // låst sæson i indstillingen

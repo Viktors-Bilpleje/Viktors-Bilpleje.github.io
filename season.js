@@ -52,16 +52,8 @@
       [...el.querySelectorAll('.hero-ok li')].forEach((li,i)=>{ li.lastChild.textContent=cur.ok[i]; });
       line(el.querySelector('[data-s="note"]'),cur.note);
     });
-    once('slider',$('[data-s="slider"] .ba-cap'),()=>{
-      const box=$('[data-s="slider"]'), s=C.sliders[cur.slider], card=box.querySelector('.ba-card'); if(!s) return;
-      box.querySelector('h2').textContent=s.h2; box.querySelector('.fe-link').href='galleri.html?vis='+s.vis;
-      card.dataset.cat='foer-efter '+(s.vis==='udvendig'?'udvendig':'indvendig');
-      card.querySelectorAll('img').forEach(im=>{ const n=s.path+(im.classList.contains('ba-before')?'-foer':'-efter');
-        const set=s.w.map(w=>n+'-'+w+'.webp '+w+'w').concat(n+'.webp '+s.big+'w').join(', '); if(im.getAttribute('srcset')===set) return;
-        im.width=s.big; im.height=s.big*3/4; im.srcset=set; im.src=n+'.webp'; im.alt=s.t+(im.classList.contains('ba-before')?' før vask':' efter vask'); });
-      card.querySelector('input').setAttribute('aria-label','Før og efter: '+s.t);
-      card.querySelector('.ba-cap b').textContent=s.t; card.querySelector('.ba-cap span').textContent=s.s;
-    });
+    // De tre stærkeste billedpar står i index.html. Sæsonen vælger kun, hvilket der står stort øverst.
+    once('slider',$('.fe-tre .ba-card:nth-child(3) .ba-cap')&&$('.fe-tre'),box=>order(box,[box.querySelector('[data-par="'+cur.slider+'"]')]));
     once('packs',$('[data-s="packs"]'),box=>{
       const by=k=>box.querySelector('[data-pk="'+k+'"]'); order(box,cur.packs.map(by));
       const h=by(cur.packs[0]).querySelector('h3'), t=document.createElement('span'); t.className='s-tag'; t.textContent=cur.tag; h.after(t);
