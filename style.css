@@ -505,6 +505,19 @@ footer b{color:var(--hall-ink)}
 .fe-cta{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem; margin-top:.4rem}
 .fe-link{display:inline-flex; align-items:center; gap:.4rem; min-height:44px; font-weight:600; color:var(--ink); text-underline-offset:3px}
 .fe-one{grid-template-columns:minmax(0,1fr)}
+/* Forsiden: det stærkeste par stort, to mindre ved siden af hinanden under, også på telefonen */
+.fe-tre{grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1rem .9rem}
+.fe-tre .ba-card{align-content:start}
+.fe-tre .ba-card:first-child{grid-column:1/-1}
+.fe-tre .ba-card:not(:first-child) .ba-cap{display:grid; gap:.2rem}
+.fe-tre .ba-card:not(:first-child) .ba-cap b{font-size:1rem}
+@media (max-width:700px){
+  .fe-tre .ba-cap{display:grid; gap:.2rem}
+  .fe-tre .ba-card:not(:first-child) .ba-knob{width:34px; height:34px; margin:-17px 0 0 -17px}
+  .fe-tre .ba-card:not(:first-child) .ba-tag{top:8px; padding:.25rem .5rem; font-size:.64rem}
+  .fe-tre .ba-card:not(:first-child) .ba-tag.l{left:8px} .fe-tre .ba-card:not(:first-child) .ba-tag.r{right:8px}
+  .fe-tre .ba-card:not(:first-child) .ba-open{right:2px; bottom:2px; background:none; backdrop-filter:none; -webkit-backdrop-filter:none; filter:drop-shadow(0 0 3px #000)}
+}
 
 /* Bestilling i trin */
 .order fieldset{border:0; margin:0; padding:0; min-width:0; display:grid; gap:.9rem}
